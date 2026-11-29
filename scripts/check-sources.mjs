@@ -6,6 +6,10 @@
 //   node scripts/check-sources.mjs --used-by <skill>   repos that pin it (upstream name or installed name)
 //   node scripts/check-sources.mjs --lock <file>   + a local lock (repeatable; e.g. an unmerged branch)
 //
+// With --all it also checks what we pin here for every consumer (ADR 0007): a
+// tool version (`pin` on a tool source, read from the consumer's package.json)
+// and upstream schemas (`schemas[].pin` on a source, compared as git trees).
+//
 // "Out of date" compares the skill folder's git tree at the pinned commit with
 // the one at upstream HEAD, so a new commit that does not touch the skill is not
 // reported. Needs `git` and an authenticated `gh` (private repos). Exit 1 when a
@@ -47,6 +51,7 @@ function remoteLock(repo, path) {
   try { return JSON.parse(Buffer.from(gh(`repos/${repo}/contents/${path}`).content, "base64").toString("utf8")); }
   catch { return null; }
 }
+const remoteJson = remoteLock;
 
 const argv = process.argv.slice(2);
 const flag = (name) => argv.includes(name);
@@ -82,6 +87,36 @@ for (const { label, lock } of locks) {
     if (!now) console.log(`gone upstream  ${at} (${dir} not at ${src.repo} HEAD)`);
     else console.log(`out of date    ${at} at ${e.commit.slice(0, 10)}, upstream ${src.head.slice(0, 10)} changed ${dir}`);
     problems++;
+  }
+}
+// Tool versions and schemas we pin here, per consumer (ADR 0007).
+if (flag("--all")) {
+  const tools = sources.filter((s) => s.tool && s.pin);
+  const schemas = sources.flatMap((s) => (s.schemas ?? []).map((sc) => ({ ...sc, repo: s.repo })));
+  for (const c of consumers) {
+    const cfg = c.openspec;
+    if (!cfg) continue;
+    if (cfg.package) {
+      const pkg = remoteJson(c.repo, cfg.package);
+      for (const t of tools) {
+        const have = pkg?.devDependencies?.[t.tool] ?? pkg?.dependencies?.[t.tool];
+        if (have === undefined) continue;
+        if (have !== t.pin) { console.log(`tool drift     ${c.repo}:${cfg.package}: ${t.tool} ${have} (pinned here ${t.pin})`); problems++; }
+      }
+    }
+    for (const [id, path] of Object.entries(cfg.schemas ?? {})) {
+      const sc = schemas.find((x) => x.id === id);
+      if (!sc) { console.log(`unknown schema ${c.repo}: ${id} (add it to a source in sources/sources.json)`); continue; }
+      const want = treeSha(sc.repo, sc.pin, sc.path);
+      const have = treeSha(c.repo, "HEAD", path);
+      if (want && have && want === have) continue;
+      console.log(`schema drift   ${c.repo}:${path} differs from ${sc.repo}:${sc.path} at ${sc.pin}`);
+      problems++;
+    }
+  }
+  for (const t of tools) {
+    const s = byRepo.get(t.repo.toLowerCase());
+    if (s && s.tag !== "-" && s.tag.replace(/^v/, "") !== t.pin) console.log(`newer tool     ${t.tool} ${s.tag} upstream, pinned here ${t.pin}`);
   }
 }
 if (locks.length) console.log(`${problems} problem(s)`);

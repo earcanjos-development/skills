@@ -1,13 +1,13 @@
 {
   "schema": "earcanjos-sources@1",
-  "note": "Every upstream our projects take skills from. Pins live in each project's skills-lock.json (or plugin/tool version), never here; `node scripts/check-sources.mjs [--lock <skills-lock.json> ...]` shows the latest upstream and which pins are behind.",
+  "note": "Every upstream our projects take skills from. Skill pins live in each project's skills-lock.json, never here. Tool versions and upstream schemas we choose are pinned here (`pin`) and must match every consumer (ADR 0007). `node scripts/check-sources.mjs --all` shows the latest upstream, stale skill pins and tool or schema drift.",
   "sources": [
     {"id": "earcanjos", "repo": "earcanjos-development/skills", "prefix": "earcanjos", "kinds": ["skills-cli", "claude-plugin"], "license": "none yet", "page": "earcanjos.md"},
     {"id": "mattpocock", "repo": "mattpocock/skills", "prefix": "mattpocock", "kinds": ["claude-plugin", "skills-cli"], "license": "MIT", "page": "mattpocock.md"},
     {"id": "unlearn", "repo": "unlearndev/skills", "prefix": "unlearn", "kinds": ["skills-cli"], "license": "see upstream", "page": "unlearn.md"},
     {"id": "compound-engineering", "repo": "EveryInc/compound-engineering-plugin", "prefix": "compound-engineering", "kinds": ["claude-plugin"], "tagPrefix": "compound-engineering-v", "license": "MIT", "page": "compound-engineering.md"},
-    {"id": "idd", "repo": "intent-driven-dev/intent-driven-template", "prefix": "idd", "kinds": ["skills-cli"], "license": "MIT", "page": "intent-driven.md"},
-    {"id": "openspec", "repo": "Fission-AI/OpenSpec", "prefix": null, "kinds": ["tool-generated"], "tool": "@fission-ai/openspec", "license": "MIT", "page": "openspec.md"},
+    {"id": "idd", "repo": "intent-driven-dev/intent-driven-template", "prefix": "idd", "kinds": ["skills-cli"], "license": "MIT", "page": "intent-driven.md", "schemas": [{"id": "intent-driven", "path": "openspec/schemas/intent-driven", "pin": "v2.0.0"}]},
+    {"id": "openspec", "repo": "Fission-AI/OpenSpec", "prefix": null, "kinds": ["tool-generated"], "tool": "@fission-ai/openspec", "license": "MIT", "page": "openspec.md", "pin": "2.2.0"},
     {"id": "modern-web-guidance", "repo": "GoogleChrome/modern-web-guidance", "prefix": "mwg", "kinds": ["skills-cli", "claude-plugin"], "license": "see upstream", "page": "modern-web-guidance.md"},
     {"id": "fallow", "repo": "fallow-rs/fallow", "prefix": null, "kinds": ["tool-generated"], "tool": "fallow", "license": "see upstream", "page": "fallow.md"}
   ]

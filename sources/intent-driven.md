@@ -10,8 +10,12 @@ spec-first work with OpenSpec: skills, two sub-agents
 - **We use (trading/mnq, through the agents-compatibility kit):**
   `acceptance-test-authoring`, `adversarial-authoring`,
   `architectural-decision-records`, `c4-diagrams`, `gherkin-authoring`,
-  `glossary`, `openspec-git-discipline`, `spec-as-source`,
+  `glossary`, `openspec-git-discipline`, `openspec-bulk-apply-change` (not
+  OpenSpec output: OpenSpec 2 has no bulk apply), `spec-as-source`,
   `test-driven-development`.
+- **Schema:** `openspec/schemas/intent-driven`, pinned here at `v2.0.0`
+  (`schemas` in `sources.json`, ADR 0007). Consumers keep it whole and
+  unedited; `check-sources.mjs --all` reports `schema drift`.
 - **History:** the kit copied these by hand on 2026-11-20 and they drifted:
   upstream later added completion gates to `adversarial-authoring`, made
   `glossary` opt-in and changed the `tasks.md` zone rule in `spec-as-source`.
