@@ -1,11 +1,11 @@
 {
   "schema": "earcanjos-consumers@1",
-  "note": "Our repos that install skills through a skills-lock.json. scripts/check-sources.mjs reads each lock from GitHub (default branch), so no local clone is needed. Add a repo here in the same PR that gives it a lock.",
+  "note": "Our repos that install skills through a skills-lock.json. scripts/check-sources.mjs reads each lock from GitHub (default branch), so no local clone is needed. Add a repo here in the same PR that gives it a lock. `openspec` (optional) names where the repo pins the OpenSpec version (`package`) and keeps upstream schemas (`schemas`: id -> path), checked against the pins in sources.json.",
   "consumers": [
     {"repo": "earcanjos-development/substack-dumper", "lock": "skills-lock.json"},
     {"repo": "earcanjos-development/inquerito-casa", "lock": "skills-lock.json"},
     {"repo": "earcanjos-development/viabilidade", "lock": "skills-lock.json"},
-    {"repo": "mnq-lab/mnq", "lock": "skills-lock.json"},
-    {"repo": "mnq-lab/agents-compatibility", "lock": "0-CURRENT/skills-lock.json"}
+    {"repo": "mnq-lab/mnq", "lock": "skills-lock.json", "openspec": {"package": "package.json", "schemas": {"intent-driven": "openspec/schemas/intent-driven"}}},
+    {"repo": "mnq-lab/agents-compatibility", "lock": "0-CURRENT/skills-lock.json", "openspec": {"schemas": {"intent-driven": "0-CURRENT/openspec/schemas/intent-driven"}}}
   ]
 }
