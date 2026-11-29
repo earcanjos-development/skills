@@ -10,12 +10,15 @@ knowledge went; its body is never edited after that.
 
 ## Current (read first)
 
-`2026-11-27-typescript-stacks-1-handoff.md` (2026-11-27, partly superseded by ADR
-0003): grill its decisions 5 (local project skills) and 6 (order against the kit
-move), then pilot the four skills on viabilidade (section 7, steps 1, 2 and 4).
+Run `node scripts/resume.mjs` for the live list.
+
+`2026-11-29-skills-rollout-1-handoff.md` (2026-11-29): finish the rollout to our
+repos: three merges, plugin updates, viabilidade's edited `modern-web-guidance`,
+OpenSpec 2 in mnq, the kit move.
 
 ## Executed / closed (evidence only)
 
 | Handoff | Status | Lasting knowledge in |
 |---|---|---|
 | `2026-11-28-registry-duplicate-keys-1-handoff.md` | MOVED 2026-11-29: fixed in substack-dumper (`refactor/shared-methods-owned-here`) | ADR 0003, substack-dumper `CHANGELOG.md` 2026-11-29 |
+| `2026-11-27-typescript-stacks-1-handoff.md` | SUPERSEDED 2026-11-29, never started | ADRs 0003, 0004; open items in the skills-rollout-1 handoff |

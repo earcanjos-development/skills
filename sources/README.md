@@ -28,12 +28,22 @@ and a built-in command, then never collide.
 ## Is everything up to date?
 
 ```bash
-node scripts/check-sources.mjs --lock <project>/skills-lock.json [--lock ...]
+node scripts/check-sources.mjs --all                 # every repo in consumers.json
+node scripts/check-sources.mjs --used-by human-pr    # who pins this skill, and at what
+node scripts/check-sources.mjs --lock <file>         # a local lock, e.g. an unmerged branch
 ```
 
-It prints each source's latest commit and release tag, and for every lock: pins
-behind upstream, entries with no pin, skills missing their prefix, and sources
-not listed here. Exit 1 when anything is behind. It never updates anything:
+It prints each source's latest commit and release tag, and for every lock: skills
+whose folder changed upstream since the pin (it compares git trees, so a new
+upstream commit that does not touch the skill is not reported), entries with no
+pin, skills missing their prefix, and sources not listed here. Locks are read
+from each repo's default branch on GitHub (`gh`, so private repos work). Exit 1
+when anything is out of date.
+
+## Which of our repos use what
+
+`consumers.json` lists every repo of ours with a `skills-lock.json`. It is a
+plain list on purpose: GitHub code search does not index our private repos. It never updates anything:
 take an update in the project with `npx skills update -p -y`, review the diff,
 commit.
 

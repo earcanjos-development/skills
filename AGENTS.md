@@ -5,6 +5,18 @@ mattpocock/skills, a repo that already works in practice (ADR 0001). The
 goal is no exceptions: when a rule does not fit, change the rule in an ADR,
 do not carve out a special case.
 
+## Session start
+
+Before any work, run `node scripts/resume.mjs`. It lists the open handoffs (with a
+one-line summary each), handoffs missing from the index, the closed ones, open
+PRs and the last merges. If the operator names no handoff, show that list in
+short: which handoffs are open, which look done and should be closed, and the
+last things done. Then ask what to work on.
+
+Handoffs live in `docs/handoffs/` with an index in its `README.md`. A closed
+handoff is never deleted: it gets a `> **Status: ...**` banner under its
+frontmatter and a row in the index's closed table.
+
 ## Layout
 
 Skills live in bucket folders under `skills/` (ADR 0004):
@@ -63,7 +75,11 @@ only when the human types it). The bucket README states which.
 ## Releases
 
 - Every change that users of the skills should hear about gets a changeset
-  (`npm run changeset`).
+  (`npm run changeset`). Before releasing a change to a skill, run
+  `node scripts/check-sources.mjs --used-by <skill>` and name the repos that
+  need the update in the changeset.
+- A repo of ours that gets a `skills-lock.json` is added to
+  `sources/consumers.json` in the same change.
 - `npm run version` writes `CHANGELOG.md`, bumps `package.json` and copies
   the version into `.claude-plugin/plugin.json`.
   `npm run check-plugin-version` fails when the two differ.
@@ -80,8 +96,10 @@ only when the human types it). The bucket README states which.
 - `scripts/link-skills.sh`: dev only, links the skills listed in
   `.claude-plugin/plugin.json` (the always-on set) into `~/.claude/skills`
   and `~/.agents/skills` as `earcanjos-<name>`.
-- `scripts/check-sources.mjs`: latest upstream per source, and stale pins in
-  the project locks passed with `--lock`.
+- `scripts/check-sources.mjs`: latest upstream per source; `--all` checks the
+  lock of every repo in `sources/consumers.json`, `--used-by <skill>` lists
+  the repos that pin a skill, `--lock <file>` adds a local lock.
+- `scripts/resume.mjs`: the session-start digest (above).
 - Code shipped inside a skill (`<skill>/scripts/`) is stdlib only, so
   projects can vendor it. Ship code only when more than one project uses it
   (ADR 0003).

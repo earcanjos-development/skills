@@ -11,10 +11,9 @@ branch: "docs/handoff-typescript-stacks-1"
 head: "main at f947ebb (#1)"
 ---
 
-> **Status: PARTLY SUPERSEDED 2026-11-29 (ADR 0003), never started.** The skill
-> no longer ships a script, so decisions 1-4 (section 6) and pilot steps 3 and 5
-> (section 7) do not apply. Still open: decisions 5 and 6, pilot steps 1, 2 and 4
-> (with the slim skill), and the section 8 items except the duplicate-key guard.
+> **Status: SUPERSEDED 2026-11-29 by `2026-11-29-skills-rollout-1-handoff.md`,**
+> never started. ADR 0003 removed decisions 1-4; ADR 0004 answered 5; 6 moved
+> to the new handoff. Evidence only.
 
 # Handoff: TypeScript stacks, part 1 (2026-11-27)
 
