@@ -1,5 +1,18 @@
 # earcanjos-skills
 
+## 0.3.0
+
+### Minor Changes
+
+- New buckets and a home for upstream sources (ADR 0004).
+
+  - `documentation/docs-hygiene` (always-on, in the plugin): keep hand-written docs from drifting.
+  - Opt-in buckets, never in the plugin; install per project with `--skill <name> --rename earcanjos-<name>`:
+    - `web-pwa/`: `offline-forms`, `branching-forms`, `crdt-file-handoff`, `i18n-registry`, `brand-theming`, `image-pipeline`, `static-maps` (from inquerito-casa, with the `survey-` prefix dropped).
+    - `multi-agent/`: `adversarial-review-runner`, our protected cross-family review on top of `idd-adversarial-authoring`.
+  - `sources/`: one page per upstream (mattpocock, unlearn, compound-engineering, intent-driven, OpenSpec, modern-web-guidance, fallow) plus `sources.json`. `scripts/check-sources.mjs --lock <skills-lock.json>` reports the latest upstream and stale pins.
+  - `scripts/link-skills.sh` now links only the skills listed in `plugin.json`.
+
 ## 0.2.0
 
 ### Minor Changes

@@ -2,9 +2,10 @@
 # Adapted from mattpocock/skills (MIT, Copyright (c) 2026 Matt Pocock).
 set -euo pipefail
 
-# Dev-only: link every skill outside deprecated/ and misc/ into the local
-# agent skill folders, as earcanjos-<name> (the same name projects install
-# it under), so a `git pull` keeps the local copies current.
+# Dev-only: link the always-on skills (the ones .claude-plugin/plugin.json
+# ships, ADR 0004) into the local agent skill folders, as earcanjos-<name>
+# (the same name projects install it under), so a `git pull` keeps the local
+# copies current. Opt-in buckets are installed per project, not here.
 #   ~/.claude/skills  Claude Code
 #   ~/.agents/skills  Codex, OpenCode and other Agent Skills harnesses
 
@@ -23,8 +24,8 @@ for DEST in "${DESTS[@]}"; do
     esac
   fi
   mkdir -p "$DEST"
-  while IFS= read -r -d '' skill_md; do
-    src="$(dirname "$skill_md")"
+  while IFS= read -r rel; do
+    src="$REPO/${rel#./}"
     target="$DEST/$PREFIX$(basename "$src")"
     if [ -e "$target" ] && [ ! -L "$target" ]; then
       echo "skip $target: a real folder is there, not a link" >&2
@@ -32,5 +33,5 @@ for DEST in "${DESTS[@]}"; do
     fi
     ln -sfn "$src" "$target"
     echo "linked $target -> $src"
-  done < <(find "$REPO/skills" -name SKILL.md -not -path '*/deprecated/*' -not -path '*/misc/*' -print0)
+  done < <(node -e 'for (const s of require(process.argv[1]).skills) console.log(s)' "$REPO/.claude-plugin/plugin.json")
 done

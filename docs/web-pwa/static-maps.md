@@ -1,0 +1,17 @@
+## What it does
+
+`static-maps` is a pattern from an offline-first phone PWA. Use it when a field app must show a map with no API key and no backend - OSM raster tiles laid out client-side, offline tile memory via the Cache API, and share links instead of rendered images.
+
+## When to reach for it
+
+The agent reaches for it when the task matches the description above. It is opt-in: install it in a repo with `npx skills add earcanjos-development/skills --skill static-maps --rename earcanjos-static-maps`.
+
+## Common questions
+
+**Is it tied to Vue or to one project?**
+
+No project paths. Examples use Vue 3 and IndexedDB where the source app did; the rules hold for any framework.
+
+## It's working if
+
+- The pitfalls the skill lists do not show up in review or in tests.

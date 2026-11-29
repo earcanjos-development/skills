@@ -1,0 +1,20 @@
+# Web PWA (opt-in)
+
+Patterns for offline-first web apps that run on phones, taken from a
+21k-line offline PWA (inquerito-casa). Not in the plugin: install only in
+repos that need them (ADR 0004).
+
+```bash
+DISABLE_TELEMETRY=1 npx skills add earcanjos-development/skills --skill <name> \
+  --rename earcanjos-<name> --agent claude-code codex cursor github-copilot opencode -y
+```
+
+## Model-invoked
+
+- **[offline-forms](./offline-forms/SKILL.md)**: Forms that survive offline use, private windows and hardened browsers: unanswered vs empty, storage health probes, dirty guards, IndexedDB data-loss traps.
+- **[branching-forms](./branching-forms/SKILL.md)**: Show or hide questions from earlier answers: a reactive visible set, removing vs hiding, validating against the visible set, stable option order across languages.
+- **[crdt-file-handoff](./crdt-file-handoff/SKILL.md)**: Two offline devices converge with no server: Yjs state exported as a versioned file, confirmed import, idempotency.
+- **[i18n-registry](./i18n-registry/SKILL.md)**: i18n without vue-i18n: one locale registry, one JSON per language, filename suffixes from the registry, a two-way orphan test.
+- **[brand-theming](./brand-theming/SKILL.md)**: Re-skin per company from one JSON file: generated CSS tokens, no colour literals, a WCAG AA contrast audit that fails the build.
+- **[image-pipeline](./image-pipeline/SKILL.md)**: Phone photos that do not exhaust storage: canvas compression with fallback, stored-byte accounting, per-question and per-response limits.
+- **[static-maps](./static-maps/SKILL.md)**: Maps with no API key or backend: OSM raster tiles laid out client-side, offline tiles in the Cache API, share links instead of images.
