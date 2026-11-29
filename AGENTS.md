@@ -68,8 +68,9 @@ only when the human types it). The bucket README states which.
 - `scripts/link-skills.sh`: dev only, links every skill outside
   `deprecated/` and `misc/` into `~/.claude/skills` and `~/.agents/skills`
   as `earcanjos-<name>`.
-- Code shipped inside a skill (e.g. `refactor-update-shared-methods/scripts/`)
-  is stdlib only, so projects can vendor it.
+- Code shipped inside a skill (`<skill>/scripts/`) is stdlib only, so
+  projects can vendor it. Ship code only when more than one project uses it
+  (ADR 0003).
 
 ## Writing
 

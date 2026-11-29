@@ -1,6 +1,6 @@
 {
   "name": "earcanjos-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "earcanjos-development agent skills: human-readable commits and PRs, WARNING on platform overrides, one owner module per shared concept.",
   "author": {
     "name": "earcanjos-development",
