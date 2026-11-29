@@ -11,6 +11,11 @@ branch: "docs/handoff-registry-duplicate-keys"
 head: "main at f947ebb (#1)"
 ---
 
+> **Status: MOVED 2026-11-29.** ADR 0003 keeps only the rule in this repo's
+> skill, so the script stays in substack-dumper. The fix (duplicate keys refused,
+> one-line errors, a test) landed there on branch
+> `refactor/shared-methods-owned-here`. Sections 3-6 are evidence only.
+
 # Handoff: registry.json duplicate keys (2026-11-28)
 
 Origin: substack-dumper `docs/handoffs/2026-11-27-clone-cleanup-2-handoff.md`,

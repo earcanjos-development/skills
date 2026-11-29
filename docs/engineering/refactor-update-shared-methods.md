@@ -1,26 +1,26 @@
 ## What it does
 
-`refactor-update-shared-methods` keeps each shared concept (atomic file writes, timestamps, HTTP clients, start-up helpers) in the one module that **owns** it. A per-project `registry.json` names the owner, the method to use per stack, the libraries it wraps and the patterns that must not appear elsewhere. A stdlib script generates Compound Engineering pack rules from it and checks diffs. A project test fails when someone writes a twin. An allowlist of known offenders may only shrink.
+`refactor-update-shared-methods` keeps each shared concept (file writes, timestamps, HTTP clients, start-up helpers) in the one module that **owns** it. Before code is written or reviewed, the agent finds the owner and calls its method instead of writing a twin or calling the wrapped library directly. Twins found later are moved into the owner.
 
 ## When to reach for it
 
-Type `/refactor-update-shared-methods`, or the agent reaches for it automatically: `check` before writing or reviewing code, `audit` to rank duplicate code, `update` after a refactor, `install` to set it up in a new project.
+Type `/refactor-update-shared-methods`, or the agent reaches for it automatically: `check` before writing or reviewing code, `audit` to find duplicate code worth sharing, `update` after a refactor that moved code into an owner.
 
 ## Common questions
 
-**Why is the registry per project and not in this repo?**
+**Where is the list of owners?**
 
-The owner modules differ per project. This repo ships the mechanism (skill, script, schema, templates). Each project keeps its own data.
+In the project, wherever its `AGENTS.md` says: a section of `AGENTS.md`, a rules file or a registry. The skill names no paths.
 
-**Does a line regex catch every twin?**
+**Does it ship a script or a test?**
 
-No. A copy written differently gets past it, which is why `check` also reads each rule's `applies_when` and `audit` runs a clone detector.
+No, since 0.2.0 (ADR 0003). A project that wants enforcement builds it and names it in its `AGENTS.md`; the skill runs that check. substack-dumper, for example, keeps a registry, a script and a test of its own.
 
-**Which stacks does it support?**
+**Does it work in any stack?**
 
-Any. A stack adds keys under `use`, `wraps` and `instead_of` plus a `scan` entry. The test template is Python.
+Yes. The steps are about code and owners, not about a language.
 
 ## It's working if
 
-- `check` on a diff names the rules it touches and blocks new offenders.
-- The allowlist gets shorter over time, never longer.
+- `check` on a diff names the owner method for each concept it touches and blocks new twins.
+- The project's list of exceptions gets shorter over time, never longer.
