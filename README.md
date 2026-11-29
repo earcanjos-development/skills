@@ -13,6 +13,7 @@ Engineering ([bucket README](./skills/engineering/README.md)), model-invoked:
 
 - **[human-commit](./skills/engineering/human-commit/SKILL.md)**: every commit as a Before / After / Why summary and message, approved before `git commit`.
 - **[human-pr](./skills/engineering/human-pr/SKILL.md)**: every PR with title, Before / After / Why, how verified, risks; no tool footer; approved before `gh pr create`.
+- **[release-versioning](./skills/engineering/release-versioning/SKILL.md)**: a deferred bump in one release PR (Release Please or an alternative per stack); feature PRs never touch the version.
 - **[refactor-update-shared-methods](./skills/engineering/refactor-update-shared-methods/SKILL.md)**: one owner module per shared concept; `check`, `audit`, `update`. Projects own any enforcement (ADR 0003).
 
 Productivity ([bucket README](./skills/productivity/README.md)), model-invoked:

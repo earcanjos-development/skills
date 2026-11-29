@@ -8,7 +8,7 @@ description: Draft and open human-readable pull requests with clear before-and-a
 2. Check that the branch is not the default branch and that no PR already exists for it (`gh api 'repos/<owner>/<repo>/pulls?head=<owner>:<branch>&state=all'`). If one exists, update it instead of opening a second one.
 3. Never include `.env`, credentials, or unrelated changes in the PR; split them out first.
 4. Present a human-readable draft to the user before running `gh pr create`:
-   - **Title:** clear imperative line, max 72 chars, no filler.
+   - **Title:** clear imperative line, max 72 chars, no filler. If the repo releases from Conventional Commits (`release-versioning`), start it with the type: `feat: add offline export`.
    - **Before:** the previous behavior, bug, or limitation in plain language.
    - **After:** what changed and how the system behaves now, from the reader's side.
    - **Why:** the practical reason for the change in one sentence.
