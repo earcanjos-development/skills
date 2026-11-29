@@ -7,20 +7,32 @@ do not carve out a special case.
 
 ## Layout
 
-Skills live in bucket folders under `skills/`:
+Skills live in bucket folders under `skills/` (ADR 0004):
 
-- `engineering/`: daily code work
-- `productivity/`: daily non-code agent workflow
+- always-on, shipped in the plugin:
+  - `engineering/`: daily code work
+  - `productivity/`: daily non-code agent workflow
+  - `documentation/`: keeping docs true
+- opt-in, installed per project through its `skills-lock.json`, never in
+  the plugin:
+  - `web-pwa/`: offline-first web app patterns
+  - `multi-agent/`: several agents or model families (needs the kit)
 - `misc/`: kept around but rarely used, not promoted
 - `in-progress/`: beta, public on purpose, not shipped in the plugin
 - `deprecated/`: no longer used
 
 Create a bucket folder (with its `README.md`) only when its first skill
-arrives.
+arrives. A topic bucket needs at least two skills that only some repos use.
 
-## Promoted skills (engineering/, productivity/)
+Skills written by others are never copied into `skills/`. Each upstream has
+a page in `sources/` and an entry in `sources/sources.json`. We extend an
+upstream skill with a skill of our own, never by editing it. Tool-generated
+skills (OpenSpec, fallow) belong to their tool (ADR 0004).
 
-Every promoted skill has all of these, in the same change:
+## Promoted skills (always-on and opt-in buckets)
+
+Every promoted skill has all of these, in the same change (item 3 for
+always-on buckets only):
 
 1. an entry in the top-level `README.md`, with the name linked to its `SKILL.md`;
 2. an entry in its bucket `README.md`, with the name linked to its `SKILL.md`
@@ -65,9 +77,11 @@ only when the human types it). The bucket README states which.
 ## Scripts
 
 - `scripts/list-skills.sh`: every `SKILL.md`.
-- `scripts/link-skills.sh`: dev only, links every skill outside
-  `deprecated/` and `misc/` into `~/.claude/skills` and `~/.agents/skills`
-  as `earcanjos-<name>`.
+- `scripts/link-skills.sh`: dev only, links the skills listed in
+  `.claude-plugin/plugin.json` (the always-on set) into `~/.claude/skills`
+  and `~/.agents/skills` as `earcanjos-<name>`.
+- `scripts/check-sources.mjs`: latest upstream per source, and stale pins in
+  the project locks passed with `--lock`.
 - Code shipped inside a skill (`<skill>/scripts/`) is stdlib only, so
   projects can vendor it. Ship code only when more than one project uses it
   (ADR 0003).

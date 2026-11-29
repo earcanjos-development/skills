@@ -1,0 +1,17 @@
+## What it does
+
+`crdt-file-handoff` is a pattern from an offline-first phone PWA. Use it when two offline devices must converge on the same data with no server - Yjs CRDT state exported as a versioned file, confirmed import, and the idempotency guarantees that make it safe.
+
+## When to reach for it
+
+The agent reaches for it when the task matches the description above. It is opt-in: install it in a repo with `npx skills add earcanjos-development/skills --skill crdt-file-handoff --rename earcanjos-crdt-file-handoff`.
+
+## Common questions
+
+**Is it tied to Vue or to one project?**
+
+No project paths. Examples use Vue 3 and IndexedDB where the source app did; the rules hold for any framework.
+
+## It's working if
+
+- The pitfalls the skill lists do not show up in review or in tests.

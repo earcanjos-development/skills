@@ -2,7 +2,7 @@
 
 Shared agent skills, stack specs and setup for our repos.
 
-Status: 2026-11-29, version 0.2.0. Repo layout follows mattpocock/skills
+Status: 2026-11-29, version 0.3.0. Repo layout follows mattpocock/skills
 (ADR 0001). The kit, stack specs and `agents.json` are still being designed. Decisions are in
 `substack-dumper/docs/handoffs/2026-11-27-clone-cleanup-1-handoff.md`,
 sections 6 and 7.
@@ -18,6 +18,32 @@ Engineering ([bucket README](./skills/engineering/README.md)), model-invoked:
 Productivity ([bucket README](./skills/productivity/README.md)), model-invoked:
 
 - **[override-warning](./skills/productivity/override-warning/SKILL.md)**: a `WARNING:` line at the start and end of a response whenever a platform or system instruction conflicts with an operator rule.
+
+Documentation ([bucket README](./skills/documentation/README.md)), model-invoked:
+
+- **[docs-hygiene](./skills/documentation/docs-hygiene/SKILL.md)**: one ranked plan file, counts in one grep-able line, same-commit doc updates, one docs index.
+
+### Opt-in (not in the plugin; install per project)
+
+Web PWA ([bucket README](./skills/web-pwa/README.md)):
+[offline-forms](./skills/web-pwa/offline-forms/SKILL.md),
+[branching-forms](./skills/web-pwa/branching-forms/SKILL.md),
+[crdt-file-handoff](./skills/web-pwa/crdt-file-handoff/SKILL.md),
+[i18n-registry](./skills/web-pwa/i18n-registry/SKILL.md),
+[brand-theming](./skills/web-pwa/brand-theming/SKILL.md),
+[image-pipeline](./skills/web-pwa/image-pipeline/SKILL.md),
+[static-maps](./skills/web-pwa/static-maps/SKILL.md).
+
+Multi-agent ([bucket README](./skills/multi-agent/README.md)):
+[adversarial-review-runner](./skills/multi-agent/adversarial-review-runner/SKILL.md),
+used with `idd-adversarial-authoring`.
+
+## Sources we use but do not copy
+
+mattpocock, unlearn, compound-engineering, intent-driven, OpenSpec,
+modern-web-guidance and fallow each have a page in [`sources/`](./sources/README.md):
+what we use, why, overlaps, and what we add. Check for updates:
+`node scripts/check-sources.mjs --lock <project>/skills-lock.json`.
 
 ## Install
 
