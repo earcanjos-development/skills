@@ -10,6 +10,8 @@ repository: "earcanjos-development/skills"
 branch: "main"
 ---
 
+> **Status: SUPERSEDED 2026-11-29 by `2026-11-29-skills-rollout-2-handoff.md`.** Items 1-5, 7 and 8 done or in open PRs; item 6 (OpenSpec 2 in mnq) carried over.
+
 # Handoff: skills rollout, part 1 (2026-11-29)
 
 Replaces `2026-11-27-typescript-stacks-1-handoff.md`: its open decisions are
