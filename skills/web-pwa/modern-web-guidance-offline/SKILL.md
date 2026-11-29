@@ -19,8 +19,11 @@ The upstream skill ships its corpus next to its `SKILL.md`:
 `retrieve` takes. The first `# ` line is the title, and the `## Overview`
 section says what the guide is for.
 
-Find the installed upstream skill folder (the one whose `SKILL.md` has
-`name: modern-web-guidance`), then work inside its `guides/`.
+Find the installed upstream skill folder, then work inside its `guides/`.
+It is the skills folder whose name ends in `modern-web-guidance` and has a
+`guides/` subfolder (`mwg-modern-web-guidance` when installed with our
+prefix). The install rewrites only the `name:` line, so the folder name is
+the reliable mark.
 
 ## Offline flow
 
