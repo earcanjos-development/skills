@@ -32,7 +32,8 @@ Web PWA ([bucket README](./skills/web-pwa/README.md)):
 [i18n-registry](./skills/web-pwa/i18n-registry/SKILL.md),
 [brand-theming](./skills/web-pwa/brand-theming/SKILL.md),
 [image-pipeline](./skills/web-pwa/image-pipeline/SKILL.md),
-[static-maps](./skills/web-pwa/static-maps/SKILL.md).
+[static-maps](./skills/web-pwa/static-maps/SKILL.md),
+[modern-web-guidance-offline](./skills/web-pwa/modern-web-guidance-offline/SKILL.md).
 
 Multi-agent ([bucket README](./skills/multi-agent/README.md)):
 [adversarial-review-runner](./skills/multi-agent/adversarial-review-runner/SKILL.md),
