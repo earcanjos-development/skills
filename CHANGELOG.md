@@ -1,5 +1,11 @@
 # earcanjos-skills
 
+## 0.6.0
+
+### Minor Changes
+
+- [#19](https://github.com/earcanjos-development/skills/pull/19) [`1b0af8d`](https://github.com/earcanjos-development/skills/commit/1b0af8d703cb13a653f0f76e548755b7a3d555d1) Thanks [@earcanjos-development](https://github.com/earcanjos-development)! - web-pwa skills now reference, never copy: an **In code** section names the `@earcanjos/form-*` package and subpath that implements each pattern and points at form-engine's `llms.txt` and package READMEs for the functions, and a **Web platform guidance** section points at GoogleChrome's `modern-web-guidance` (installed unedited as `mwg-modern-web-guidance`) with the commands to install it and `modern-web-guidance-offline`. `crdt-file-handoff` says no package implements it yet (ADR 0010). Used by: earcanjos-development/inquerito-casa, earcanjos-development/viabilidade (modern-web-guidance-offline); next: earcanjos-development/form-engine.
+
 ## 0.5.0
 
 ### Minor Changes
