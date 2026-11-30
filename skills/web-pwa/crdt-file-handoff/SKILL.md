@@ -36,3 +36,7 @@ it as the one legitimate manual refresh; ordinary writes must go through the rea
 
 Simultaneous editing of the same entry still needs a relay. Say so, and treat adding one as a
 premise change (static files -> backend), not a workaround.
+
+## In code
+
+No `@earcanjos/form-*` package implements this yet: the document, the bundle format and the cache nudge live in the app. If a second app needs them, extract them into form-engine first (one owner module per concept, `refactor-update-shared-methods`).

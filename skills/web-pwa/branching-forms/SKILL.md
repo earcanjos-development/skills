@@ -34,3 +34,11 @@ authors will see it.
 
 Progress bars counting the whole template hover at 70% forever when branching hides half the
 questions. Use the visible-set length as the denominator.
+
+## In code
+
+In a JS or TS app, import these from the published packages (earcanjos-development/form-engine, framework-free) instead of writing them again. The package is the code; this skill is the why. Each subpath import pulls in only that module.
+
+- `@earcanjos/form-core/branching`: `getVisibleQuestions`, `isQuestionVisible`, `evaluatePredicate`, `pruneHiddenAnswers` (drop answers a branch hid)
+- `@earcanjos/form-core/answers`: `countMissingRequired` (validates against the visible set)
+- `@earcanjos/form-core/locale-answers`: `remapAnswersToSurvey` (carries answers across languages by option index)

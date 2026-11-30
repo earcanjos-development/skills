@@ -28,3 +28,11 @@ a deleted control leaving a dead key behind and (b) a control renamed ahead of i
 
 Per-language content files (survey templates, data) carry the locale suffix from the registry;
 matching is built from the registry's suffix list, so adding a language never edits a regex.
+
+## In code
+
+In a JS or TS app, import these from the published packages (earcanjos-development/form-engine, framework-free) instead of writing them again. The package is the code; this skill is the why. Each subpath import pulls in only that module.
+
+- `@earcanjos/form-core/survey-files`: `surveyFileForLocale`, `surveyFileFor` (content file names from the locale suffix)
+
+The registry, `t()` and the orphan test stay in the app: they depend on its message files.

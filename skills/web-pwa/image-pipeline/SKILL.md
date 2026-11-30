@@ -27,3 +27,10 @@ export down - skip them and keep building.
 
 Image answers live in an attachments array, not in the form's answer map. Required-question
 validation must treat a non-empty attachment list as the answer - see the offline-forms skill.
+
+## In code
+
+In a JS or TS app, import these from the published packages (earcanjos-development/form-engine, framework-free) instead of writing them again. The package is the code; this skill is the why. Each subpath import pulls in only that module.
+
+- `@earcanjos/form-media/images`: `captureImage`, `compressImage`, `handleImageSelection`, `base64Bytes`; the limits `MAX_IMAGE_EDGE` (1600), `IMAGE_QUALITY` (0.75), `MAX_IMAGES_PER_QUESTION` (6), `MAX_RESPONSE_IMAGE_BYTES`
+- `@earcanjos/form-media/image-format`: `sniffImageMime`, `mimeMatchesSniff` (trust the bytes, not the file name)
