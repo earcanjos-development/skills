@@ -1,5 +1,19 @@
 # earcanjos-skills
 
+## 0.4.0
+
+### Minor Changes
+
+- [#7](https://github.com/earcanjos-development/skills/pull/7) [`6fb2e99`](https://github.com/earcanjos-development/skills/commit/6fb2e99043fccdefe6c9e45946bf9d2351806807) Thanks [@earcanjos-development](https://github.com/earcanjos-development)! - New opt-in skill `web-pwa/modern-web-guidance-offline`: reads the guides of `mwg-modern-web-guidance` from its own `guides/` folder when the upstream `npx` commands cannot run. It replaces viabilidade's local edits to its upstream copy (ADR 0005). Install it next to `mwg-modern-web-guidance`. Used by: earcanjos-development/viabilidade. ADR 0006 keeps the agents-compatibility kit as a separate repo.
+
+- [#8](https://github.com/earcanjos-development/skills/pull/8) [`3270d35`](https://github.com/earcanjos-development/skills/commit/3270d358a1daa07db77439026d33582e7f600ab6) Thanks [@earcanjos-development](https://github.com/earcanjos-development)! - The OpenSpec version (2.2.0) and the intent-driven schema (intent-driven-template v2.0.0) are now pinned in `sources/sources.json`, and `check-sources.mjs --all` reports `tool drift` and `schema drift` per consumer (ADR 0007). Consumers to update: [mnq-lab/mnq#20](https://github.com/mnq-lab/mnq/pull/20), [mnq-lab/agents-compatibility#3](https://github.com/mnq-lab/agents-compatibility/pull/3).
+
+- [#9](https://github.com/earcanjos-development/skills/pull/9) [`7502e30`](https://github.com/earcanjos-development/skills/commit/7502e301e3af2468112c4ae2ff253f1cd75e2c4b) Thanks [@earcanjos-development](https://github.com/earcanjos-development)! - New always-on skill `engineering/release-versioning`: bump the version once, in a release PR built from Conventional Commits, so parallel PRs never conflict. It covers Node, Python (static, dynamic and app versions), Go, Rust, Java, PHP, Ruby and plain files, with GitHub workflows (release-please-action v5, action-semantic-pull-request v6) and GitLab and Bitbucket alternatives. `human-pr` and `human-commit` now add the conventional type in repos that use it. It replaces the hand-made copy in inquerito-casa. Used by: earcanjos-development/inquerito-casa.
+
+### Patch Changes
+
+- [#10](https://github.com/earcanjos-development/skills/pull/10) [`1d97870`](https://github.com/earcanjos-development/skills/commit/1d97870eb878af1a7ff4db396fc74c10a2d1b5a4) Thanks [@earcanjos-development](https://github.com/earcanjos-development)! - `release-versioning`: new "Rolling it out" and "Reading a run" sections, from the first rollouts (stale manifest after an early release PR, Actions permission checked up front, release PRs that run no CI under `GITHUB_TOKEN`). Used by: earcanjos-development/inquerito-casa, earcanjos-development/viabilidade.
+
 ## 0.3.0
 
 ### Minor Changes
