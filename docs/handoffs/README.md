@@ -12,9 +12,9 @@ knowledge went; its body is never edited after that.
 
 Run `node scripts/resume.mjs` for the live list.
 
-`2026-11-30-skills-rollout-4-handoff.md` (2026-11-30): refresh the consumer
-locks, release this repo, refresh the mnq checkout, then per-machine and
-follow-up items.
+`2026-11-30-skills-rollout-4-handoff.md` (2026-11-30): merge the lock
+refreshes, fallow-baseline (ADR 0008) and release 0.4.0, then adopt fallow in
+inquerito-casa, mnq and form-engine.
 
 ## Executed / closed (evidence only)
 

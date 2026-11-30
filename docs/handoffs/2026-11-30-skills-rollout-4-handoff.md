@@ -1,11 +1,11 @@
 ---
 artifact_contract: "ce-handoff/v1"
 created_at: "2026-11-30T11:30:00Z"
-title: "skills: refresh the consumer locks, release the skills, then small follow-ups"
-summary: "Every rollout PR is merged (skills#8-#10, mnq#20, agents-compatibility#3, viabilidade#9, inquerito-casa#8-#9). Left: 4 lock drifts from skills#9/#10, a skills release for 4 pending changesets, mnq main checkout refresh, per-machine OpenSpec 2.2.0, and small follow-ups."
+title: "skills: merge the lock refreshes, fallow-baseline and release 0.4.0; then fallow in more repos"
+summary: "Every rollout PR is merged. Open: lock refreshes (inquerito-casa#12, viabilidade#10, substack-dumper#106), fallow-baseline (skills#13, ADR 0008) and its viabilidade PR (#11), release 0.4.0 (skills#12, rerun after #13). Next: fallow in inquerito-casa, mnq, form-engine."
 keywords: ["rollout", "release-versioning", "openspec", "drift", "changesets"]
 cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
-resume_focus: "Run node scripts/resume.mjs, then node scripts/check-sources.mjs --all: it prints 4 problems today; after section 2 items 1-2 it must print 0."
+resume_focus: "Run node scripts/resume.mjs; check the PRs in section 2 merged; node scripts/check-sources.mjs --all must print 0 problem(s)."
 repository: "earcanjos-development/skills"
 branch: "main"
 ---
@@ -21,54 +21,70 @@ Replaces `2026-11-29-skills-rollout-3-handoff.md`.
   agents-compatibility#3 (kit v8), viabilidade#9 and inquerito-casa#8-#9
   (Release Please, manifest mode, squash only).
 - inquerito-casa releases work: v1.0.0 (2026-11-29), v1.0.1 (2026-11-30).
-- viabilidade Actions permission is now `write` with
-  `can_approve_pull_request_reviews: true`. No release yet: nothing
-  user-facing has landed since the bootstrap.
-- Worktrees `trading/mnq-wt/openspec-2` and
-  `agents-compatibility-wt/kit-openspec-2` and their branches removed.
+- viabilidade Actions permission is `write` with
+  `can_approve_pull_request_reviews: true`.
+- mnq main checkout at `17a1fec` (#20): `npm ci`, `link-adapters` run
+  (22 skills, 12 `openspec-*`, no `/opsx-*` left). Restart the agents there.
+- Per machine (operator, 2026-11-30): global `openspec` 2.2.0, profile
+  fixed. The mattpocock-skills plugin still reports 1.3.1 as latest: the
+  marketplace has not picked up upstream v1.3.2. Retry later.
+- fallow survey with 3.51, no config, 2026-11-30 (ADR 0008):
+  - inquerito-casa: 55 dead-code findings, 2.1% duplication
+  - mnq: 108 findings, 2.8% duplication
+  - form-engine: 3 findings, 0% duplication
+  - viabilidade: 0 findings, 2.0% duplication
 
-## 2. Next, in order
+## 2. Open PRs, merge in this order
 
-1. **Refresh the release-versioning lock** in inquerito-casa and viabilidade
-   (pinned at `7502e30`, upstream changed in skills#10):
-   `npm run skills:add -- earcanjos-development/skills --skill release-versioning --rename earcanjos-release-versioning`,
-   or `npx skills update`, then one PR per repo (`chore:` title).
-2. **Refresh human-commit and human-pr** in substack-dumper (pinned at
-   `f947ebb`, upstream added the conventional-type sentence in skills#9). Its
-   main checkout is on `refactor/substack-fetchers-on-get` with a worktree
-   open: work in a new worktree. The sentence only applies where a repo uses
-   Conventional Commits; substack-dumper does not, so the refresh is harmless.
-3. `node scripts/check-sources.mjs --all` prints `0 problem(s)`.
-4. **Release this repo:** 4 changesets are pending (`mwg-offline`,
-   `openspec-pin`, `release-versioning`, `release-versioning-lessons`). Run
-   `npm run version`, check `npm run check-plugin-version` and
-   `claude plugin validate .`, then a release PR.
-5. **mnq main checkout** is at `fc2646e`, behind `origin/main` (`17a1fec`,
-   #20) and still has 10 `/opsx-*` files in `.claude/commands`. Run `git pull`,
-   `npm ci`, `node .agents/scripts/link-adapters.ts`, then restart the agents
-   so they load the `openspec-*` skills.
+1. Lock refreshes: inquerito-casa#12, viabilidade#10 (release-versioning),
+   substack-dumper#106 (human-commit, human-pr, plus the `skills:add` fix).
+   All `chore:`, so no release.
+2. **skills#13** `fallow-baseline`: fallow pinned at 3.51.0, the AGENTS.md
+   template, and `check-sources` checking every pinned tool (ADR 0008).
+3. **viabilidade#11**: AGENTS.md from the template, fallow pinned at exactly
+   3.51.0, `earcanjos-fallow-baseline` in the lock. Merge after skills#13.
+4. **skills#12** release 0.4.0: after #13 merges, rebase it, rerun
+   `GITHUB_TOKEN=$(gh auth token) npm run version` so the fallow-baseline
+   changeset is included, and fix the generator's cross-repo links
+   (mnq-lab/mnq#20, mnq-lab/agents-compatibility#3) by hand again.
+5. skills#11 (this handoff).
+6. `node scripts/check-sources.mjs --all` prints `0 problem(s)`.
+7. Remove the worktrees: `inquerito-casa-wt/skills-refresh`,
+   `moura-imobiliario/viabilidade-wt/skills-refresh` and `fallow-baseline`,
+   `substack-dumper-wt/refresh-human-skills`.
 
-## 3. Per machine
+## 3. Next: fallow in more TypeScript repos
 
-- **Global CLI is 1.14.1.** Run `npm i -g @fission-ai/openspec@2.2.0`, or use
-  `npx openspec` inside repos.
-- **OpenSpec profile:** `~/.config/openspec/config.json` is a `custom` profile
-  without the `update` workflow. Run `openspec config profile` to add it, or
-  `openspec config profile core`.
-- **mattpocock-skills plugin** is 1.3.1. Upstream tagged v1.3.2; retry
-  `claude plugin update mattpocock-skills@claude-plugins-official`.
+One PR per repo, following `earcanjos-fallow-baseline`. Adding fallow
+doesn't require fixing the existing findings: the audit gate blocks only new
+ones. Each PR lists its counts. Each PR adds a `fallow` entry to that repo's
+`consumers.json` line here.
+
+- **inquerito-casa:** `npm i -D --save-exact fallow@3.51.0`, then
+  `.fallowrc.json` with its entry points. Its AGENTS.md is hand-written: add
+  only the missing template sections, then run `fallow agent install`.
+  Expect fewer than 55 findings once the entry points are named.
+- **mnq:** the same steps through mnq's own rules (ADR via its `adr.ts`,
+  merge with `npm run mnq -- pr`). It is a workspace monorepo: use
+  `--workspace` and check whether its own JS checks (`js-exceptions.ts`)
+  overlap with fallow before adding a gate. 26 of its 108 findings are
+  unused files, likely entry points fallow cannot see.
+- **form-engine:** no `skills-lock.json` and no AGENTS.md rules yet. Give it
+  a lock first (and a `consumers.json` line), then fallow. 3 unused
+  dependencies to look at.
 
 ## 4. Open, smaller
 
 - **First viabilidade release:** after the first `feat:` or `fix:` lands,
-  check the release PR opens (Settings are now right). Expect no CI on it
-  (`GITHUB_TOKEN`), see the skill's "Reading a run".
+  check the release PR opens. Expect no CI on it (`GITHUB_TOKEN`), see
+  release-versioning's "Reading a run".
 - **mnq `checks`/cli `test` fail in a worktree:** `js-exceptions.ts` resolves
   repos from `workspace.json` relative to `automation/trading/`. CI is fine.
   Small mnq fix: resolve from the git toplevel.
-- **viabilidade `AGENTS.md`** is still mostly the fallow template (empty
-  Project overview, Commands).
 - **Kit `agents/cursor/STATUS.md`** still names `/opsx-*` as a past test
   result. Retest Cursor with the OpenSpec 2 skills.
-- **substack-dumper** stays without Release Please on purpose: its
-  `CHANGELOG.md` is hand-written history with a no-tags rule.
+- **substack-dumper** stays without Release Please on purpose (hand-written
+  CHANGELOG, no tags). It pins `skills` 1.9.0, the others 1.9.1.
+- **viabilidade main checkout** has an untracked
+  `.agents/skills/modern-web-guidance/` (not ours, left alone) and a
+  `node_modules` with fallow 3.48.0. Run `npm ci` there after #11 merges.
