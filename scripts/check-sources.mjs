@@ -7,7 +7,8 @@
 //   node scripts/check-sources.mjs --lock <file>   + a local lock (repeatable; e.g. an unmerged branch)
 //
 // With --all it also checks what we pin here for every consumer (ADR 0007): a
-// tool version (`pin` on a tool source, read from the consumer's package.json)
+// tool version (`pin` on a tool source, read from the package.json that the
+// consumer's entry keyed by the source id names, e.g. `openspec`, `fallow`)
 // and upstream schemas (`schemas[].pin` on a source, compared as git trees).
 //
 // "Out of date" compares the skill folder's git tree at the pinned commit with
@@ -94,17 +95,17 @@ if (flag("--all")) {
   const tools = sources.filter((s) => s.tool && s.pin);
   const schemas = sources.flatMap((s) => (s.schemas ?? []).map((sc) => ({ ...sc, repo: s.repo })));
   for (const c of consumers) {
-    const cfg = c.openspec;
-    if (!cfg) continue;
-    if (cfg.package) {
-      const pkg = remoteJson(c.repo, cfg.package);
-      for (const t of tools) {
-        const have = pkg?.devDependencies?.[t.tool] ?? pkg?.dependencies?.[t.tool];
-        if (have === undefined) continue;
-        if (have !== t.pin) { console.log(`tool drift     ${c.repo}:${cfg.package}: ${t.tool} ${have} (pinned here ${t.pin})`); problems++; }
-      }
+    // Each tool is checked where the consumer's entry keyed by the source id
+    // (`openspec`, `fallow`) names its package.json.
+    for (const t of tools) {
+      const file = c[t.id]?.package;
+      if (!file) continue;
+      const pkg = remoteJson(c.repo, file);
+      const have = pkg?.devDependencies?.[t.tool] ?? pkg?.dependencies?.[t.tool];
+      if (have === undefined) { console.log(`tool missing   ${c.repo}:${file}: no ${t.tool} (pinned here ${t.pin})`); problems++; continue; }
+      if (have !== t.pin) { console.log(`tool drift     ${c.repo}:${file}: ${t.tool} ${have} (pinned here ${t.pin})`); problems++; }
     }
-    for (const [id, path] of Object.entries(cfg.schemas ?? {})) {
+    for (const [id, path] of Object.entries(c.openspec?.schemas ?? {})) {
       const sc = schemas.find((x) => x.id === id);
       if (!sc) { console.log(`unknown schema ${c.repo}: ${id} (add it to a source in sources/sources.json)`); continue; }
       const want = treeSha(sc.repo, sc.pin, sc.path);
