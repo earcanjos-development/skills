@@ -2,7 +2,7 @@
 
 Shared agent skills, stack specs and setup for our repos.
 
-Status: 2026-11-29, version 0.3.0. Repo layout follows mattpocock/skills
+Status: 2026-11-30, version 0.5.0. Repo layout follows mattpocock/skills
 (ADR 0001). The kit, stack specs and `agents.json` are still being designed. Decisions are in
 `substack-dumper/docs/handoffs/2026-11-27-clone-cleanup-1-handoff.md`,
 sections 6 and 7.

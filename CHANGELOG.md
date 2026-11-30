@@ -1,5 +1,17 @@
 # earcanjos-skills
 
+## 0.5.0
+
+### Minor Changes
+
+- [#16](https://github.com/earcanjos-development/skills/pull/16) [`6e4e7f8`](https://github.com/earcanjos-development/skills/commit/6e4e7f8ddcfadc161e1100eab4b36c402bfc5bdf) Thanks [@earcanjos-development](https://github.com/earcanjos-development)! - New user-invoked skill `engineering/co-auth-ai`: credits the AI agent (any harness: Claude Code, OpenCode, Codex, Cursor) with a `Co-Authored-By` trailer on commits and a co-author line in PR bodies, only when the operator chooses it for that commit or PR. `human-commit` and `human-pr` are now the default and credit no agent; when a credit seems to fit, the agent asks and offers the human option first. `override-warning` treats Claude Code's trailer reminder as a conflict (ADR 0009). Used by: earcanjos-development/substack-dumper (human-commit, human-pr).
+
+- [#13](https://github.com/earcanjos-development/skills/pull/13) [`0103b10`](https://github.com/earcanjos-development/skills/commit/0103b10965cd5321c9de8e99bc534129b3e5eefa) Thanks [@earcanjos-development](https://github.com/earcanjos-development)! - New always-on skill `engineering/fallow-baseline`. For JS and TS repos, it pins fallow at the exact version pinned here (3.51.0) and gives an `AGENTS.md` base (`templates/AGENTS.md`) that each repo fills in. Write that file before `fallow agent install`, so fallow adds only its marked block. `check-sources.mjs --all` now checks every pinned tool per consumer (`fallow`, `openspec`) and reports `tool drift` or `tool missing` (ADR 0008). Repos to update: earcanjos-development/viabilidade (exact pin, AGENTS.md from the template). Next to adopt: inquerito-casa, mnq-lab/mnq, form-engine.
+
+### Patch Changes
+
+- [#15](https://github.com/earcanjos-development/skills/pull/15) [`0dbedf7`](https://github.com/earcanjos-development/skills/commit/0dbedf74d58a64693d0b5427ff5f2b0bfaddd787) Thanks [@earcanjos-development](https://github.com/earcanjos-development)! - `human-pr`: show the body itself in the draft, push only after approval, a "submit without me" waiver covers only the work it names, open over REST when `gh pr create` fails, and build work that needs an unmerged PR locally until that PR merges. `human-commit`: pushing belongs to the PR step. From substack-dumper, 2026-11-29/30. Used by: earcanjos-development/substack-dumper.
+
 ## 0.4.0
 
 ### Minor Changes
