@@ -23,28 +23,10 @@ const ID_RE = /^[a-z0-9-]+$/;
 const env = process.env;
 const dry = env.DRY_RUN === "1";
 
+// Drops // and /* */ comments outside strings, and trailing commas.
 export function stripJsonc(text) {
-  let out = "";
-  let inString = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (inString) {
-      out += c;
-      if (c === "\\") out += text[++i] ?? "";
-      else if (c === '"') inString = false;
-    } else if (c === '"') {
-      inString = true;
-      out += c;
-    } else if (c === "/" && text[i + 1] === "/") {
-      while (i < text.length && text[i] !== "\n") i++;
-      out += "\n";
-    } else if (c === "/" && text[i + 1] === "*") {
-      i = text.indexOf("*/", i + 2);
-      if (i < 0) break;
-      i++;
-    } else out += c;
-  }
-  return out.replace(/,(\s*[}\]])/g, "$1");
+  const noComments = text.replace(/("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (m, str) => str ?? "");
+  return noComments.replace(/("(?:\\.|[^"\\])*")|,(\s*[}\]])/g, (m, str, close) => str ?? close);
 }
 
 export function listTargets(dir = ".") {
@@ -142,6 +124,7 @@ async function gh(method, path, body) {
 }
 
 async function findIssue(repo) {
+  if (dry) return null;
   const open = await gh("GET", `/repos/${repo}/issues?labels=${LABEL}&state=open&per_page=1`);
   return open[0] ?? null;
 }
@@ -171,28 +154,36 @@ async function canDeploy(repo, user) {
   return ["admin", "maintain", "write"].includes(p.role_name ?? p.permission);
 }
 
+function readEvent() {
+  const path = env.GITHUB_EVENT_PATH;
+  return path && existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : {};
+}
+
+// Ticks on the dashboard issue. A tick on a row whose config was removed
+// since the last render is ignored, and so is a tick without write access.
+async function chooseFromIssue(repo, event, targets) {
+  const known = new Set(["all", ...targets.map((t) => t.id)]);
+  const ids = ticked(event.issue?.body).filter((id) => known.has(id));
+  if (!ids.length) return [];
+  const sender = event.sender?.login ?? "";
+  if (await canDeploy(repo, sender)) return select(ids.join(" "), targets);
+  console.log(`ignored ticks by ${sender} (no write access)`);
+  return [];
+}
+
+export function queue(state, chosen, run) {
+  for (const t of chosen) state[t.id] = { ...state[t.id], status: "queued", run };
+  return state;
+}
+
 async function plan() {
   const repo = env.GITHUB_REPOSITORY;
   const targets = listTargets();
-  const event = env.GITHUB_EVENT_PATH && existsSync(env.GITHUB_EVENT_PATH) ? JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, "utf8")) : {};
-  let issue = null;
-  let chosen = [];
-  let note = "";
-  if (env.GITHUB_EVENT_NAME === "issues") {
-    issue = event.issue;
-    // A tick on a row whose config was removed since the last render is ignored.
-    const known = new Set(["all", ...targets.map((t) => t.id)]);
-    const ids = ticked(issue?.body).filter((id) => known.has(id));
-    const sender = event.sender?.login ?? "";
-    if (ids.length && (await canDeploy(repo, sender))) chosen = select(ids.join(" "), targets);
-    else if (ids.length) note = `ignored ticks by ${sender} (no write access)`;
-  } else {
-    chosen = select(env.INPUT_TARGETS, targets);
-    issue = dry ? null : await findIssue(repo);
-  }
-  const state = readState(issue?.body);
-  for (const t of chosen) state[t.id] = { ...state[t.id], status: "queued", run: env.GITHUB_RUN_ID };
-  if (note) console.log(note);
+  const fromIssue = env.GITHUB_EVENT_NAME === "issues";
+  const event = fromIssue ? readEvent() : {};
+  const chosen = fromIssue ? await chooseFromIssue(repo, event, targets) : select(env.INPUT_TARGETS, targets);
+  const issue = fromIssue ? event.issue : await findIssue(repo);
+  const state = queue(readState(issue?.body), chosen, env.GITHUB_RUN_ID);
   await writeIssue(repo, issue, renderBody(targets, state, repo));
   output("matrix", JSON.stringify(chosen));
   output("any", chosen.length ? "true" : "false");
@@ -215,23 +206,31 @@ function result(id, logPath, status) {
   output("url", urls[0] ?? "");
 }
 
-async function render(dir = "deploy-results") {
-  const repo = env.GITHUB_REPOSITORY;
-  const targets = listTargets();
-  const issue = dry ? null : await findIssue(repo);
-  const state = readState(issue?.body);
-  if (existsSync(dir)) {
-    for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
-      const { id, ...record } = JSON.parse(readFileSync(`${dir}/${file}`, "utf8"));
-      if (!ID_RE.test(id)) continue;
-      // A failed deploy keeps the last good URL and commit visible.
-      state[id] = record.status === "failed" ? { ...state[id], status: "failed", at: record.at, run: record.run } : record;
-    }
+// Folds deploy-result-*.json into the state. A failed deploy keeps the last
+// good URL and commit visible; a target still queued by this run failed early.
+export function mergeResults(state, records, run) {
+  for (const { id, ...record } of records) {
+    if (!ID_RE.test(id)) continue;
+    state[id] = record.status === "failed" ? { ...state[id], status: "failed", at: record.at, run: record.run } : record;
   }
   for (const [id, s] of Object.entries(state)) {
-    if (s.status === "queued" && s.run === env.GITHUB_RUN_ID) state[id] = { ...s, status: "failed (no result)" };
+    if (s.status === "queued" && s.run === run) state[id] = { ...s, status: "failed (no result)" };
   }
-  await writeIssue(repo, issue, renderBody(targets, state, repo));
+  return state;
+}
+
+function readResults(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => JSON.parse(readFileSync(`${dir}/${f}`, "utf8")));
+}
+
+async function render(dir = "deploy-results") {
+  const repo = env.GITHUB_REPOSITORY;
+  const issue = await findIssue(repo);
+  const state = mergeResults(readState(issue?.body), readResults(dir), env.GITHUB_RUN_ID);
+  await writeIssue(repo, issue, renderBody(listTargets(), state, repo));
 }
 
 const isMain = import.meta.url === `file://${process.argv[1]}`;

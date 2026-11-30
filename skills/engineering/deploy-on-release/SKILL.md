@@ -38,6 +38,7 @@ Copy both templates into the repo, unchanged except where marked:
 |---|---|
 | [templates/deploy-workers.yml](./templates/deploy-workers.yml) | `.github/workflows/deploy-workers.yml` |
 | [templates/deploy-dashboard.mjs](./templates/deploy-dashboard.mjs) | `.github/scripts/deploy-dashboard.mjs` |
+| [templates/deploy-dashboard.test.mjs](./templates/deploy-dashboard.test.mjs) | `.github/scripts/deploy-dashboard.test.mjs` |
 
 Then:
 
@@ -45,7 +46,11 @@ Then:
    `wrangler.<id>.jsonc` at the repo root. Each config's `build.command`
    builds that target; `wrangler deploy` runs it.
 2. **wrangler** pinned exactly in `devDependencies`.
-3. **Release Please calls the deploy.** In `release-please.yml`, give the
+3. **Tests:** add `node --test .github/scripts/deploy-dashboard.test.mjs` to
+   the PR checks. If the repo runs Vitest, exclude `.github/**` (those are
+   `node:test` files). The tests keep fallow's complexity gate green on the
+   script.
+4. **Release Please calls the deploy.** In `release-please.yml`, give the
    step `id: release`, expose `release_created`, and add:
 
    ```yaml
@@ -61,7 +66,7 @@ Then:
        secrets: inherit
    ```
 
-4. **The operator, once** (the agent cannot):
+5. **The operator, once** (the agent cannot):
    - repo secrets `CLOUDFLARE_API_TOKEN` (an API token with
      *Workers Scripts: Edit*) and `CLOUDFLARE_ACCOUNT_ID`;
    - in each Worker: *Settings > Builds > Disconnect* (Workers Builds off);
@@ -94,3 +99,5 @@ when a second host needs it.
 - Merging a feature PR starts no build on the host.
 - Merging the Release Please PR deploys every target once.
 - The dashboard lists exactly the `wrangler*.jsonc` files, and a tick deploys.
+- In use: earcanjos-development/inquerito-casa (four brand Workers) and
+  earcanjos-development/viabilidade (one).
