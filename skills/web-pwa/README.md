@@ -4,6 +4,10 @@ Patterns for offline-first web apps that run on phones, taken from a
 21k-line offline PWA (inquerito-casa). Not in the plugin: install only in
 repos that need them (ADR 0004).
 
+Most of the code behind these patterns is published as `@earcanjos/form-*`
+(earcanjos-development/form-engine). Each skill's **In code** section names
+the package and functions to import instead of rewriting them (ADR 0010).
+
 ```bash
 DISABLE_TELEMETRY=1 npx skills add earcanjos-development/skills --skill <name> \
   --rename earcanjos-<name> --agent claude-code codex cursor github-copilot opencode -y

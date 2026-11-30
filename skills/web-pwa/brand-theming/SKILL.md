@@ -31,3 +31,9 @@ Generated tokens + a hand-written structural sheet coexist: the structural sheet
 next to those rules in the same sheet - `:global(#app) .foo` in a scoped block compiles to a
 bare `#app` rule that lands on the app root. See the docs-hygiene skill for how the sheet is
 migrated to scoped styles one component at a time.
+
+## In code
+
+In a JS or TS app, import these from the published packages (earcanjos-development/form-engine, framework-free) instead of writing them again. The package is the code; this skill is the why. Each subpath import pulls in only that module.
+
+- `@earcanjos/form-core/contrast`: `contrastRatio`, `meetsContrast`, `AA_NORMAL_TEXT` (4.5), `AA_LARGE_TEXT` (3), `AUDITED_PAIRS` (the token pairs the audit checks)

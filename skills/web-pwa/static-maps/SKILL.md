@@ -29,3 +29,10 @@ When offline, say the picture is unavailable instead of showing an empty grey bo
 A location is shared as a Google Maps link (WhatsApp unfurls it as a tappable card; an image
 cannot be navigated to) via the OS share sheet, falling back to the clipboard - and telling the
 user which happened.
+
+## In code
+
+In a JS or TS app, import these from the published packages (earcanjos-development/form-engine, framework-free) instead of writing them again. The package is the code; this skill is the why. Each subpath import pulls in only that module.
+
+- `@earcanjos/form-geo/geo`: `staticMap`, `tileUrl`, `toTileCoordinates`, `googleMapsUrl`, `capturePosition`, `shareLocations`, `canShare`
+- `@earcanjos/form-geo/tile-cache`: `cachedTileUrl`, `rememberTile` (Cache API, degrades to the network URL)

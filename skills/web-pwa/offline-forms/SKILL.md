@@ -45,3 +45,12 @@ ORM/store wrappers that auto-sync on creation can drop writes made while the wra
 initializing. In one real app, `@rstore/offline` needed `syncImmediately: false` plus an explicit
 `await store.$sync()` - the eager default silently dropped writes. Highest-severity bug of the
 project. Audit your wrapper's initialization order.
+
+## In code
+
+In a JS or TS app, import these from the published packages (earcanjos-development/form-engine, framework-free) instead of writing them again. The package is the code; this skill is the why. Each subpath import pulls in only that module.
+
+- `@earcanjos/form-core/answers`: `hasAnswerValue` (unanswered vs empty), `countMissingRequired` (answers map and attachments), `stableStringify` (sorted-key snapshot for dirty tracking)
+- `@earcanjos/form-types`: `AnswerValueSchema`, `ResponseSchema` (Zod)
+
+The storage probe, the leave guards and the store-wrapper audit stay in the app: they depend on its router and store.
