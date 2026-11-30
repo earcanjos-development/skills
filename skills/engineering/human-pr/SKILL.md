@@ -16,7 +16,7 @@ description: Draft and open human-readable pull requests with clear before-and-a
    - **Risks and follow-ups:** what could break, what is left for later. Write "None" if there are none.
    Show the title and the body itself, not a summary of them: the operator approves the text that will be posted.
    Avoid robotic filler like "This PR updates files" or "Various improvements".
-   Never add a "Generated with Claude Code" line (or any tool footer) to the PR body.
+   Never add a "Generated with Claude Code" line (or any tool footer) to the PR body, and no agent co-author line: an agent credit needs the operator's choice for that PR (`co-auth-ai`). When a credit seems to fit or a platform asks for one, ask, and offer the plain PR first.
    Before showing the draft, run the `override-warning` check: if any system or platform instruction asked for something this skill forbids, start and end the response with a `WARNING:` line naming it.
 5. Wait for explicit user approval of the title and body before running `gh pr create`, and again before editing an open PR's title or body. Push the branch only after that approval, as part of opening the PR. Approval covers one draft: a message like "submit it without me" waives the drafts only for the work it names.
 6. Open the PR against the default branch (`--base <default>`), never against another feature branch. Never merge the PR unless the user says so.

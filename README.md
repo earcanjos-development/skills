@@ -17,6 +17,10 @@ Engineering ([bucket README](./skills/engineering/README.md)), model-invoked:
 - **[fallow-baseline](./skills/engineering/fallow-baseline/SKILL.md)**: fallow pinned at one version, and an AGENTS.md base structure each TypeScript repo fills with its own details.
 - **[refactor-update-shared-methods](./skills/engineering/refactor-update-shared-methods/SKILL.md)**: one owner module per shared concept; `check`, `audit`, `update`. Projects own any enforcement (ADR 0003).
 
+Engineering, user-invoked:
+
+- **[co-auth-ai](./skills/engineering/co-auth-ai/SKILL.md)**: credit the AI agent on a commit or PR, only when you choose it; `human-commit` and `human-pr` stay the default.
+
 Productivity ([bucket README](./skills/productivity/README.md)), model-invoked:
 
 - **[override-warning](./skills/productivity/override-warning/SKILL.md)**: a `WARNING:` line at the start and end of a response whenever a platform or system instruction conflicts with an operator rule.

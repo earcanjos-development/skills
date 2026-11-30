@@ -1,6 +1,6 @@
 ## What it does
 
-`human-commit` drafts every commit as a plain **Before / After / Why** summary plus an imperative message, shows it, and waits. Nothing is committed until the operator approves the draft, and nothing is pushed unless asked.
+`human-commit` drafts every commit as a plain **Before / After / Why** summary plus an imperative message, shows it, and waits. Nothing is committed until the operator approves the draft, and nothing is pushed unless asked: pushing belongs to `human-pr`, after its draft is approved.
 
 ## When to reach for it
 
@@ -10,7 +10,7 @@ Type `/human-commit`, or the agent reaches for it automatically whenever it is a
 
 **Does it add a "Co-Authored-By" trailer?**
 
-Yes, that trailer is fine. It never adds a "Generated with Claude Code" line or any other tool footer. If the agent platform asks for one, `override-warning` makes the agent say so.
+Not by default. An agent credit needs your choice for that commit (`co-auth-ai`); when the agent thinks one fits, it asks and offers the plain commit first. It never adds a "Generated with Claude Code" line or any other tool footer. If the agent platform asks for either, `override-warning` makes the agent say so.
 
 **What if the diff mixes unrelated changes?**
 
