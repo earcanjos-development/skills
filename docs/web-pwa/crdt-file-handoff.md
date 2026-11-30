@@ -12,6 +12,11 @@ The agent reaches for it when the task matches the description above. It is opt-
 
 No project paths. Examples use Vue 3 and IndexedDB where the source app did; the rules hold for any framework.
 
+**Is there a package for it?**
+
+Not yet. The code lives in the app; a second app that needs it extracts it into form-engine first.
+
 ## It's working if
 
 - The pitfalls the skill lists do not show up in review or in tests.
+- Nobody copies the handoff code into a second app; it moves to form-engine instead.
