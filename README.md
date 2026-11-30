@@ -13,7 +13,7 @@ work in [`docs/handoffs/`](./docs/handoffs/README.md).
   modern-web-guidance, mattpocock, unlearn, intent-driven, fallow, OpenSpec)
   are referenced: each project installs them from upstream, pinned in its
   `skills-lock.json`, and never edits them.
-- **Always-on skills** (commits, PRs, releases, fallow, docs and more) come with the
+- **Always-on skills** (commits, PRs, releases, deploys, fallow, docs and more) come with the
   Claude Code plugin: `claude plugin install earcanjos-skills@earcanjos`.
 - **Opt-in skills** (web-pwa, multi-agent, any upstream) go into one project:
   `npm run skills:add -- <repo> --skill <name> --rename <prefix>-<name> -y`.
@@ -72,6 +72,7 @@ Engineering ([bucket README](./skills/engineering/README.md)), model-invoked:
 - **[human-pr](./skills/engineering/human-pr/SKILL.md)**: every PR with title, Before / After / Why, how verified, risks; no tool footer; approved before `gh pr create`.
 - **[release-versioning](./skills/engineering/release-versioning/SKILL.md)**: a deferred bump in one release PR (Release Please or an alternative per stack); feature PRs never touch the version.
 - **[fallow-baseline](./skills/engineering/fallow-baseline/SKILL.md)**: fallow pinned at one version, and an AGENTS.md base structure each TypeScript repo fills with its own details.
+- **[deploy-on-release](./skills/engineering/deploy-on-release/SKILL.md)**: production deploys when a release is cut, not on every merge; for Cloudflare Workers, a workflow called by Release Please and a Deploy dashboard issue with one tick box per Worker.
 - **[refactor-update-shared-methods](./skills/engineering/refactor-update-shared-methods/SKILL.md)**: one owner module per shared concept; `check`, `audit`, `update`. Projects own any enforcement (ADR 0003).
 
 Engineering, user-invoked:
