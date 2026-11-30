@@ -9,4 +9,5 @@ The agent reaches for these when a task fits; you can also type them.
 - **[human-commit](./human-commit/SKILL.md)**: Draft every commit as a Before / After / Why summary and message, and wait for approval before `git commit`.
 - **[human-pr](./human-pr/SKILL.md)**: Draft every PR (title, Before / After / Why, how verified, risks), no tool footer, and wait for approval before `gh pr create`.
 - **[release-versioning](./release-versioning/SKILL.md)**: Bump the version once, in a release PR built from Conventional Commits, so parallel PRs never conflict. Covers Node, Python, Go, Rust, Java and plain files, on GitHub, GitLab and Bitbucket.
+- **[fallow-baseline](./fallow-baseline/SKILL.md)**: Our layer on upstream fallow-setup for JS and TS repos: exact fallow pin, AGENTS.md base from `templates/`, written before `fallow agent install` so its block stays apart.
 - **[refactor-update-shared-methods](./refactor-update-shared-methods/SKILL.md)**: Keep each shared concept in the one module that owns it: `check` before writing code, `audit` for twins, `update` after a refactor.
