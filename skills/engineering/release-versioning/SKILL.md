@@ -100,3 +100,30 @@ Workflows, config and per-language files are in
 - If title validation feels too strict, make it a warning, and accept that
   non-conventional commits produce no release. Write that trade-off in
   `AGENTS.md`.
+
+## Rolling it out
+
+1. Land the release config first, then let the bot open its first release PR.
+   If a release PR from an older config is open, close it before merging a
+   config change. If it ships anyway, set `.release-please-manifest.json` to
+   the version it shipped (inquerito-casa, 2026-11-29: release 1.0.0 merged
+   while the manifest still said 0.0.1).
+2. `bootstrap-sha` is read only until the first release exists. After that the
+   last release tag is the starting point.
+3. Check the repo setting before the first `feat:` or `fix:` lands:
+   `gh api repos/{owner}/{repo}/actions/permissions/workflow` must show
+   `"can_approve_pull_request_reviews": true`. Without it the job still passes
+   while there is nothing to release ("No user facing commits found"), then
+   fails on the first real release.
+
+## Reading a run
+
+- `No user facing commits found since ... - skipping`: only `chore`, `docs` or
+  `ci` commits landed, so no release PR is due. This is fine.
+- Release PR opened, but no checks ran on it: a PR opened with
+  `GITHUB_TOKEN` starts no `pull_request` workflows, so only external apps
+  (Cloudflare, Netlify) report. That is acceptable when CI also runs on push to
+  the default branch before any deploy. Otherwise give the action an app token
+  or a PAT (`token:` input).
+- A release PR with the wrong version: check the manifest against the last
+  tag, then the merge method (see above).
