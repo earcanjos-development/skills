@@ -1,0 +1,103 @@
+---
+name: deploy-on-release
+description: Deploy production when a release is cut, not on every merge, so ten merged PRs cost one build and one deploy. Covers Cloudflare Workers (a GitHub Actions deploy called from Release Please, plus a Deploy dashboard issue with one tick box per Worker) and how to stop the host's own Git builds. Use when a repo's host builds or deploys on every push to main, when build minutes run short, or when adding or removing a deploy target.
+---
+
+# Deploy on release
+
+Merging a PR changes `main`; it does not ship. Production changes when a
+release is cut (`release-versioning`: merging the Release Please PR), or when
+someone with write access asks for it. Everything else builds nothing on the
+host.
+
+## The rules
+
+1. **One deploy path, from CI.** Turn off the host's own Git builds for
+   production (Cloudflare Workers Builds, Pages Git integration, Netlify,
+   Vercel). Two paths deploy twice and race.
+2. **Release deploys everything.** The deploy job lives in the same workflow
+   as Release Please and runs when it reports `release_created`. A separate
+   `on: release` workflow never fires: events made with `GITHUB_TOKEN` start
+   no workflows.
+3. **Manual deploys are one tick or one form.** A dashboard issue (below)
+   and `workflow_dispatch` deploy `main` to any target, gated on write access.
+4. **Targets come from files, not lists.** Each deploy target is one config
+   file; the workflow and dashboard read the files. Adding a brand never
+   edits the workflow.
+5. **PRs are checked, not deployed.** CI on pull requests runs the gates
+   (tests, build, `fallow audit`). Previews are opt-in, not on every push.
+6. **Commit-message skips are not the plan.** `[skip ci]` also skips GitHub
+   Actions (verify, Release Please) and breaks conventional PR titles. Cloudflare's
+   `[CF-Pages-Skip]` works for Pages only, not Workers.
+
+## Cloudflare Workers
+
+Copy both templates into the repo, unchanged except where marked:
+
+| Template | Goes to |
+|---|---|
+| [templates/deploy-workers.yml](./templates/deploy-workers.yml) | `.github/workflows/deploy-workers.yml` |
+| [templates/deploy-dashboard.mjs](./templates/deploy-dashboard.mjs) | `.github/scripts/deploy-dashboard.mjs` |
+| [templates/deploy-dashboard.test.mjs](./templates/deploy-dashboard.test.mjs) | `.github/scripts/deploy-dashboard.test.mjs` |
+
+Then:
+
+1. **Targets:** every `wrangler.jsonc` (target `default`) and
+   `wrangler.<id>.jsonc` at the repo root. Each config's `build.command`
+   builds that target; `wrangler deploy` runs it.
+2. **wrangler** pinned exactly in `devDependencies`.
+3. **Tests:** add `node --test .github/scripts/deploy-dashboard.test.mjs` to
+   the PR checks. If the repo runs Vitest, exclude `.github/**` (those are
+   `node:test` files). The tests keep fallow's complexity gate green on the
+   script.
+4. **Release Please calls the deploy.** In `release-please.yml`, give the
+   step `id: release`, expose `release_created`, and add:
+
+   ```yaml
+     deploy:
+       needs: release-please
+       if: needs.release-please.outputs.release_created == 'true'
+       permissions:
+         contents: read
+         issues: write
+       uses: ./.github/workflows/deploy-workers.yml
+       with:
+         targets: all
+       secrets: inherit
+   ```
+
+5. **The operator, once** (the agent cannot):
+   - repo secrets `CLOUDFLARE_API_TOKEN` (an API token with
+     *Workers Scripts: Edit*) and `CLOUDFLARE_ACCOUNT_ID`;
+   - in each Worker: *Settings > Builds > Disconnect* (Workers Builds off);
+   - after the first merge, pin the **Deploy dashboard** issue.
+
+### The dashboard
+
+The first run (merging the setup PR) opens an issue labelled
+`deploy-dashboard`: one tick box per target plus **Deploy all**, and a table
+of status, live URLs, commit, time and run for each. Ticking a box starts the
+workflow, which clears the box, queues the targets, deploys `main`, and
+rewrites the table. Ticks by people without write access are ignored. A push
+that changes a `wrangler*.jsonc` file re-renders the rows, so added or removed
+targets appear without any edit here.
+
+### Opting out
+
+Delete the two files and the `deploy` job in `release-please.yml`, then
+reconnect Workers Builds in the dashboard. Close the dashboard issue.
+
+## Other hosts
+
+Same rules, different deploy step: `wrangler pages deploy <dir>` for a Pages
+Direct Upload project, `netlify deploy --prod`, `vercel deploy --prebuilt
+--prod`. The dashboard script only knows Wrangler configs; extend it here
+when a second host needs it.
+
+## It's working if
+
+- Merging a feature PR starts no build on the host.
+- Merging the Release Please PR deploys every target once.
+- The dashboard lists exactly the `wrangler*.jsonc` files, and a tick deploys.
+- In use: earcanjos-development/inquerito-casa (four brand Workers) and
+  earcanjos-development/viabilidade (one).

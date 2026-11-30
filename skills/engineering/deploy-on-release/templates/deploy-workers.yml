@@ -1,0 +1,114 @@
+name: Deploy Workers
+# Production deploys of the Cloudflare Workers in this repo, from GitHub
+# Actions only (earcanjos-deploy-on-release). Cloudflare's own Git builds are
+# disconnected, so merging a PR builds nothing on Cloudflare.
+#
+# Three ways in:
+# - release: release-please.yml calls this with targets "all" when the
+#   Release Please PR merges;
+# - the "Deploy dashboard" issue: tick a box (people with write access only);
+# - Actions > Deploy Workers > Run workflow, with "all" or ids.
+# A push that changes a wrangler*.jsonc file only re-renders the dashboard.
+#
+# Needs repo secrets CLOUDFLARE_API_TOKEN (Workers Scripts: Edit) and
+# CLOUDFLARE_ACCOUNT_ID.
+
+on:
+  workflow_call:
+    inputs:
+      targets:
+        type: string
+        default: all
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: '"all", or target ids separated by spaces (default = wrangler.jsonc)'
+        default: all
+  issues:
+    types: [edited]
+  push:
+    branches: [main]
+    paths:
+      - "wrangler*.jsonc"
+      - ".github/workflows/deploy-workers.yml"
+      - ".github/scripts/deploy-dashboard.mjs"
+
+concurrency:
+  group: deploy-workers
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  plan:
+    # Issue edits count only on the dashboard issue, and never its own rewrites
+    # (GITHUB_TOKEN edits do not start workflows).
+    if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'deploy-dashboard')
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      any: ${{ steps.plan.outputs.any }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: plan
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          INPUT_TARGETS: ${{ inputs.targets }}
+        run: node .github/scripts/deploy-dashboard.mjs plan
+
+  deploy:
+    needs: plan
+    if: needs.plan.outputs.any == 'true'
+    name: deploy ${{ matrix.target.id }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - id: deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CONFIG: ${{ matrix.target.config }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repo secrets."
+            exit 1
+          fi
+          set -o pipefail
+          # wrangler runs the config's build.command, then uploads and deploys.
+          npx wrangler deploy --config "$CONFIG" 2>&1 | tee wrangler.log
+      - if: always()
+        env:
+          TARGET: ${{ matrix.target.id }}
+          OUTCOME: ${{ steps.deploy.outcome }}
+        run: node .github/scripts/deploy-dashboard.mjs result "$TARGET" wrangler.log "$OUTCOME"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: deploy-result-${{ matrix.target.id }}
+          path: deploy-result-*.json
+
+  render:
+    needs: [plan, deploy]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: deploy-result-*
+          path: deploy-results
+          merge-multiple: true
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node .github/scripts/deploy-dashboard.mjs render deploy-results
