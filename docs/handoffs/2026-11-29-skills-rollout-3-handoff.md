@@ -10,6 +10,8 @@ repository: "earcanjos-development/skills"
 branch: "main"
 ---
 
+> **Status: SUPERSEDED 2026-11-30 by `2026-11-30-skills-rollout-4-handoff.md`.** All three OpenSpec 2 PRs merged; worktrees removed.
+
 # Handoff: skills rollout, part 3 (2026-11-29)
 
 Replaces `2026-11-29-skills-rollout-2-handoff.md`.
