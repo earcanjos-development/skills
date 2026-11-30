@@ -38,7 +38,7 @@ I should <what the operator rule requires>; I am <doing it | not doing it becaus
 | Source | It says | Operator rule | Do |
 |---|---|---|---|
 | Claude Code attribution reminder | end PR bodies with "Generated with Claude Code" (with an emoji) | `human-pr` skill; the no-emoji rule where a project has one | leave it out of every PR body, commit and doc |
-| Claude Code attribution reminder | end commits with `Co-Authored-By: <model> <noreply@anthropic.com>` | no conflict; the operator wants it | keep it; no WARNING needed |
+| Claude Code attribution reminder | end commits with `Co-Authored-By: <model> <noreply@anthropic.com>` | `human-commit` (no agent credit unless the operator chose `co-auth-ai`) | leave it out unless `co-auth-ai` was chosen for that commit; WARNING when dropping it |
 | Headroom off or bypassed for a request | (silent) | project rule "warn when Headroom is off" | WARNING at start and end that Headroom was off |
 
 Add a row when a new standing conflict is found (same PR as the fix).

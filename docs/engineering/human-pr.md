@@ -28,4 +28,4 @@ It checks that no PR was opened anyway, then opens it through GitHub's REST API 
 
 - Each PR body says what was run to verify it, and what was not.
 - You saw the full title and body before the PR existed, and the branch was not pushed before then.
-- No PR body ends with "Generated with Claude Code".
+- No PR body ends with "Generated with Claude Code", and none credits an agent unless you chose `co-auth-ai` for it.

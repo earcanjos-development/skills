@@ -11,3 +11,9 @@ The agent reaches for these when a task fits; you can also type them.
 - **[release-versioning](./release-versioning/SKILL.md)**: Bump the version once, in a release PR built from Conventional Commits, so parallel PRs never conflict. Covers Node, Python, Go, Rust, Java and plain files, on GitHub, GitLab and Bitbucket.
 - **[fallow-baseline](./fallow-baseline/SKILL.md)**: Our layer on upstream fallow-setup for JS and TS repos: exact fallow pin, AGENTS.md base from `templates/`, written before `fallow agent install` so its block stays apart.
 - **[refactor-update-shared-methods](./refactor-update-shared-methods/SKILL.md)**: Keep each shared concept in the one module that owns it: `check` before writing code, `audit` for twins, `update` after a refactor.
+
+## User-invoked
+
+Only you can start these; the agent asks before suggesting one.
+
+- **[co-auth-ai](./co-auth-ai/SKILL.md)**: Credit the AI agent on a commit (`Co-Authored-By` trailer) or PR (co-author line), on top of `human-commit` / `human-pr`. Works with any agent.
