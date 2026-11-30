@@ -6,7 +6,15 @@ repos that need them (ADR 0004).
 
 Most of the code behind these patterns is published as `@earcanjos/form-*`
 (earcanjos-development/form-engine). Each skill's **In code** section names
-the package and functions to import instead of rewriting them (ADR 0010).
+the package and subpath; form-engine's `llms.txt` and package READMEs list
+the functions (ADR 0010). Each skill's **Web platform guidance** section
+points at GoogleChrome's `modern-web-guidance`, installed unedited as
+`mwg-modern-web-guidance`, with the commands to install it:
+
+```bash
+DISABLE_TELEMETRY=1 npx skills add GoogleChrome/modern-web-guidance --skill modern-web-guidance \
+  --rename mwg-modern-web-guidance --agent claude-code codex cursor github-copilot opencode -y
+```
 
 ```bash
 DISABLE_TELEMETRY=1 npx skills add earcanjos-development/skills --skill <name> \
