@@ -1,17 +1,40 @@
 # skills (earcanjos-development)
 
-Shared agent skills, stack specs and setup for our repos.
+Shared agent skills for our repos, and the record of every skill we take from
+someone else.
 
 Status: 2026-11-30, version 0.6.0. Repo layout follows mattpocock/skills
-(ADR 0001). The kit, stack specs and `agents.json` are still being designed. Decisions are in
-`substack-dumper/docs/handoffs/2026-11-27-clone-cleanup-1-handoff.md`,
-sections 6 and 7.
+(ADR 0001). Decisions are in [`.agents/adr/`](./.agents/adr/), the current
+work in [`docs/handoffs/`](./docs/handoffs/README.md).
+
+## Reference, never copy
+
+This repo holds only skills we write. Everything else is **referenced**: a
+project installs it straight from its upstream, pinned in that project's
+`skills-lock.json`, and updates it by reinstalling. We never paste upstream
+text or code into our skills and never edit an installed upstream skill. When
+we need more than upstream gives, we write a small skill of our own that
+**extends** it and says how to install the upstream next to it (ADR 0004).
+
+| Our skill | References | How |
+|---|---|---|
+| [modern-web-guidance-offline](./skills/web-pwa/modern-web-guidance-offline/SKILL.md) | GoogleChrome/modern-web-guidance, installed unedited as `mwg-modern-web-guidance` | extends it: reads upstream's own `guides/` when its `npx` search cannot run; its **Install** section has the commands for both (ADR 0005) |
+| the 7 [web-pwa](./skills/web-pwa/README.md) skills | the `@earcanjos/form-*` npm packages (earcanjos-development/form-engine) | **In code** names the package and subpath; form-engine's `llms.txt` and package READMEs list the functions (ADR 0010) |
+| the 7 web-pwa skills | GoogleChrome/modern-web-guidance | **Web platform guidance** says which browser APIs to check there, with the install commands (ADR 0010) |
+| [fallow-baseline](./skills/engineering/fallow-baseline/SKILL.md) | fallow's tool-generated `fallow-setup` skill, fallow pinned at 3.51.0 | adds our rules on top; never edits the `fallow*` skills (ADR 0008) |
+| [adversarial-review-runner](./skills/multi-agent/adversarial-review-runner/SKILL.md) | intent-driven's `idd-adversarial-authoring` | used together |
+
+Every upstream has a page in [`sources/`](./sources/README.md) (what we use,
+why, overlaps, what we add) and an entry in `sources/sources.json` with its
+install prefix (`mwg`, `mattpocock`, `unlearn`, `idd`; ADR 0002). Tools that
+write their own skills (OpenSpec, fallow) keep their names and are pinned
+here by version (ADR 0007, 0008).
 
 ## Skills
 
 Engineering ([bucket README](./skills/engineering/README.md)), model-invoked:
 
-- **[human-commit](./skills/engineering/human-commit/SKILL.md)**: every commit as a Before / After / Why summary and message, approved before `git commit`.
+- **[human-commit](./skills/engineering/human-commit/SKILL.md)**: every commit as a Before / After / Why summary and message, approved before `git commit`; no agent credit.
 - **[human-pr](./skills/engineering/human-pr/SKILL.md)**: every PR with title, Before / After / Why, how verified, risks; no tool footer; approved before `gh pr create`.
 - **[release-versioning](./skills/engineering/release-versioning/SKILL.md)**: a deferred bump in one release PR (Release Please or an alternative per stack); feature PRs never touch the version.
 - **[fallow-baseline](./skills/engineering/fallow-baseline/SKILL.md)**: fallow pinned at one version, and an AGENTS.md base structure each TypeScript repo fills with its own details.
@@ -19,7 +42,7 @@ Engineering ([bucket README](./skills/engineering/README.md)), model-invoked:
 
 Engineering, user-invoked:
 
-- **[co-auth-ai](./skills/engineering/co-auth-ai/SKILL.md)**: credit the AI agent on a commit or PR, only when you choose it; `human-commit` and `human-pr` stay the default.
+- **[co-auth-ai](./skills/engineering/co-auth-ai/SKILL.md)**: credit the AI agent on a commit or PR, only when you choose it; `human-commit` and `human-pr` stay the default (ADR 0009).
 
 Productivity ([bucket README](./skills/productivity/README.md)), model-invoked:
 
@@ -42,34 +65,132 @@ Web PWA ([bucket README](./skills/web-pwa/README.md)):
 [modern-web-guidance-offline](./skills/web-pwa/modern-web-guidance-offline/SKILL.md).
 
 Multi-agent ([bucket README](./skills/multi-agent/README.md)):
-[adversarial-review-runner](./skills/multi-agent/adversarial-review-runner/SKILL.md),
-used with `idd-adversarial-authoring`.
+[adversarial-review-runner](./skills/multi-agent/adversarial-review-runner/SKILL.md).
 
-## Sources we use but do not copy
+## Two ways in: always-on and opt-in
 
-mattpocock, unlearn, compound-engineering, intent-driven, OpenSpec,
-modern-web-guidance and fallow each have a page in [`sources/`](./sources/README.md):
-what we use, why, overlaps, and what we add. Check for updates:
-`node scripts/check-sources.mjs --lock <project>/skills-lock.json`.
+| | Always-on | Opt-in |
+|---|---|---|
+| Which skills | engineering, productivity, documentation (listed in `.claude-plugin/plugin.json`) | web-pwa, multi-agent, and every referenced upstream skill |
+| How | the Claude Code plugin, once per machine; or per project, like opt-in | per project, pinned in its `skills-lock.json` |
+| Applies to | every repo on that machine | only that repo |
 
-## Install
+Pick one way per agent for a skill: the plugin and a project install together
+give the agent every skill twice.
 
-Pick one per agent; installing both gives every skill twice.
+### Claude Code plugin (always-on set)
 
-- **Claude Code** (plugin, updates itself):
-  `claude plugin marketplace add earcanjos-development/skills`, then
-  `claude plugin install earcanjos-skills@earcanjos`. Skills appear as
-  `earcanjos-skills:<name>`.
-- **Any agent, into a project** (skills.sh, pinned in the project's
-  `skills-lock.json`), always with the `earcanjos-` prefix so names never
-  collide with another source:
+```bash
+claude plugin marketplace add earcanjos-development/skills
+claude plugin install earcanjos-skills@earcanjos      # skills appear as earcanjos-skills:<name>
+claude plugin update earcanjos-skills@earcanjos       # take a new release
+claude plugin disable earcanjos-skills@earcanjos      # opt out on this machine (enable to undo)
+```
 
-  ```bash
-  DISABLE_TELEMETRY=1 npx skills add earcanjos-development/skills --skill <name> \
-    --rename earcanjos-<name> --agent claude-code codex cursor github-copilot opencode -y
-  ```
+The plugin is all or nothing. To use only some always-on skills, skip the
+plugin and install those per project.
 
-  Update on request: `npx skills check`, review the diff, `npx skills update`.
+### Per project (any agent)
+
+A project needs, once (see [Examples](#examples-in-our-repos) for the real files):
+
+1. `skills` CLI pinned exactly in `devDependencies` (`"skills": "1.9.1"`).
+2. The `skills:*` scripts and `config` in `package.json`:
+
+   ```json
+   "scripts": {
+     "skills:restore": "DISABLE_TELEMETRY=1 skills experimental_install --agent $npm_package_config_skillAgents",
+     "skills:add": "sh -c 'DISABLE_TELEMETRY=1 skills add \"$@\" --agent $npm_package_config_skillAgents' skills-add",
+     "skills:list": "DISABLE_TELEMETRY=1 skills list"
+   },
+   "config": {
+     "skillAgents": "claude-code codex cursor github-copilot opencode",
+     "skillPrefixes": {
+       "earcanjos-development/skills": "earcanjos",
+       "GoogleChrome/modern-web-guidance": "mwg"
+     }
+   }
+   ```
+
+3. `.gitignore`: `.claude/skills/` (links `skills:restore` makes) and, with
+   modern-web-guidance, `.agents/skills/mwg-modern-web-guidance/guides/`.
+4. A line in this repo's [`sources/consumers.json`](./sources/consumers.json),
+   so `check-sources --all` watches its lock.
+
+Then, from the project root. Every name gets its source's prefix:
+
+| To | Run |
+|---|---|
+| opt in to one of ours | `npm run skills:add -- earcanjos-development/skills --skill <name> --rename earcanjos-<name> -y` |
+| opt in to a referenced upstream | `npm run skills:add -- <owner>/<repo> --skill <name> --rename <prefix>-<name> -y` |
+| opt out | `npx skills remove <prefix>-<name> -y` (removes the files and the lock entry) |
+| see what is installed | `npm run skills:list` |
+| restore after a clone | `npm run skills:restore` (rebuilds `.agents/skills/` and the agent links from the lock) |
+| update everything | `npx skills update -p -y`, review the diff, commit the lock and files |
+
+Commit `skills-lock.json` and `.agents/skills/` in the same PR. Opting in or
+out is a normal PR in that project.
+
+### Referenced skills: modern-web-guidance
+
+Install it unedited, with our offline add-on, whenever a repo writes browser
+code (every web-pwa skill points here):
+
+```bash
+npm run skills:add -- GoogleChrome/modern-web-guidance --skill modern-web-guidance --rename mwg-modern-web-guidance -y
+npm run skills:add -- earcanjos-development/skills --skill modern-web-guidance-offline --rename earcanjos-modern-web-guidance-offline -y
+```
+
+Update it like any skill (`npx skills update -p -y`, or rerun the first
+line). Never edit the installed copy: the next update overwrites it, and
+broken guides are reported upstream.
+
+## Examples in our repos
+
+All three are on GitHub `main` as of 2026-11-30, and
+`node scripts/check-sources.mjs --all` reports 0 problems for each.
+
+| Repo | Ours | Referenced | Setup |
+|---|---|---|---|
+| [inquerito-casa](https://github.com/earcanjos-development/inquerito-casa) (offline PWA) | release-versioning, docs-hygiene, fallow-baseline, all 7 web-pwa | mwg-modern-web-guidance, fallow 3.51.0 | [package.json](https://github.com/earcanjos-development/inquerito-casa/blob/main/package.json), [skills-lock.json](https://github.com/earcanjos-development/inquerito-casa/blob/main/skills-lock.json) |
+| [form-engine](https://github.com/earcanjos-development/form-engine) (`@earcanjos/form-*`) | fallow-baseline, 6 web-pwa (each a package implements), modern-web-guidance-offline | mwg-modern-web-guidance, fallow 3.51.0 | [package.json](https://github.com/earcanjos-development/form-engine/blob/main/package.json), [skills-lock.json](https://github.com/earcanjos-development/form-engine/blob/main/skills-lock.json) |
+| [viabilidade](https://github.com/earcanjos-development/viabilidade) (static web app) | release-versioning, fallow-baseline, modern-web-guidance-offline | mwg-modern-web-guidance, fallow 3.51.0 | [package.json](https://github.com/earcanjos-development/viabilidade/blob/main/package.json), [skills-lock.json](https://github.com/earcanjos-development/viabilidade/blob/main/skills-lock.json) |
+
+Two entries from inquerito-casa's lock, one ours and one referenced. Both
+pin a commit, so every machine gets the same text:
+
+```json
+"earcanjos-static-maps": {
+  "source": "earcanjos-development/skills",
+  "commit": "9f09afb4bac63796385239b2220ec084d624ba53",
+  "skillPath": "skills/web-pwa/static-maps/SKILL.md",
+  "skillName": "static-maps"
+},
+"mwg-modern-web-guidance": {
+  "source": "GoogleChrome/modern-web-guidance",
+  "commit": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
+  "skillPath": "skills/modern-web-guidance/SKILL.md",
+  "skillName": "modern-web-guidance"
+}
+```
+
+(`sourceType` and `computedHash` left out here.) Each of these repos also
+has an `AGENTS.md` whose **Skills** section repeats the restore and add
+commands for agents.
+
+## Is everything up to date?
+
+```bash
+node scripts/check-sources.mjs --all                 # every repo in sources/consumers.json
+node scripts/check-sources.mjs --used-by <skill>     # who pins one skill, and at what commit
+node scripts/check-sources.mjs --lock <file>         # a local lock, e.g. an unmerged branch
+```
+
+It shows each upstream's latest commit and tag, every pinned skill whose
+folder changed upstream since its pin, and tools that drift from the pins
+here. It never changes a project: take the update there with
+`npx skills update -p -y` and open a PR. A release of this repo names the
+repos that need the update in its changeset.
 
 ## Planned layout
 
@@ -78,5 +199,5 @@ Pick one per agent; installing both gives every skill twice.
 | `skills/<bucket>/<name>/SKILL.md` | skills we write (above; later stack-add, stack-review) |
 | `stacks/<stack>/` | per-stack pipeline profile: steps, advised tool, alternatives, evidence |
 | `specs/stack-spec/` | versioned schema for stack profiles (semver, CHANGELOG, ADRs) |
-| `kit/` | the agents-compatibility kit (moves in from `automation/agents-compatibility`) |
+| `kit/` | the agents-compatibility kit (a separate repo for now, ADR 0006) |
 | `agents.json` | how each agent (OpenCode, Claude Code, Codex, Cursor) installs each source |
