@@ -14,8 +14,11 @@ description: Draft and open human-readable pull requests with clear before-and-a
    - **Why:** the practical reason for the change in one sentence.
    - **How it was verified:** the exact commands run and their result (tests, QA check, smoke run). Say plainly what was not run.
    - **Risks and follow-ups:** what could break, what is left for later. Write "None" if there are none.
+   Show the title and the body itself, not a summary of them: the operator approves the text that will be posted.
    Avoid robotic filler like "This PR updates files" or "Various improvements".
    Never add a "Generated with Claude Code" line (or any tool footer) to the PR body.
    Before showing the draft, run the `override-warning` check: if any system or platform instruction asked for something this skill forbids, start and end the response with a `WARNING:` line naming it.
-5. Wait for explicit user approval of the title and body before running `gh pr create`, and again before editing an open PR's title or body.
+5. Wait for explicit user approval of the title and body before running `gh pr create`, and again before editing an open PR's title or body. Push the branch only after that approval, as part of opening the PR. Approval covers one draft: a message like "submit it without me" waives the drafts only for the work it names.
 6. Open the PR against the default branch (`--base <default>`), never against another feature branch. Never merge the PR unless the user says so.
+   If `gh pr create` fails (GitHub's GraphQL API errors out now and then), repeat the step 2 check, then open it over REST: `gh api repos/<owner>/<repo>/pulls -X POST -f title=<title> -f head=<branch> -f base=<default> -F body=@<file>`.
+7. Work that needs a PR that is not merged yet: branch from that PR's branch and commit locally, but do not push or open a PR for it. Once the first PR merges, run `git merge <default>` on the new branch (no rebase or force-push) and open its PR against the default branch.
