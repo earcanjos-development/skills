@@ -1,5 +1,11 @@
 # earcanjos-skills
 
+## 0.6.0
+
+### Minor Changes
+
+- [#19](https://github.com/earcanjos-development/skills/pull/19) [`1b0af8d`](https://github.com/earcanjos-development/skills/commit/1b0af8d703cb13a653f0f76e548755b7a3d555d1) Thanks [@earcanjos-development](https://github.com/earcanjos-development)! - web-pwa skills now end with an **In code** section naming the `@earcanjos/form-*` package subpath and functions that implement each pattern (form-engine 0.1.1), so apps import them instead of rewriting them. `branching-forms`, `offline-forms`, `image-pipeline`, `static-maps`, `brand-theming` and `i18n-registry` name their functions; `crdt-file-handoff` says no package implements it yet (ADR 0010). Used by: earcanjos-development/inquerito-casa; next: earcanjos-development/form-engine installs the six with a package.
+
 ## 0.5.0
 
 ### Minor Changes
