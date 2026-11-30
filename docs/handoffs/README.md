@@ -12,14 +12,15 @@ knowledge went; its body is never edited after that.
 
 Run `node scripts/resume.mjs` for the live list.
 
-`2026-11-30-skills-rollout-5-handoff.md` (2026-11-30): land the pending
-human-pr edits, release 0.5.0, then adopt fallow in inquerito-casa, mnq and
-form-engine (ADR 0008).
+`2026-11-30-skills-rollout-6-handoff.md` (2026-11-30): merge form-engine#3 and
+#4, fallow in mnq (in an mnq session), substack-dumper's trailer rule, and
+the smaller open items.
 
 ## Executed / closed (evidence only)
 
 | Handoff | Status | Lasting knowledge in |
 |---|---|---|
+| `2026-11-30-skills-rollout-5-handoff.md` | SUPERSEDED 2026-11-30 by skills-rollout-6 | ADRs 0009, 0010; skills#15-#22; inquerito-casa#14, #17, #18; form-engine#1, #2; viabilidade#12, #13 |
 | `2026-11-30-skills-rollout-4-handoff.md` | SUPERSEDED 2026-11-30 by skills-rollout-5 | ADR 0008; skills#11-#13; viabilidade#10-#11; inquerito-casa#12; substack-dumper#106 |
 | `2026-11-29-skills-rollout-3-handoff.md` | SUPERSEDED 2026-11-30 by skills-rollout-4 | ADR 0007; skills#8-#10; mnq#20; agents-compatibility#3 |
 | `2026-11-29-skills-rollout-2-handoff.md` | SUPERSEDED 2026-11-29 by skills-rollout-3 | ADR 0007; mnq ADR 0095; kit v8 |

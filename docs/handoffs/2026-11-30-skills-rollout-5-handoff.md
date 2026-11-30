@@ -10,6 +10,8 @@ repository: "earcanjos-development/skills"
 branch: "main"
 ---
 
+> **Status: SUPERSEDED 2026-11-30 by `2026-11-30-skills-rollout-6-handoff.md`.** Steps 1-4 and 6 done (skills#15-#22, inquerito-casa#14/#17/#18, form-engine#1/#2, viabilidade#12/#13); step 5 (mnq) carried over.
+
 # Handoff: skills rollout, part 5 (2026-11-30)
 
 Replaces `2026-11-30-skills-rollout-4-handoff.md`. Self-contained: no earlier
