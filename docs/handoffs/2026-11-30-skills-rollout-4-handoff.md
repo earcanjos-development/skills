@@ -10,6 +10,8 @@ repository: "earcanjos-development/skills"
 branch: "main"
 ---
 
+> **Status: SUPERSEDED 2026-11-30 by `2026-11-30-skills-rollout-5-handoff.md`.** Every PR it names is merged; check-sources --all at 0 problems.
+
 # Handoff: skills rollout, part 4 (2026-11-30)
 
 Replaces `2026-11-29-skills-rollout-3-handoff.md`.

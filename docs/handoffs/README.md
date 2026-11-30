@@ -12,14 +12,15 @@ knowledge went; its body is never edited after that.
 
 Run `node scripts/resume.mjs` for the live list.
 
-`2026-11-30-skills-rollout-4-handoff.md` (2026-11-30): merge the lock
-refreshes, fallow-baseline (ADR 0008) and release 0.4.0, then adopt fallow in
-inquerito-casa, mnq and form-engine.
+`2026-11-30-skills-rollout-5-handoff.md` (2026-11-30): land the pending
+human-pr edits, release 0.5.0, then adopt fallow in inquerito-casa, mnq and
+form-engine (ADR 0008).
 
 ## Executed / closed (evidence only)
 
 | Handoff | Status | Lasting knowledge in |
 |---|---|---|
+| `2026-11-30-skills-rollout-4-handoff.md` | SUPERSEDED 2026-11-30 by skills-rollout-5 | ADR 0008; skills#11-#13; viabilidade#10-#11; inquerito-casa#12; substack-dumper#106 |
 | `2026-11-29-skills-rollout-3-handoff.md` | SUPERSEDED 2026-11-30 by skills-rollout-4 | ADR 0007; skills#8-#10; mnq#20; agents-compatibility#3 |
 | `2026-11-29-skills-rollout-2-handoff.md` | SUPERSEDED 2026-11-29 by skills-rollout-3 | ADR 0007; mnq ADR 0095; kit v8 |
 | `2026-11-29-skills-rollout-1-handoff.md` | SUPERSEDED 2026-11-29 by skills-rollout-2 | ADRs 0005, 0006; viabilidade#3, #8; inquerito-casa#5; agents-compatibility#2 |
