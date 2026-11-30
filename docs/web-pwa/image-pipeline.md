@@ -14,9 +14,13 @@ No project paths. Examples use Vue 3 and IndexedDB where the source app did; the
 
 **Is there a package for it?**
 
-Yes: `@earcanjos/form-media` (`/images`, `/image-format`), from earcanjos-development/form-engine. The skill's **In code** section lists the functions to import.
+Yes: `@earcanjos/form-media` (`/images`, `/image-format`), from earcanjos-development/form-engine. The skill's **In code** section names the package; form-engine's `llms.txt` and package READMEs list the functions.
+
+**Where does current web-platform guidance come from?**
+
+From GoogleChrome's `modern-web-guidance`, installed unedited as `mwg-modern-web-guidance`. The skill's **Web platform guidance** section has the commands to install it with our offline add-on.
 
 ## It's working if
 
 - The pitfalls the skill lists do not show up in review or in tests.
-- The app imports the functions the **In code** section names instead of carrying its own copy.
+- The app imports from the package the **In code** section names instead of carrying its own copy.

@@ -39,4 +39,23 @@ premise change (static files -> backend), not a workaround.
 
 ## In code
 
-No `@earcanjos/form-*` package implements this yet: the document, the bundle format and the cache nudge live in the app. If a second app needs them, extract them into form-engine first (one owner module per concept, `refactor-update-shared-methods`).
+No `@earcanjos/form-*` package implements this yet: the document, the bundle
+format and the cache nudge live in the app. If a second app needs them,
+extract them into form-engine first (one owner module per concept,
+`refactor-update-shared-methods`).
+
+## Web platform guidance
+
+Before writing the browser code, check current guidance for the Web Share API with files and the File API with
+`mwg-modern-web-guidance` (GoogleChrome/modern-web-guidance, installed unedited).
+When its `npx` search cannot run, `earcanjos-modern-web-guidance-offline` reads
+its bundled guides. If either is missing, install them from the project root:
+
+```sh
+npm run skills:add -- GoogleChrome/modern-web-guidance --skill modern-web-guidance --rename mwg-modern-web-guidance -y
+npm run skills:add -- earcanjos-development/skills --skill modern-web-guidance-offline --rename earcanjos-modern-web-guidance-offline -y
+```
+
+Without the `skills:*` scripts, run `DISABLE_TELEMETRY=1 npx skills add` with the
+same arguments plus `--agent <agents>`. Both then sit in the project's
+`skills-lock.json`, so `skills:restore` brings them back.
