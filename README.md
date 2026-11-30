@@ -86,6 +86,7 @@ Productivity ([bucket README](./skills/productivity/README.md)), model-invoked:
 Documentation ([bucket README](./skills/documentation/README.md)), model-invoked:
 
 - **[docs-hygiene](./skills/documentation/docs-hygiene/SKILL.md)**: one ranked plan file, counts in one grep-able line, same-commit doc updates, one docs index.
+- **[merge-safe-records](./skills/documentation/merge-safe-records/SKILL.md)**: changelog entries and handoff status in one file per change, built into `CHANGELOG.md` and the handoff index by one `collect` step, so parallel PRs never conflict on them.
 
 ### Opt-in (not in the plugin; install per project)
 
