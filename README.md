@@ -7,6 +7,40 @@ Status: 2026-11-30, version 0.6.0. Repo layout follows mattpocock/skills
 (ADR 0001). Decisions are in [`.agents/adr/`](./.agents/adr/), the current
 work in [`docs/handoffs/`](./docs/handoffs/README.md).
 
+## TL;DR
+
+- **Only our own skills live here.** Skills by others (Google's
+  modern-web-guidance, mattpocock, unlearn, intent-driven, fallow, OpenSpec)
+  are referenced: each project installs them from upstream, pinned in its
+  `skills-lock.json`, and never edits them.
+- **Always-on skills** (commits, PRs, releases, fallow, docs and more) come with the
+  Claude Code plugin: `claude plugin install earcanjos-skills@earcanjos`.
+- **Opt-in skills** (web-pwa, multi-agent, any upstream) go into one project:
+  `npm run skills:add -- <repo> --skill <name> --rename <prefix>-<name> -y`.
+  Opt out with `npx skills remove <prefix>-<name> -y`.
+- **Update** with `npx skills update -p -y` in the project. See what is stale
+  in every repo with `node scripts/check-sources.mjs --all` here.
+- **Real setups:** inquerito-casa, form-engine and viabilidade. Copy their
+  `package.json` `skills:*` scripts and `config`.
+
+## Contents
+
+- [TL;DR](#tldr)
+- [Reference, never copy](#reference-never-copy): which of our skills point at which upstream
+- [Skills](#skills): every skill, by bucket
+  - [Opt-in](#opt-in-not-in-the-plugin-install-per-project): web-pwa and multi-agent
+- [Two ways in: always-on and opt-in](#two-ways-in-always-on-and-opt-in)
+  - [Claude Code plugin](#claude-code-plugin-always-on-set): install, update, disable
+  - [Per project](#per-project-any-agent): setup, then add, remove, list, restore, update
+  - [Referenced skills: modern-web-guidance](#referenced-skills-modern-web-guidance): the two install lines
+- [Examples in our repos](#examples-in-our-repos): what each repo installs, with its files
+- [Is everything up to date?](#is-everything-up-to-date): `check-sources`
+- [Planned layout](#planned-layout)
+
+More: [sources/](./sources/README.md) (one page per upstream),
+[docs/](./docs/) (one page per skill), [.agents/adr/](./.agents/adr/)
+(decisions), [CHANGELOG.md](./CHANGELOG.md).
+
 ## Reference, never copy
 
 This repo holds only skills we write. Everything else is **referenced**: a
