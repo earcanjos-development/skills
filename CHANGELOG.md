@@ -1,5 +1,12 @@
 # earcanjos-skills
 
+## [0.9.0](https://github.com/earcanjos-development/skills/compare/v0.8.0...v0.9.0) (2026-12-01)
+
+
+### Features
+
+* make skills and their checks work for every agent, not only Claude ([#37](https://github.com/earcanjos-development/skills/issues/37)) ([dcd9efc](https://github.com/earcanjos-development/skills/commit/dcd9efcf913de4f85ca47e85a5580884241c7bf6))
+
 ## 0.8.0
 
 ### Minor Changes
