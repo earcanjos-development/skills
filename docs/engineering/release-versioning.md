@@ -16,9 +16,17 @@ Usually the merge method. With squash merges, the PR title is the commit that ge
 
 No. Only the first word changes (`feat: ...`). Both skills say so for repos that use this one.
 
-**This repo uses Changesets. Why not everywhere?**
+**How do I force a patch, minor or major release?**
 
-Changesets suits a JS monorepo publishing packages that depend on each other, or a repo where each change gets a hand-written line. For one package in any language, Release Please needs no per-PR file.
+Actions, Release Please, Run workflow, and pick the `bump`. The release PR takes that version. To skip a release, leave the release PR open: it keeps collecting merged PRs.
+
+**Do releases run CI?**
+
+Only when the repo's `ci-on-demand` mode for releases is `always` (the default for public repos). Otherwise run the Checks workflow on the release PR's branch before merging it, if you want them.
+
+**Why Release Please everywhere, and not Changesets here?**
+
+One release flow for every repo, public or private, with the same buttons (ADR 0013). Release Please's manifest mode and `node-workspace` plugin cover what Changesets did.
 
 **What about Python?**
 
