@@ -57,6 +57,12 @@ same line.
   Start from `fallow recommend --format json --quiet`. Name the entry points
   when fallow reports app files as unused. Keep health thresholds at fallow's
   defaults unless the repo says why in its `AGENTS.md`.
+- Add `"ignorePatterns": [".agents/**"]`. The installed skills there are
+  vendored code: their scripts export functions for their own tests, so
+  once a skill update changes them, the changed-code audit reports those
+  exports as new unused code and the pre-push gate blocks the push
+  (inquerito-casa, 2026-12-01, after `npm run skills:upgrade`). The skills
+  repo tests them.
 - Existing findings do not block: the audit gate is `new-only` by default.
   Do not fix old findings in the setup PR. List the counts
   (`fallow dead-code`, `fallow dupes`) in the PR body and clean them up in
