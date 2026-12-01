@@ -3,7 +3,7 @@
 Shared agent skills for our repos, and the record of every skill we take from
 someone else.
 
-Status: 2026-12-01, version 0.7.0. Repo layout follows mattpocock/skills
+Version 0.8.0 <!-- x-release-please-version -->. Repo layout follows mattpocock/skills
 (ADR 0001). Decisions are in [`.agents/adr/`](./.agents/adr/), the current
 work in [`docs/handoffs/`](./docs/handoffs/README.md).
 
@@ -231,7 +231,7 @@ It shows each upstream's latest commit and tag, every pinned skill whose
 folder changed upstream since its pin, and tools that drift from the pins
 here. It never changes a project: take the update there with
 `npx skills update -p -y` and open a PR. A release of this repo names the
-repos that need the update in its changeset.
+repos that need the update in its PR bodies.
 
 ## Planned layout
 

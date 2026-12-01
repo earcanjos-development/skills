@@ -1,6 +1,6 @@
 {
   "name": "earcanjos-skills",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "description": "earcanjos-development agent skills",
   "repository": {
@@ -8,13 +8,9 @@
     "url": "https://github.com/earcanjos-development/skills"
   },
   "scripts": {
-    "changeset": "changeset",
-    "version": "changeset version && node scripts/sync-plugin-version.mjs",
     "check-plugin-version": "node scripts/sync-plugin-version.mjs --check",
-    "records": "node skills/documentation/merge-safe-records/scripts/records.mjs --config records.json"
-  },
-  "devDependencies": {
-    "@changesets/changelog-github": "0.7.0",
-    "@changesets/cli": "2.30.0"
+    "records": "node skills/documentation/merge-safe-records/scripts/records.mjs --config records.json",
+    "test": "node --test 'skills/*/*/scripts/*.test.mjs' 'skills/*/*/templates/*.test.mjs'",
+    "gates": "npm run check-plugin-version && npm test && npm run records -- check"
   }
 }
