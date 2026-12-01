@@ -72,6 +72,10 @@ Then:
    on every push to `main`. A merged PR was already checked; the release
    checks what ships (`release-versioning`).
 5. Branch protection, when the repo has it: require `ci-result` only.
+6. A repo whose test runner finds `*.test.mjs` files (Vitest, Jest): exclude
+   `.agents/**` and `.claude/**`. The skills ship `node:test` files, and the
+   skills CLI links each installed skill into `.claude/skills/`
+   (inquerito-casa, 2026-12-01: four "No test suite found" failures).
 
 ## Asking for CI
 
