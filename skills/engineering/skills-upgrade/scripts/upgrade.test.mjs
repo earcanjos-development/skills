@@ -1,6 +1,6 @@
 // node --test: skills upgrade decisions (earcanjos-skills-upgrade).
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -12,6 +12,9 @@ import {
   parseTarget,
   pendingMigrations,
   plan,
+  readApplied,
+  recordApplied,
+  semverDesc,
 } from "./upgrade.mjs";
 
 const lock = {
@@ -46,10 +49,14 @@ test("ourSkills: only our source, with installed name, upstream name and folder"
   ]);
 });
 
-const fakeGh = (commits, filesBySha) => ({
-  compare: async () => ({ head: "zzz", commits }),
+const fakeGh = (commits, filesBySha, extra = {}) => ({
+  compare: async () => ({ head: "zzz", commits, incomplete: false }),
   files: async (sha) => filesBySha[sha] ?? [],
+  latestTag: async () => "v0.10.0",
+  exists: async () => true,
+  ...extra,
 });
+const unpinned = { skills: { "earcanjos-human-pr": lock.skills["earcanjos-human-pr"] } };
 
 test("plan: a breaking change in a skill we use stops a plain upgrade", async () => {
   const gh = fakeGh(
@@ -87,12 +94,37 @@ test("installArgs: pinned to the tag, or the default branch; keeps the installed
   ]);
 });
 
-test("migrations: new ones only, in order per skill, keyed by the upstream name", () => {
+test("migrations: new ones only, in order, recorded one file each", () => {
   const root = mkdtempSync(join(tmpdir(), "upgrade-"));
   const dir = join(root, ".agents/skills/earcanjos-ci-on-demand/migrations");
   mkdirSync(dir, { recursive: true });
   for (const f of ["0002-b.mjs", "0001-a.mjs", "README.md", "0003-c.test.mjs"]) writeFileSync(join(dir, f), "");
   const found = localMigrations(ourSkills(lock), root);
-  const pending = pendingMigrations(found, { "ci-on-demand/0001-a.mjs": "2026-12-01" });
-  assert.deepEqual(pending.map((m) => m.key), ["ci-on-demand/0002-b.mjs"]);
+  assert.deepEqual(pendingMigrations(found, readApplied(root)).map((m) => m.key), ["ci-on-demand/0001-a.mjs", "ci-on-demand/0002-b.mjs"]);
+  recordApplied(found.find((m) => m.file === "0001-a.mjs"), "v0.10.0", root);
+  assert.match(readFileSync(join(root, ".agents/skills-migrations/ci-on-demand/0001-a"), "utf8"), /^\d{4}-\d\d-\d\d v0\.10\.0\n$/);
+  assert.deepEqual(pendingMigrations(found, readApplied(root)).map((m) => m.key), ["ci-on-demand/0002-b.mjs"]);
+});
+
+test("pinned repos: the default target is the latest release, not main", async () => {
+  const p = await plan(lock, "", fakeGh([], {}));
+  assert.deepEqual([p.pinned, p.target.ref, p.target.explicit], [true, "v0.10.0", false]);
+  const u = await plan(unpinned, "", fakeGh([], {}));
+  assert.deepEqual([u.pinned, u.target.ref], [false, "main"]);
+  await assert.rejects(plan(lock, "", fakeGh([], {}, { latestTag: async () => null })), /no release tag/);
+});
+
+test("plan: more commits than the API lists stops a plain upgrade", async () => {
+  const gh = fakeGh([], {}, { compare: async () => ({ head: "z", commits: [], incomplete: true }) });
+  assert.equal((await plan(unpinned, "", gh)).verdict, "stop");
+  assert.equal((await plan(unpinned, "main", gh)).verdict, "go");
+});
+
+test("plan: a skill gone at the target is an error that names it", async () => {
+  const gh = fakeGh([], {}, { exists: async (path) => !path.includes("ci-on-demand") });
+  await assert.rejects(plan(lock, "main", gh), /earcanjos-ci-on-demand/);
+});
+
+test("semverDesc: numeric, not text, order", () => {
+  assert.deepEqual(["v0.9.1", "v0.10.0", "v0.9.10"].sort(semverDesc), ["v0.10.0", "v0.9.10", "v0.9.1"]);
 });

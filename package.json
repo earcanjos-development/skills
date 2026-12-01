@@ -10,7 +10,7 @@
   "scripts": {
     "check-plugin-version": "node scripts/sync-plugin-version.mjs --check",
     "records": "node skills/documentation/merge-safe-records/scripts/records.mjs --config records.json",
-    "test": "node --test 'scripts/*.test.mjs' 'skills/*/*/scripts/*.test.mjs' 'skills/*/*/templates/*.test.mjs'",
+    "test": "node --test 'scripts/*.test.mjs' 'skills/*/*/scripts/*.test.mjs' 'skills/*/*/templates/*.test.mjs' 'skills/*/*/migrations/*.test.mjs'",
     "gates": "npm run check-plugin-version && npm test && npm run records -- check"
   }
 }

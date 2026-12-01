@@ -10,7 +10,7 @@ When updating a repo's skills, when a skills release has breaking changes, or wh
 
 **Latest main or a release?**
 
-`npm run skills:upgrade` follows `main`. `npm run skills:upgrade 0.10.0` pins the repo to that release, and `skills update` then keeps the pin. `npm run skills:upgrade main` moves a pinned repo back to `main`.
+`npm run skills:upgrade` follows `main`, or the latest release once the repo is pinned. `npm run skills:upgrade 0.10.0` pins the repo to that release, and `skills update` then keeps the pin; `check-sources` then compares the repo with the latest release, not `main`. `npm run skills:upgrade main` moves a pinned repo back to `main`.
 
 **Why no `-y`?**
 
@@ -18,7 +18,7 @@ Naming the target is the confirmation. A plain run never takes a breaking change
 
 **What is a migration?**
 
-A script a skill ships in `migrations/` that makes the edit a breaking change needs in each repo: rename a config key, move a file, change a workflow. It is safe to run twice and comes with a test. The repo records what ran in `.agents/skills-migrations.json`.
+A script a skill ships in `migrations/` that makes the edit a breaking change needs in each repo: rename a config key, move a file, change a workflow. It is safe to run twice and comes with a test. The repo records each one that ran as its own file under `.agents/skills-migrations/`, so parallel upgrade PRs never conflict.
 
 **Do we publish the skills to npm?**
 

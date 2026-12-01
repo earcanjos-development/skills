@@ -19,7 +19,7 @@ tests prove the decisions.
 | Kind | Paths (defaults) |
 |---|---|
 | release | `.release-please-manifest.json`, `release-please-config.json`, `CHANGELOG.md`, or a release branch (`release-please--*`, `changeset-release/*`) |
-| infra | `.github/**`, `.githooks/**`, `.claude/settings.json`, `.claude/hooks/**`, `.agents/skills/*/scripts/**`, `wrangler*.json(c)`, `Dockerfile` |
+| infra | `.github/**`, `.githooks/**`, `.claude/settings.json`, `.claude/hooks/**`, `.agents/skills/*/scripts/**`, `.agents/skills/*/migrations/**`, `wrangler*.json(c)`, `Dockerfile` |
 | docs | every path is `docs/**`, `**/*.md`, `.agents/**`, `changelog.d/**`, `.changeset/**` or `LICENSE` |
 | code | anything else |
 

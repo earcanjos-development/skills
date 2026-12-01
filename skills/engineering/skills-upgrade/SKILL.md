@@ -19,7 +19,7 @@ Once per repo, in `package.json`:
 
 | Command | Does |
 |---|---|
-| `npm run skills:upgrade` | every `earcanjos-*` skill to the latest `main`; stops if a skill this repo uses has a breaking change |
+| `npm run skills:upgrade` | every `earcanjos-*` skill to the latest `main` (a repo pinned to releases: the latest release); stops if a skill this repo uses has a breaking change |
 | `npm run skills:upgrade 0.10.0` | to that release, pinned (`v0.10.0` and `@0.10.0` work too); `skills update` then keeps the pin |
 | `npm run skills:upgrade main` | to the latest `main`, breaking changes accepted, unpinning a pinned repo |
 | `npm run skills:upgrade check [target]` | the plan only: commits, breaking changes, migrations to run |
@@ -32,10 +32,18 @@ A breaking change is a commit on the skills repo whose title has `!` before
 the colon (`feat(ci-on-demand)!: ...`) or whose body has a
 `BREAKING CHANGE:` line, and that touches a skill this repo installed.
 
+A plain run also stops when the range is too long to check (more than 250
+commits), and fails before installing anything when a skill is gone at the
+target (renamed or removed: read the release notes, then
+`npx skills remove` it). An upgrade never adds new skills; add those with
+`npm run skills:add`.
+
 After installing, it runs every migration the installed skills ship that
-this repo has not run yet, and records each in
-`.agents/skills-migrations.json` (commit it). Then review the diff, run the
-gates, and open a PR (`human-pr`).
+this repo has not run yet, and records each one as its own file,
+`.agents/skills-migrations/<skill>/<NNNN-slug>` (the date and the version),
+so two upgrade PRs never conflict on it. Commit them. If a migration fails,
+fix the cause and run the same command again: the ones already recorded are
+skipped. Then review the diff, run the gates, and open a PR (`human-pr`).
 
 The installed names and agents stay as they are: the script reinstalls each
 skill under its lock name, for the agents in `package.json`
@@ -55,7 +63,8 @@ config key, a moved file, a workflow that must change), it ships:
      time);
    - exit non-zero on failure, so the upgrade stops before recording it.
 3. A test next to it, `NNNN-<slug>.test.mjs`, that runs it twice on a
-   fixture (`node --test`).
+   fixture (`node --test`). The skills repo's `scripts/migrations.test.mjs`
+   fails on a migration without a test, a bad name, or a gap in the numbers.
 
 A change that needs no edit in consumers is not breaking: no `!`, no
 migration.
@@ -66,4 +75,4 @@ migration.
   without changing a file.
 - A plain upgrade across a breaking change stops and prints the command to
   take it; the named target goes through.
-- A new migration runs once, and `.agents/skills-migrations.json` records it.
+- A new migration runs once, and a file under `.agents/skills-migrations/<skill>/` records it.
