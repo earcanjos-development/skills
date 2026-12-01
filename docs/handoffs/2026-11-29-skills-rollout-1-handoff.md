@@ -8,6 +8,9 @@ cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Run node scripts/resume.mjs and node scripts/check-sources.mjs --all, then take section 2 top to bottom."
 repository: "earcanjos-development/skills"
 branch: "main"
+status: "closed"
+status_note: "SUPERSEDED 2026-11-29 by skills-rollout-2"
+moved_to: "ADRs 0005, 0006; viabilidade#3, #8; inquerito-casa#5; agents-compatibility#2"
 ---
 
 > **Status: SUPERSEDED 2026-11-29 by `2026-11-29-skills-rollout-2-handoff.md`.** Items 1-5, 7 and 8 done or in open PRs; item 6 (OpenSpec 2 in mnq) carried over.

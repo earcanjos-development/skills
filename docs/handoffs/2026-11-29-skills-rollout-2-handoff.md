@@ -8,6 +8,9 @@ cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Run node scripts/resume.mjs; check the four PRs in section 2 merged; then node scripts/check-sources.mjs --all should print no problem."
 repository: "earcanjos-development/skills"
 branch: "main"
+status: "closed"
+status_note: "SUPERSEDED 2026-11-29 by skills-rollout-3"
+moved_to: "ADR 0007; mnq ADR 0095; kit v8"
 ---
 
 > **Status: SUPERSEDED 2026-11-29 by `2026-11-29-skills-rollout-3-handoff.md`.** Merges done; OpenSpec 2 decided (ADR 0007) and in PRs.

@@ -8,6 +8,7 @@ cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Run node scripts/resume.mjs. Check the two Deploy dashboard issues. node scripts/check-sources.mjs --all must stay at 0 problem(s) after every merge."
 repository: "earcanjos-development/skills"
 branch: "main"
+status: "open"
 ---
 
 # Handoff: skills rollout, part 7 (2026-12-01)

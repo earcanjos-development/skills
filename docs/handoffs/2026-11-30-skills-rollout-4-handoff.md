@@ -8,6 +8,9 @@ cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Run node scripts/resume.mjs; check the PRs in section 2 merged; node scripts/check-sources.mjs --all must print 0 problem(s)."
 repository: "earcanjos-development/skills"
 branch: "main"
+status: "closed"
+status_note: "SUPERSEDED 2026-11-30 by skills-rollout-5"
+moved_to: "ADR 0008; skills#11-#13; viabilidade#10-#11; inquerito-casa#12; substack-dumper#106"
 ---
 
 > **Status: SUPERSEDED 2026-11-30 by `2026-11-30-skills-rollout-5-handoff.md`.** Every PR it names is merged; check-sources --all at 0 problems.
