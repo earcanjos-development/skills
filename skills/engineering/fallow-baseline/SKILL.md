@@ -92,10 +92,10 @@ opencode, in `~/.config/opencode/opencode.json`:
 ```
 
 `opencode debug config` must list it. The other fallow tools keep working.
-When you move the fallow pin, check the new version's schemas again
-(`tools/list` on `fallow-mcp`, then look for a top-level `oneOf`, `anyOf`,
-`allOf`, `enum`, `const` or `not` in any `inputSchema`). Drop this step
-once none have them.
+When the skills repo moves the fallow pin, it checks the new version with
+`node scripts/check-mcp-schemas.mjs --mcp-json <repo>/.mcp.json` (in
+earcanjos-development/skills, run against a repo that installed it).
+Drop this step once it prints `0 not portable` for fallow.
 
 ## 4. Record it
 
