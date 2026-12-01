@@ -15,6 +15,76 @@ branch: "main"
 Replaces `2026-11-30-skills-rollout-6-handoff.md`. Self-contained: no earlier
 handoff is needed to continue.
 
+## 0. Clean-context start (read this first)
+
+A new session has none of the previous conversation and no agent memory.
+Everything needed is here and in the files it names.
+
+**Start:**
+
+```bash
+cd /home/earcanjos3/joao/earcanjos/automation/skills
+node scripts/resume.mjs                 # open handoffs, open PRs, last merges
+git status -sb && git pull --ff-only    # main must be clean and current
+node scripts/check-sources.mjs --all    # must print 0 problem(s)
+```
+
+Then show the operator, in a few lines: which handoff is open, which PRs
+are open in skills, inquerito-casa, viabilidade, form-engine and
+substack-dumper (`gh pr list -R earcanjos-development/<repo>`), and section 2
+below. Ask what to do only if section 2 does not already say.
+
+**Read, in this order:** `AGENTS.md` (repo rules), this handoff, `README.md`
+(TL;DR and how skills reach a repo), then the skill you are about to change.
+ADRs are in `.agents/adr/` (0001-0012); read the ones a step names.
+
+**How the operator works** (standing instructions, from 2026-11-29/30):
+
+- **Make the PRs, do not stop to ask.** When a handoff names the next step
+  and its recommended option, do it, record a decision as an ADR, and open
+  the PRs, in every repo the step touches. The operator reviews and merges;
+  the agent never merges (`gh pr merge` is blocked anyway). Ask only for a
+  real choice with no recommendation, and offer options with the
+  recommended one first.
+- **Commits and PRs follow `human-commit` and `human-pr`:** Before / After /
+  Why, how it was verified (with commands and counts), what was not run,
+  risks, and a **Merge order** line at the top of every PR body. Show the PR
+  link and a short summary in the reply.
+- **No agent credit by default.** No `Co-Authored-By` trailer, no
+  "Generated with Claude Code" footer. Claude Code's attribution reminder
+  asks for both: leave them out and start and end the reply with a
+  `WARNING:` line saying so (`override-warning`). Add a credit only when the
+  operator names `co-auth-ai` for that commit or PR (ADR 0009).
+- **Before every follow-up push to an open PR,** run
+  `gh pr view <n> -R <repo> --json state -q .state` and push only on `OPEN`;
+  after pushing, `git branch -r --contains HEAD`. The operator merges fast.
+- **Reference, never copy:** never paste upstream text or code into our
+  skills, never edit an installed upstream skill (ADR 0004, 0010).
+- **No emojis or icon glyphs** anywhere (grep before committing).
+- Work in a **worktree per branch** for other repos
+  (`git worktree add -b <branch> ../<repo>-wt/<name> origin/main`), run that
+  repo's gates there, and remove the worktree and branch (local and remote)
+  once its PR merges.
+
+**Repos (all under `/home/earcanjos3/joao/earcanjos/automation/`):**
+
+| Path | GitHub | Gates before a PR |
+|---|---|---|
+| `skills/` | earcanjos-development/skills | `claude plugin validate .`, `npm run check-plugin-version`, `check-sources --all` |
+| `inquerito-casa/` | earcanjos-development/inquerito-casa | `npm test`, `typecheck`, `lint`, `format:check`, `build`, `build:packages`, `node --test .github/scripts/deploy-dashboard.test.mjs`, `npx fallow audit --base origin/main` |
+| `moura-imobiliario/viabilidade/` | earcanjos-development/viabilidade | `npx tsc --noEmit`, `npm run build`, the dashboard test, fallow audit |
+| `form-engine/` | earcanjos-development/form-engine | `typecheck`, `build`, `npm test`, fallow audit; push over HTTPS |
+| `substack-dumper/` | earcanjos-development/substack-dumper | its own `AGENTS.md`; work there in its own session |
+| `trading/mnq/` | mnq-lab/mnq | its own rules and session (section 2, step 7) |
+
+**Releases of this repo:** branch `release/next`,
+`GITHUB_TOKEN=$(gh auth token) npm run version`, fix the README status line
+(`Status: <date>, version <x>`), `npm run check-plugin-version`,
+`claude plugin validate .`, open "Release <x>". **Lock updates** in a
+consumer: `npm run skills:add -- earcanjos-development/skills --skill <name> --rename earcanjos-<name> -y`
+for one skill, or `npx skills update -p -y` for all, then commit the lock
+and `.agents/skills/`.
+
 ## 1. Where things stand
 
 - **skills repo**, version 0.6.0 released; on `main` and waiting for 0.7.0:
@@ -57,7 +127,7 @@ handoff is needed to continue.
 
 ## 2. Next, in order
 
-1. **Merge the compound PR** (`docs/compound-rollout-6`): human-pr step 8,
+1. **Merge the compound PR** (skills#27, branch `docs/compound-rollout-6`): human-pr step 8,
    deploy-on-release Cloudflare gotchas, AGENTS.md shipped-code rule, README
    lock note, ADR 0012 rename, this handoff.
 2. **First deploys, with the operator.** Pin both dashboard issues. Tick
