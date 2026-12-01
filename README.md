@@ -18,7 +18,8 @@ work in [`docs/handoffs/`](./docs/handoffs/README.md).
 - **Opt-in skills** (web-pwa, multi-agent, any upstream) go into one project:
   `npm run skills:add -- <repo> --skill <name> --rename <prefix>-<name> -y`.
   Opt out with `npx skills remove <prefix>-<name> -y`.
-- **Update** with `npx skills update -p -y` in the project. See what is stale
+- **Update** our skills with `npm run skills:upgrade` (`skills-upgrade`: stops at
+  breaking changes, runs migrations); other sources with `npx skills update -p -y`. See what is stale
   in every repo with `node scripts/check-sources.mjs --all` here.
 - **Real setups:** inquerito-casa, form-engine and viabilidade. Copy their
   `package.json` `skills:*` scripts and `config`.
@@ -73,6 +74,7 @@ Engineering ([bucket README](./skills/engineering/README.md)), model-invoked:
 - **[release-versioning](./skills/engineering/release-versioning/SKILL.md)**: a deferred bump in one release PR (Release Please or an alternative per stack); feature PRs never touch the version.
 - **[fallow-baseline](./skills/engineering/fallow-baseline/SKILL.md)**: fallow pinned at one version, and an AGENTS.md base structure each TypeScript repo fills with its own details.
 - **[ci-on-demand](./skills/engineering/ci-on-demand/SKILL.md)**: CI only when a change needs it or someone asks (the `ci` label, a manual run); one tested script for git hooks, Claude Code hooks and workflows, and a `ci-result` check ready for branch protection.
+- **[skills-upgrade](./skills/engineering/skills-upgrade/SKILL.md)**: one command to upgrade a repo's earcanjos skills to the latest main or a pinned release, stopping at breaking changes and running each skill's migration scripts once.
 - **[deploy-on-release](./skills/engineering/deploy-on-release/SKILL.md)**: production deploys when a release is cut, not on every merge; for Cloudflare Workers, a workflow called by Release Please and a Deploy dashboard issue with one tick box per Worker.
 - **[refactor-update-shared-methods](./skills/engineering/refactor-update-shared-methods/SKILL.md)**: one owner module per shared concept; `check`, `audit`, `update`. Projects own any enforcement (ADR 0003).
 
@@ -163,7 +165,8 @@ Then, from the project root. Every name gets its source's prefix:
 | opt out | `npx skills remove <prefix>-<name> -y` (removes the files and the lock entry) |
 | see what is installed | `npm run skills:list` |
 | restore after a clone | `npm run skills:restore` (rebuilds `.agents/skills/` and the agent links from the lock) |
-| update everything | `npx skills update -p -y`, review the diff, commit the lock and files |
+| update our skills | `npm run skills:upgrade` (or a version: `npm run skills:upgrade 0.10.0`), review the diff, commit the lock and files |
+| update everything else | `npx skills update -p -y`, review the diff, commit the lock and files |
 
 A lock pins a commit of this repo's `main`, not a release: a project can
 take a change as soon as it merges here. The release only records it in
@@ -230,7 +233,7 @@ node scripts/check-sources.mjs --lock <file>         # a local lock, e.g. an unm
 It shows each upstream's latest commit and tag, every pinned skill whose
 folder changed upstream since its pin, and tools that drift from the pins
 here. It never changes a project: take the update there with
-`npx skills update -p -y` and open a PR. A release of this repo names the
+`npm run skills:upgrade` and open a PR. A release of this repo names the
 repos that need the update in its PR bodies.
 
 ## Planned layout
