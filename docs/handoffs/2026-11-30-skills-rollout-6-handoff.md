@@ -10,6 +10,8 @@ repository: "earcanjos-development/skills"
 branch: "main"
 ---
 
+> **Status: SUPERSEDED 2026-12-01 by `2026-12-01-skills-rollout-7-handoff.md`.** Step 1 done (form-engine#3, #4); steps 2-3 (substack-dumper trailer rule, mnq fallow) carried over.
+
 # Handoff: skills rollout, part 6 (2026-11-30)
 
 Replaces `2026-11-30-skills-rollout-5-handoff.md`. Self-contained: no earlier

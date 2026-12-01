@@ -24,6 +24,10 @@ It builds the change on a local branch from that PR and waits. After the first P
 
 It checks that no PR was opened anyway, then opens it through GitHub's REST API with the same approved title and body.
 
+**What if the PR was merged while I was still adding to it?**
+
+It checks the PR is open before every follow-up push. If it was merged, it opens a new PR with that commit instead of pushing to the dead branch.
+
 ## It's working if
 
 - Each PR body says what was run to verify it, and what was not.
