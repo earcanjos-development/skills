@@ -11,7 +11,7 @@
     "changeset": "changeset",
     "version": "changeset version && node scripts/sync-plugin-version.mjs",
     "check-plugin-version": "node scripts/sync-plugin-version.mjs --check",
-    "records": "node skills/documentation/merge-safe-records/scripts/records.mjs"
+    "records": "node skills/documentation/merge-safe-records/scripts/records.mjs --config records.json"
   },
   "devDependencies": {
     "@changesets/changelog-github": "0.7.0",

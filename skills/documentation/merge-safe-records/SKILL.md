@@ -17,14 +17,17 @@ shared record file.
 | Closing a handoff | `status: "closed"`, `status_note`, `moved_to` in that handoff's frontmatter | the same index |
 
 A repo that releases (a version, tags) takes its changelog from
-`release-versioning` instead; the handoff half applies to every repo.
+`release-versioning` instead; the handoff half applies to every repo. Such a
+repo passes a config with `"changelog": null`: no fragments, `new` refuses,
+`collect` leaves `CHANGELOG.md` alone, and `check --base` lets the release
+PR change it.
 
 ## The script
 
 `scripts/records.mjs` next to this file: Node 18+, built-in modules only,
 nothing to install. Every repo with Node runs it from its root, whatever the
 repo's own language. Paths default to the table above; a repo with other paths passes `--config <file.json>` with
-any of `changelog`, `fragments`, `handoffs`, `handoff_index`.
+any of `changelog` (or `null`, above), `fragments`, `handoffs`, `handoff_index`.
 
 ```bash
 node <skill>/scripts/records.mjs new <branch>            # start this PR's fragment
