@@ -117,6 +117,17 @@ describe("handoffs", () => {
     assert.ok(idx.includes("| `2026-01-02-b.md` | done |"));
   });
 
+  test("collect --index-only rebuilds the index and leaves the fragments", () => {
+    writeFileSync(join(h, "README.md"), `# Index\n\n${START}\nstale\n${END}\n`);
+    handoff("2026-01-03-c.md", 'title: "C"\nstatus: "open"\n');
+    run("new", "feat/a", "--date", "2026-02-01");
+    const log = readFileSync(join(root, "CHANGELOG.md"), "utf8");
+    assert.equal(run("collect", "--index-only", "--write")[0], 0);
+    assert.equal(readFileSync(join(root, "CHANGELOG.md"), "utf8"), log);
+    assert.deepEqual(readdirSync(join(root, "changelog.d")), ["2026-02-01-feat-a.md"]);
+    assert.ok(readFileSync(join(h, "README.md"), "utf8").includes("[`2026-01-03-c.md`]"));
+  });
+
   test("check requires a status", () => {
     handoff("2026-01-03-c.md", 'title: "C"\n');
     const [code, out] = run("check");
@@ -146,6 +157,31 @@ describe("check --base", () => {
     writeFileSync(join(root, "changelog.d", "2026-02-01-feature.md"), "## 2026-02-01 (x)\n");
     commit();
     assert.equal(run("check", "--base", "main")[0], 0);
+  });
+
+  test("an index-only branch may rebuild the index", () => {
+    writeFileSync(join(h, "README.md"), `# Index\n\n${START}\nstale\n${END}\n`);
+    commit();
+    git("switch", "-q", "main");
+    git("merge", "-q", "feature");
+    git("switch", "-qc", "index");
+    run("collect", "--index-only", "--write");
+    commit();
+    assert.equal(run("check", "--base", "main")[0], 0);
+  });
+
+  test("a hand edit of the index fails, inside or outside the markers", () => {
+    writeFileSync(join(h, "README.md"), `# Index\n\n${START}\nstale\n${END}\n`);
+    commit();
+    git("switch", "-q", "main");
+    git("merge", "-q", "feature");
+    git("switch", "-qc", "index");
+    run("collect", "--index-only", "--write");
+    appendFileSync(join(h, "README.md"), "Hand note.\n");
+    commit();
+    const [code, out] = run("check", "--base", "main");
+    assert.equal(code, 1);
+    assert.match(out, /README\.md: edited outside collect/);
   });
 
   test("a collect branch may edit the changelog", () => {

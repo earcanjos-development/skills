@@ -16,7 +16,7 @@
 //   records.mjs new <slug> [--date YYYY-MM-DD]   start a changelog fragment
 //   records.mjs handoffs                         live list of open/closed handoffs
 //   records.mjs close <handoff> --note TEXT [--moved-to TEXT]
-//   records.mjs collect [--write]                fold fragments, rebuild index
+//   records.mjs collect [--index-only] [--write] fold fragments, rebuild index
 //   records.mjs check [--base REF]               formats; with --base, no shared-file edits
 //   records.mjs migrate-handoffs [--write]       one-time: status from the old index
 import { execFileSync } from "node:child_process";
@@ -35,6 +35,7 @@ export const END = "<!-- records:handoffs:end -->";
 const FRAGMENT_RE = /^\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9._-]*\.md$/;
 const STATUSES = ["open", "closed"];
 const SKIP = new Set(["README.md"]);
+const FLAGS = new Set(["write", "index-only"]);
 
 export class RecordsError extends Error {}
 
@@ -120,14 +121,27 @@ export function renderIndex(cfg) {
   ].join("\n");
 }
 
+/** [text before START, text after END]; null without both markers. */
+function outsideMarkers(text) {
+  if (text === null || !text.includes(START) || !text.includes(END)) return null;
+  const rest = text.slice(text.indexOf(START) + START.length);
+  return [text.slice(0, text.indexOf(START)), rest.slice(rest.indexOf(END) + END.length)];
+}
+
 /** The index text with the generated block replaced; null without markers. */
 export function rebuildIndex(cfg) {
   if (!isFile(cfg.handoff_index)) return null;
-  const text = read(cfg.handoff_index);
-  if (!text.includes(START) || !text.includes(END)) return null;
-  const [head, rest] = [text.slice(0, text.indexOf(START)), text.slice(text.indexOf(START) + START.length)];
-  const tail = rest.slice(rest.indexOf(END) + END.length);
-  return `${head}${START}\n${renderIndex(cfg)}\n${END}${tail}`;
+  const parts = outsideMarkers(read(cfg.handoff_index));
+  if (parts === null) return null;
+  return `${parts[0]}${START}\n${renderIndex(cfg)}\n${END}${parts[1]}`;
+}
+
+/** The index changed only where collect writes: hand text as on `base`, block as rebuilt. */
+function indexOnlyRebuilt(root, cfg, base) {
+  if (!isFile(cfg.handoff_index) || read(cfg.handoff_index) !== rebuildIndex(cfg)) return false;
+  const before = outsideMarkers(git(root, ["show", `${base}:${relative(root, cfg.handoff_index)}`]));
+  const now = outsideMarkers(read(cfg.handoff_index));
+  return before !== null && before[0] === now[0] && before[1] === now[1];
 }
 
 // -- changelog ------------------------------------------------------------
@@ -192,9 +206,12 @@ export function problems(root, cfg, base = null) {
     const shared = new Set([rel(cfg.changelog), rel(cfg.handoff_index)]);
     const fragDir = `${rel(cfg.fragments)}/`;
     const collected = rows.some((r) => r[0] === "D" && r.at(-1).startsWith(fragDir));
+    const index = rel(cfg.handoff_index);
     for (const r of rows) {
-      if (shared.has(r.at(-1)) && !collected) {
-        errs.push(`${r.at(-1)}: edited outside collect; add a fragment or a handoff status instead`);
+      const file = r.at(-1);
+      if (file === index && !collected && indexOnlyRebuilt(root, cfg, base)) continue;
+      if (shared.has(file) && !collected) {
+        errs.push(`${file}: edited outside collect; add a fragment or a handoff status instead`);
       }
     }
   }
@@ -241,14 +258,18 @@ const commands = {
     return 0;
   },
 
+  // --index-only rebuilds the index and leaves the fragments for a later
+  // collect, e.g. to show a handoff change before the next changelog fold.
   collect(root, cfg, { opts }) {
-    const frags = fragments(cfg);
-    const log = foldChangelog(root, cfg);
+    const indexOnly = Boolean(opts["index-only"]);
+    const frags = indexOnly ? [] : fragments(cfg);
+    const log = indexOnly ? null : foldChangelog(root, cfg);
     const idx = rebuildIndex(cfg);
     if (idx === null && isFile(cfg.handoff_index)) {
       console.log(`note: ${rel(root, cfg.handoff_index)} has no records markers; index not rebuilt`);
     }
-    console.log(`${frags.length} fragment(s) to fold; index ${idx === null ? "unchanged" : "rebuilt"}`);
+    const folding = indexOnly ? "index only, fragments left" : `${frags.length} fragment(s) to fold`;
+    console.log(`${folding}; index ${idx === null ? "unchanged" : "rebuilt"}`);
     if (!opts.write) {
       console.log("dry run; pass --write");
       return 0;
@@ -302,7 +323,7 @@ export function parseArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (!a.startsWith("--")) positional.push(a);
-    else if (a === "--write") opts.write = true;
+    else if (FLAGS.has(a.slice(2))) opts[a.slice(2)] = true;
     else opts[a.slice(2)] = argv[(i += 1)];
   }
   return { positional, opts };

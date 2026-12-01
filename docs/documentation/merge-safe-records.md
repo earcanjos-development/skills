@@ -15,7 +15,7 @@ Two changelog entries never really disagree, so resolving the conflict is always
 No. Git conflicts on where the text goes, not on what it says. Two entries added at the top of the same file conflict whatever their headings say.
 
 **Who runs `collect`, and when?**
-Whoever the repo names, in a PR of its own: weekly, at each handoff, or before a release. Between runs, `records.mjs handoffs` is the live list of handoffs and `changelog.d/` holds the newest entries.
+Whoever the repo names, in a PR of its own: weekly, at each handoff, or before a release. Between runs, `records.mjs handoffs` is the live list of handoffs and `changelog.d/` holds the newest entries. `collect --index-only` rebuilds just the handoff index and leaves the changelog entries for the next full run.
 
 **What about repos that release?**
 Their changelog comes from `release-versioning` (Release Please or Changesets). The handoff half of this skill still applies.
