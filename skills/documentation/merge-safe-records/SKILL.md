@@ -32,6 +32,7 @@ node <skill>/scripts/records.mjs handoffs                # live list: open, clos
 node <skill>/scripts/records.mjs close <file> --note "EXECUTED <date> (#12 merged)" --moved-to "CHANGELOG, docs/solutions/..."
 node <skill>/scripts/records.mjs check --base origin/main  # formats, and no shared-file edits in this branch
 node <skill>/scripts/records.mjs collect --write         # fold fragments, rebuild the index
+node <skill>/scripts/records.mjs collect --index-only --write  # rebuild the index only
 ```
 
 `<skill>` is where the repo installed this skill, e.g.
@@ -56,6 +57,12 @@ them, and rebuilds the index from the handoffs' frontmatter. When to run it
 is the repo's choice: weekly, at each handoff, before a release. Between
 runs, `handoffs` is the live list and `changelog.d/` holds the newest
 entries; say so at the top of the index.
+
+`collect --index-only --write` rebuilds the index and leaves the fragments
+for the next full `collect`. Use it, in a PR of its own, when the index
+should show a handoff change now and the changelog fold can wait. `check
+--base` accepts that PR: the index differs from the base only between the
+markers, and that block is exactly what `collect` builds.
 
 ## Setting it up in a repo
 
