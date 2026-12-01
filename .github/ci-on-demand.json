@@ -1,0 +1,13 @@
+{
+  "budget": "public",
+  "gates": "npm run gates",
+  "paths": {
+    "docs": [
+      "docs/**",
+      "*.md",
+      ".agents/**",
+      "sources/**",
+      "LICENSE"
+    ]
+  }
+}

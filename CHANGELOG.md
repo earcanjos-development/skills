@@ -1,5 +1,21 @@
 # earcanjos-skills
 
+## 0.8.0
+
+### Minor Changes
+
+- [#32](https://github.com/earcanjos-development/skills/pull/32) [`99ba497`](https://github.com/earcanjos-development/skills/commit/99ba497c7af9cbf704530cba1f69bbbe8c5991e8) Thanks [@earcanjos-development](https://github.com/earcanjos-development)! - New always-on skill `ci-on-demand` (ADR 0013): one tested script (`ci-kind.mjs`) classifies a change as docs, code, infra or release and decides whether CI runs, for the git pre-push hook, a Claude Code hook that blocks a PR without a `CI:` line, and the GitHub workflows (`ci.yml` labels each PR and reports one `ci-result` check ready for branch protection; `checks.yml` holds optional parallel checks, including a smoke check of production URLs). `human-pr` now asks for a `CI:` line, and `deploy-on-release` rule 5 checks PRs on demand. Used by: `human-pr` in earcanjos-development/substack-dumper (update its lock). `ci-on-demand` is new: inquerito-casa, viabilidade and substack-dumper adopt it in their own PRs.
+
+- [#29](https://github.com/earcanjos-development/skills/pull/29) [`782d44f`](https://github.com/earcanjos-development/skills/commit/782d44ff34864c7d585baae21637fae8bf1aeaef) Thanks [@earcanjos-development](https://github.com/earcanjos-development)! - `merge-safe-records`: `records.mjs collect --index-only` rebuilds the handoff index and leaves the `changelog.d/` fragments for the next full collect, and `check --base` accepts a branch whose only index change is that rebuilt block (a hand edit, inside or outside the markers, still fails). Used by: earcanjos-development/substack-dumper.
+
+- [#34](https://github.com/earcanjos-development/skills/pull/34) [`27f7bfa`](https://github.com/earcanjos-development/skills/commit/27f7bfafa2b35c92091ddc69620668c9216d62a2) Thanks [@earcanjos-development](https://github.com/earcanjos-development)! - `merge-safe-records`: `"changelog": null` in the `--config` JSON turns the changelog half off for repos whose release tool writes `CHANGELOG.md` (Release Please, Changesets): no fragments, `new` refuses, `collect` leaves the changelog alone, and `check --base` accepts a release PR's changelog edit. Handoffs work as before. This repo uses it (`records.json`). Used by: earcanjos-development/substack-dumper (update the lock; set it once Release Please lands there).
+
+- [#33](https://github.com/earcanjos-development/skills/pull/33) [`f8d71a1`](https://github.com/earcanjos-development/skills/commit/f8d71a1900b3f6e02d5028a0e00a2a10e2345693) Thanks [@earcanjos-development](https://github.com/earcanjos-development)! - `release-versioning`: Release Please in every repo (ADR 0013). New `templates/release-please.yml` with a manual run whose `bump` choice (patch, minor, major) sets the next release PR's version through a `Release-As` commit, computed by the new `scripts/next-version.mjs` (stdlib, tested); after a release it runs the `ci-on-demand` checks only when the repo's release mode is `always`, then the deploy. Notes on batching releases and protected branches (`RELEASE_TOKEN`). Used by: earcanjos-development/inquerito-casa, earcanjos-development/viabilidade (update the lock, then adopt the template in their own PR).
+
+### Patch Changes
+
+- [#35](https://github.com/earcanjos-development/skills/pull/35) [`c3aead8`](https://github.com/earcanjos-development/skills/commit/c3aead8cb2c72aad5ec1b1bc9125d04303f39387) Thanks [@earcanjos-development](https://github.com/earcanjos-development)! - `fallow-baseline`: new section 3b. Fallow 3.51.0 and 3.52.0 expose an MCP tool (`symbol_impact`) whose schema OpenAI-style providers reject, which breaks every opencode turn in a repo with fallow's `.mcp.json`. The fix is one line in opencode's own config, `"tools": { "fallow_symbol_impact": false }`, plus a schema check whenever the fallow pin moves. Used by: earcanjos-development/inquerito-casa, earcanjos-development/viabilidade.
+
 ## 0.7.0
 
 ### Minor Changes

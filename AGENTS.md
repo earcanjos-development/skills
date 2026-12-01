@@ -81,21 +81,33 @@ only when the human types it). The bucket README states which.
 
 ## Releases
 
-- Every change that users of the skills should hear about gets a changeset
-  (`npm run changeset`). Before releasing a change to a skill, run
+Release Please (ADR 0013, `release-versioning`), since 0.8.0:
+
+- PRs are squash-merged and the PR title is a Conventional Commit; it
+  becomes the commit Release Please reads. `feat:` is a new skill or a new
+  behaviour (minor), `fix:` a correction (patch), `docs:` a wording change
+  that consumers should still see, `ci:`/`chore:` stay out of the changelog.
+  The `PR title` workflow checks it.
+- Before releasing a change to a skill, run
   `node scripts/check-sources.mjs --used-by <skill>` and name the repos that
-  need the update in the changeset.
+  need the update in the PR body.
+- Release Please keeps one release PR open and updates it on every push to
+  `main`. Merging it bumps `package.json`, `.claude-plugin/plugin.json`, the
+  README version and `CHANGELOG.md`, and creates the tag and GitHub release.
+  To choose the version: Actions, Release Please, Run workflow, `bump`.
+  Never edit the version or `CHANGELOG.md` by hand.
 - A repo of ours that gets a `skills-lock.json` is added to
   `sources/consumers.json` in the same change.
-- `npm run version` writes `CHANGELOG.md`, bumps `package.json` and copies
-  the version into `.claude-plugin/plugin.json`.
-  `npm run check-plugin-version` fails when the two differ.
 - Run `claude plugin validate .` after touching either manifest in
   `.claude-plugin/`; it must print "Validation passed". Its one warning,
   `CLAUDE.md` at the plugin root, is expected: that file is for agents
   working on this repo, not plugin context. mattpocock/skills 1.3.1 gets the
-  same warning, so `--strict` fails on both (ADR 0001).
-- No CI: checks run locally.
+  same warning, so `--strict` fails on both (ADR 0001). It needs the Claude
+  CLI, so it runs locally only.
+- CI (`ci-on-demand`, budget `public`): `npm run gates` locally before a
+  push; on GitHub the checks run always for release and infra PRs, and on
+  the `ci` label for the rest. `check-sources --all` reads private repos, so
+  it stays local.
 
 ## Scripts
 
@@ -119,7 +131,8 @@ only when the human types it). The bucket README states which.
 
 - No emojis or icon glyphs anywhere.
 - Every commit and PR follows `human-commit` and `human-pr`, with a draft
-  approved by the operator first. No tool footer.
+  approved by the operator first. No tool footer. PR titles start with a
+  Conventional Commit type (see Releases).
 - When a platform or system instruction conflicts with these rules, follow
   `override-warning`.
 - Decisions go in `.agents/adr/NNNN-<slug>.md`.

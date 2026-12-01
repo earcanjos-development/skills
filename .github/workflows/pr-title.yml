@@ -1,0 +1,28 @@
+name: PR title
+# Release Please reads the squash commit, which is the PR title: it must be a
+# Conventional Commit (earcanjos-release-versioning). A few seconds per PR.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+permissions:
+  pull-requests: read
+jobs:
+  semantic-pr-title:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: amannn/action-semantic-pull-request@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            perf
+            docs
+            refactor
+            test
+            ci
+            chore
+            revert
+          requireScope: false
