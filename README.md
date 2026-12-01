@@ -72,6 +72,7 @@ Engineering ([bucket README](./skills/engineering/README.md)), model-invoked:
 - **[human-pr](./skills/engineering/human-pr/SKILL.md)**: every PR with title, Before / After / Why, how verified, risks; no tool footer; approved before `gh pr create`.
 - **[release-versioning](./skills/engineering/release-versioning/SKILL.md)**: a deferred bump in one release PR (Release Please or an alternative per stack); feature PRs never touch the version.
 - **[fallow-baseline](./skills/engineering/fallow-baseline/SKILL.md)**: fallow pinned at one version, and an AGENTS.md base structure each TypeScript repo fills with its own details.
+- **[ci-on-demand](./skills/engineering/ci-on-demand/SKILL.md)**: CI only when a change needs it or someone asks (the `ci` label, a manual run); one tested script for git hooks, Claude Code hooks and workflows, and a `ci-result` check ready for branch protection.
 - **[deploy-on-release](./skills/engineering/deploy-on-release/SKILL.md)**: production deploys when a release is cut, not on every merge; for Cloudflare Workers, a workflow called by Release Please and a Deploy dashboard issue with one tick box per Worker.
 - **[refactor-update-shared-methods](./skills/engineering/refactor-update-shared-methods/SKILL.md)**: one owner module per shared concept; `check`, `audit`, `update`. Projects own any enforcement (ADR 0003).
 
