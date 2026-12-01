@@ -24,8 +24,9 @@ host.
 4. **Targets come from files, not lists.** Each deploy target is one config
    file; the workflow and dashboard read the files. Adding a brand never
    edits the workflow.
-5. **PRs are checked, not deployed.** CI on pull requests runs the gates
-   (tests, build, `fallow audit`). Previews are opt-in, not on every push.
+5. **PRs are checked, not deployed.** The gates run locally and, on
+   GitHub, when the PR needs it or someone asks (`ci-on-demand`). Previews
+   are opt-in, not on every push.
 6. **Commit-message skips are not the plan.** `[skip ci]` also skips GitHub
    Actions (verify, Release Please) and breaks conventional PR titles. Cloudflare's
    `[CF-Pages-Skip]` works for Pages only, not Workers.

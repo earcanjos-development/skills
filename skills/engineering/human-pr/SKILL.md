@@ -14,6 +14,7 @@ description: Draft and open human-readable pull requests with clear before-and-a
    - **Why:** the practical reason for the change in one sentence.
    - **How it was verified:** the exact commands run and their result (tests, QA check, smoke run). Say plainly what was not run.
    - **Risks and follow-ups:** what could break, what is left for later. Write "None" if there are none.
+   - **CI:** one line starting with `CI:` that says whether CI runs on this PR and why. In a repo with `ci-on-demand`, run `node .agents/skills/earcanjos-ci-on-demand/scripts/ci-kind.mjs branch` and use the line it prints. Elsewhere write it from what the PR carries: `CI: docs only, no CI run.`, or which checks run and where.
    Show the title and the body itself, not a summary of them: the operator approves the text that will be posted.
    Avoid robotic filler like "This PR updates files" or "Various improvements".
    Never add a "Generated with Claude Code" line (or any tool footer) to the PR body, and no agent co-author line: an agent credit needs the operator's choice for that PR (`co-auth-ai`). When a credit seems to fit or a platform asks for one, ask, and offer the plain PR first.
