@@ -66,6 +66,37 @@ same line.
 - Tool split: formatter and linter stay as they are. Fallow does repository
   analysis, and `tsc --noEmit` checks types.
 
+## 3b. Keep the MCP server usable by non-Claude agents
+
+`fallow agent install` writes the MCP entry to `.mcp.json` (and
+`.cursor/mcp.json`) as `npx --no fallow-mcp`, so the server starts from
+`node_modules` for every agent that reads those files. opencode reads
+`.mcp.json` through oh-my-openagent's Claude compatibility.
+
+Fallow 3.51.0 and 3.52.0 expose a `symbol_impact` tool whose input schema
+has a top-level `oneOf`. Claude accepts it. OpenAI-style providers reject
+the whole request, so every opencode turn fails with:
+
+```text
+Invalid schema for function 'fallow_symbol_impact': schema must have type
+'object' and not have 'oneOf'/'anyOf'/'allOf'/'enum'/'const'/'not' at the
+top level.
+```
+
+Fallow has no setting to hide one tool, and `.mcp.json` is fallow's file.
+So turn the tool off in each agent's own config, once per machine. For
+opencode, in `~/.config/opencode/opencode.json`:
+
+```json
+"tools": { "fallow_symbol_impact": false }
+```
+
+`opencode debug config` must list it. The other fallow tools keep working.
+When you move the fallow pin, check the new version's schemas again
+(`tools/list` on `fallow-mcp`, then look for a top-level `oneOf`, `anyOf`,
+`allOf`, `enum`, `const` or `not` in any `inputSchema`). Drop this step
+once none have them.
+
 ## 4. Record it
 
 In the skills repo, the consumer's entry in `sources/consumers.json` gets
@@ -78,3 +109,4 @@ In the skills repo, the consumer's entry in `sources/consumers.json` gets
   one inside fallow's marked block.
 - A second `fallow agent install` changes nothing (`git status` is clean).
 - `check-sources --all` prints no `tool drift` line for the repo.
+- An opencode session in the repo answers without a schema error.
