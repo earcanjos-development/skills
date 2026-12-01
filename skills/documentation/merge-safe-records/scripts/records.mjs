@@ -46,9 +46,13 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // -- config ---------------------------------------------------------------
 
+// "changelog": null turns the changelog half off (a release tool such as
+// Release Please writes CHANGELOG.md): no fragments, no fold, and check
+// --base lets the changelog change. Handoffs work as before.
 export function loadConfig(root, path) {
   const cfg = { ...DEFAULTS, ...(path ? JSON.parse(read(join(root, path))) : {}) };
-  return Object.fromEntries(Object.entries(cfg).map(([k, v]) => [k, join(root, v)]));
+  if (cfg.changelog === null) cfg.fragments = null;
+  return Object.fromEntries(Object.entries(cfg).map(([k, v]) => [k, v === null ? null : join(root, v)]));
 }
 
 // -- frontmatter ----------------------------------------------------------
@@ -147,7 +151,7 @@ function indexOnlyRebuilt(root, cfg, base) {
 // -- changelog ------------------------------------------------------------
 
 export function fragments(cfg) {
-  if (!isDir(cfg.fragments)) return [];
+  if (!cfg.fragments || !isDir(cfg.fragments)) return [];
   return readdirSync(cfg.fragments).filter((f) => f.endsWith(".md") && f !== "README.md")
     .map((f) => join(cfg.fragments, f));
 }
@@ -175,6 +179,7 @@ export function orderedFragments(root, cfg) {
 }
 
 export function foldChangelog(root, cfg) {
+  if (!cfg.changelog) return null;
   const frags = orderedFragments(root, cfg);
   if (!frags.length) return null;
   const text = isFile(cfg.changelog) ? read(cfg.changelog) : "# Changelog\n\n";
@@ -203,9 +208,9 @@ export function problems(root, cfg, base = null) {
     const out = git(root, ["diff", "--name-status", `${base}...HEAD`]);
     if (out === null) throw new RecordsError(`git diff against ${base} failed`);
     const rows = out.split("\n").filter(Boolean).map((l) => l.split("\t"));
-    const shared = new Set([rel(cfg.changelog), rel(cfg.handoff_index)]);
-    const fragDir = `${rel(cfg.fragments)}/`;
-    const collected = rows.some((r) => r[0] === "D" && r.at(-1).startsWith(fragDir));
+    const shared = new Set([cfg.changelog && rel(cfg.changelog), rel(cfg.handoff_index)].filter(Boolean));
+    const fragDir = cfg.fragments && `${rel(cfg.fragments)}/`;
+    const collected = Boolean(fragDir) && rows.some((r) => r[0] === "D" && r.at(-1).startsWith(fragDir));
     const index = rel(cfg.handoff_index);
     for (const r of rows) {
       const file = r.at(-1);
@@ -222,6 +227,7 @@ export function problems(root, cfg, base = null) {
 
 const commands = {
   new(root, cfg, { positional: [slugArg], opts }) {
+    if (!cfg.changelog) throw new RecordsError('changelog is off ("changelog": null): the release tool writes it');
     if (!slugArg) throw new RecordsError("usage: new <slug> [--date YYYY-MM-DD]");
     const day = opts.date ?? new Date().toISOString().slice(0, 10);
     const slug = slugArg.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "");

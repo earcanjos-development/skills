@@ -196,3 +196,40 @@ describe("check --base", () => {
     assert.equal(run("check", "--base", "main")[0], 0);
   });
 });
+
+describe("changelog off (\"changelog\": null, for repos whose release tool writes it)", () => {
+  const off = () => {
+    writeFileSync(join(root, "records.json"), JSON.stringify({ changelog: null }));
+    return ["--config", "records.json"];
+  };
+
+  test("check --base accepts a release PR's CHANGELOG.md edit", () => {
+    const cfg = off();
+    git("init", "-q", "-b", "main");
+    handoff("2026-01-01-a.md", "status: \"open\"\n");
+    commit();
+    git("switch", "-qc", "release");
+    appendFileSync(join(root, "CHANGELOG.md"), "\n## 1.1.0\n- from the release tool\n");
+    commit();
+    assert.equal(run(...cfg, "check", "--base", "main")[0], 0);
+    assert.equal(run("check", "--base", "main")[0], 1, "with the default config it is still flagged");
+  });
+
+  test("new refuses, collect leaves CHANGELOG.md and still rebuilds the index", () => {
+    const cfg = off();
+    assert.equal(run(...cfg, "new", "x")[0], 2, "new is refused");
+    handoff("2026-01-01-a.md", "status: \"open\"\n");
+    writeFileSync(join(h, "README.md"), `# Index\n\n${START}\n${END}\n`);
+    const before = readFileSync(join(root, "CHANGELOG.md"), "utf8");
+    assert.equal(run(...cfg, "collect", "--write")[0], 0);
+    assert.equal(readFileSync(join(root, "CHANGELOG.md"), "utf8"), before);
+    assert.match(readFileSync(join(h, "README.md"), "utf8"), /2026-01-01-a\.md/);
+  });
+
+  test("stray fragments are not checked or folded", () => {
+    const cfg = off();
+    mkdirSync(join(root, "changelog.d"));
+    writeFileSync(join(root, "changelog.d", "bad name.md"), "x");
+    assert.equal(run(...cfg, "check")[0], 0);
+  });
+});

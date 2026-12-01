@@ -20,9 +20,9 @@ one with `npm run records -- close <file> --note "..." --moved-to "..."`. It
 never edits `docs/handoffs/README.md`: `npm run records -- collect --write`,
 in a PR of its own, rebuilds the index from the frontmatter. A closed handoff
 is never deleted and its body is not edited. `npm run records -- check` must
-print 0 problem(s); a feature or handoff PR also passes
-`npm run records -- check --base origin/main` (a release PR edits
-`CHANGELOG.md` through changesets, which that check flags).
+print 0 problem(s), and every PR, release PRs included, passes
+`npm run records -- check --base origin/main`. `records.json` sets
+`"changelog": null`: the release tool writes `CHANGELOG.md`.
 
 ## Layout
 
