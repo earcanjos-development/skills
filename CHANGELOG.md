@@ -1,5 +1,17 @@
 # earcanjos-skills
 
+## 0.7.0
+
+### Minor Changes
+
+- [#25](https://github.com/earcanjos-development/skills/pull/25) [`d6f1f27`](https://github.com/earcanjos-development/skills/commit/d6f1f27e0174096f30dfad1ad319ca0d14c99653) Thanks [@earcanjos-development](https://github.com/earcanjos-development)! - New always-on skill `engineering/deploy-on-release`: production deploys when the Release Please PR merges, not on every merge. For Cloudflare Workers it ships `deploy-workers.yml` and a stdlib `deploy-dashboard.mjs`: a Deploy dashboard issue with one tick box per `wrangler*.jsonc` target (plus Deploy all) and a status table, gated on write access (ADR 0011). Repos to update: earcanjos-development/inquerito-casa, earcanjos-development/viabilidade.
+
+- [#26](https://github.com/earcanjos-development/skills/pull/26) [`615fb7b`](https://github.com/earcanjos-development/skills/commit/615fb7b9b9c3613bb25d978dbc2ce35e992196e1) Thanks [@earcanjos-development](https://github.com/earcanjos-development)! - New always-on skill `documentation/merge-safe-records`: changelog entries go in `changelog.d/<date>-<slug>.md` and handoff status in each handoff's frontmatter, and a single `collect` step builds `CHANGELOG.md` and the handoff index from them, so parallel PRs never conflict on those files. Ships `scripts/records.mjs` (Node 18+ built-ins, nothing to install; runs in JS, TS and Python repos alike: `new`, `handoffs`, `close`, `collect`, `check --base`, `migrate-handoffs`) with its tests (ADR 0012). Used by: earcanjos-development/substack-dumper.
+
+### Patch Changes
+
+- [#27](https://github.com/earcanjos-development/skills/pull/27) [`0e23657`](https://github.com/earcanjos-development/skills/commit/0e236579efe268b2b148743f1320e8a4cb653be8) Thanks [@earcanjos-development](https://github.com/earcanjos-development)! - `human-pr`: step 8, check a PR is still open before pushing a follow-up commit, and check the commit reached the branch after pushing (from skills#19, merged before its rework was pushed). `deploy-on-release`: a Cloudflare gotchas section (the first deploy creates the Worker, custom domains in config and the token permission they need, a `routes` list replaces hand-added routes, guard the zone's other domains with a test, one brand list). Used by: earcanjos-development/substack-dumper (human-pr); earcanjos-development/inquerito-casa, earcanjos-development/viabilidade (deploy-on-release).
+
 ## 0.6.0
 
 ### Minor Changes
