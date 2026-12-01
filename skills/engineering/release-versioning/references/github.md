@@ -1,9 +1,14 @@
 # GitHub: Release Please and a title check
 
-## `.github/workflows/release-please.yml` (one package)
+## `.github/workflows/release-please.yml`
+
+Copy [../templates/release-please.yml](../templates/release-please.yml): Release
+Please on every push to `main`, a manual run with a `bump` choice (patch, minor,
+major), optional checks after a release (`ci-on-demand`), and a commented deploy
+and smoke check. It uses manifest mode, below. The shortest form, for a repo
+that only tags:
 
 ```yaml
-name: Release Please
 on:
   push:
     branches: [main]
@@ -13,19 +18,11 @@ permissions:
 jobs:
   release-please:
     runs-on: ubuntu-latest
-    outputs:
-      release_created: ${{ steps.rp.outputs.release_created }}
-      tag_name: ${{ steps.rp.outputs.tag_name }}
     steps:
-      - id: rp
-        uses: googleapis/release-please-action@v5
+      - uses: googleapis/release-please-action@v5
         with:
-          release-type: node        # python, go, rust, maven, simple, ...
-  # publish:                        # optional: runs only when the release PR merged
-  #   needs: release-please
-  #   if: needs.release-please.outputs.release_created == 'true'
-  #   runs-on: ubuntu-latest
-  #   steps: [...]
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
 ```
 
 ## Manifest mode (several packages, or any extra settings)
