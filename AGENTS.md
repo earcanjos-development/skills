@@ -102,7 +102,11 @@ only when the human types it). The bucket README states which.
 - `scripts/resume.mjs`: the session-start digest (above).
 - Code shipped inside a skill (`<skill>/scripts/`) is stdlib only, so
   projects can vendor it. Ship code only when more than one project uses it
-  (ADR 0003).
+  (ADR 0003). It ships with its tests, and it must pass the gates of the
+  repos that vendor it (fallow's complexity check failed the first
+  `deploy-dashboard.mjs` until it was split up and tested).
+- After pushing to an open PR, check the PR is still open and the commit
+  reached its branch (`human-pr` step 8).
 
 ## Writing
 

@@ -164,6 +164,10 @@ Then, from the project root. Every name gets its source's prefix:
 | restore after a clone | `npm run skills:restore` (rebuilds `.agents/skills/` and the agent links from the lock) |
 | update everything | `npx skills update -p -y`, review the diff, commit the lock and files |
 
+A lock pins a commit of this repo's `main`, not a release: a project can
+take a change as soon as it merges here. The release only records it in
+`CHANGELOG.md` and the plugin version.
+
 Commit `skills-lock.json` and `.agents/skills/` in the same PR. Opting in or
 out is a normal PR in that project.
 

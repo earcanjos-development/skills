@@ -82,6 +82,24 @@ rewrites the table. Ticks by people without write access are ignored. A push
 that changes a `wrangler*.jsonc` file re-renders the rows, so added or removed
 targets appear without any edit here.
 
+### Cloudflare gotchas
+
+- **The first deploy creates the Worker.** A new `wrangler.<id>.jsonc` needs
+  no dashboard step; the token needs *Workers Scripts: Edit*.
+- **Custom domains in config:** `"routes": [{ "pattern": "<sub>.<zone>",
+  "custom_domain": true }]` makes `wrangler deploy` create the domain, DNS
+  record and certificate. The token then also needs *Zone > Workers Routes >
+  Write* on that zone.
+- **A `routes` list replaces the Worker's routes.** A Worker whose domains
+  or routes were added by hand in the dashboard keeps no `routes` in its
+  config, or the next deploy drops the hand-added ones.
+- **Put only the domains a repo owns in its config.** When an apex or
+  another subdomain of the zone serves something else, a test in the repo
+  rejects any route outside `<label>.<zone>`, and `AGENTS.md` says so.
+- **One brand list.** When builds read a brand list (`deploy.json`), a test
+  checks it names the same ids as the `wrangler*.jsonc` files.
+- **Disconnecting Git builds** removes Cloudflare's PR preview comments.
+
 ### Opting out
 
 Delete the two files and the `deploy` job in `release-please.yml`, then

@@ -12,14 +12,15 @@ knowledge went; its body is never edited after that.
 
 Run `node scripts/resume.mjs` for the live list.
 
-`2026-11-30-skills-rollout-6-handoff.md` (2026-11-30): merge form-engine#3 and
-#4, fallow in mnq (in an mnq session), substack-dumper's trailer rule, and
-the smaller open items.
+`2026-12-01-skills-rollout-7-handoff.md` (2026-12-01): first deploys from the
+dashboards, release 0.7.0, lock updates for deploy-on-release and
+merge-safe-records, then mnq fallow and substack-dumper's trailer rule.
 
 ## Executed / closed (evidence only)
 
 | Handoff | Status | Lasting knowledge in |
 |---|---|---|
+| `2026-11-30-skills-rollout-6-handoff.md` | SUPERSEDED 2026-12-01 by skills-rollout-7 | ADRs 0011, 0012; skills#23-#26; form-engine#3-#5; inquerito-casa#19, #20; viabilidade#14 |
 | `2026-11-30-skills-rollout-5-handoff.md` | SUPERSEDED 2026-11-30 by skills-rollout-6 | ADRs 0009, 0010; skills#15-#22; inquerito-casa#14, #17, #18; form-engine#1, #2; viabilidade#12, #13 |
 | `2026-11-30-skills-rollout-4-handoff.md` | SUPERSEDED 2026-11-30 by skills-rollout-5 | ADR 0008; skills#11-#13; viabilidade#10-#11; inquerito-casa#12; substack-dumper#106 |
 | `2026-11-29-skills-rollout-3-handoff.md` | SUPERSEDED 2026-11-30 by skills-rollout-4 | ADR 0007; skills#8-#10; mnq#20; agents-compatibility#3 |
