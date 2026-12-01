@@ -20,6 +20,24 @@ from importlib.metadata import version
 __version__ = version("my-tool")
 ```
 
+## uv.lock carries the version too
+
+A project managed with uv records its own version in `uv.lock`
+(`[[package]] name = "<project>"`, `source = { editable = "." }`). The
+`python` release type bumps `pyproject.toml` only, so after the first
+release `uv sync --locked` and `uv lock --check` fail. Add the lock as a TOML
+extra file. The filter needs `.value` (the TOML parser wraps strings); a plain
+`@.name == '...'` matches nothing and Release Please only warns:
+
+```json
+"extra-files": [
+  { "type": "toml", "path": "uv.lock", "jsonpath": "$.package[?(@.name.value=='my-tool')].version" }
+]
+```
+
+Checked with release-please 17's `GenericToml` updater on a real `uv.lock`
+(substack-dumper, 2026-12-01): only the project's `version` line changes.
+
 ## Version from the git tag (hatch-vcs, setuptools-scm)
 
 There is no version in any file, so use `release-type: simple` with a
