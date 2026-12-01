@@ -151,5 +151,8 @@ Start from [templates/release-please.yml](./templates/release-please.yml)
   on its branch when you want them, or set `RELEASE_TOKEN` so the PR starts
   the PR workflows.
 - `bump` run failed on `git push`: `main` is protected; add `RELEASE_TOKEN`.
+- Release created but `checks` skipped although the mode is `always`: a job
+  after an optional one (`release-as`) needs `!cancelled()` in its `if`, or
+  the skipped job upstream skips it too.
 - A release PR with the wrong version: check the manifest against the last
   tag, then the merge method (see above).

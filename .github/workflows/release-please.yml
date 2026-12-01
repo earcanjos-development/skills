@@ -94,7 +94,9 @@ jobs:
 
   checks:
     needs: release-please
-    if: needs.release-please.outputs.checks == 'true'
+    # !cancelled(): release-as is usually skipped, and a skipped job anywhere
+    # upstream skips this one unless the condition says otherwise.
+    if: ${{ !cancelled() && needs.release-please.result == 'success' && needs.release-please.outputs.checks == 'true' }}
     uses: ./.github/workflows/checks.yml
     with:
       verify: true
