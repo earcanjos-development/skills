@@ -1,5 +1,17 @@
 # earcanjos-skills
 
+## [0.9.1](https://github.com/earcanjos-development/skills/compare/v0.9.0...v0.9.1) (2026-12-01)
+
+
+### Fixes
+
+* run the release checks when the bump job was skipped ([#40](https://github.com/earcanjos-development/skills/issues/40)) ([ecd3a78](https://github.com/earcanjos-development/skills/commit/ecd3a780bc631dc23960d3b84021acfcea9a804f))
+
+
+### Skills and docs
+
+* tell ci-on-demand repos to keep test runners out of .agents and .claude ([#39](https://github.com/earcanjos-development/skills/issues/39)) ([62f999b](https://github.com/earcanjos-development/skills/commit/62f999b8bcecedfb412d6b7885c2b78e0df71560))
+
 ## [0.9.0](https://github.com/earcanjos-development/skills/compare/v0.8.0...v0.9.0) (2026-12-01)
 
 
