@@ -88,7 +88,11 @@ markers, and that block is exactly what `collect` builds.
 ## Works with
 
 - `ce-compound` (compound-engineering): its "update the changelog" step
-  writes a fragment; its solution docs are already one file per lesson.
+  writes a fragment; its solution docs are already one file per lesson. In a
+  repo with `"changelog": null` there is no fragment: the change's entry is
+  its Conventional Commit PR title (`release-versioning`), and the detail
+  goes in the PR body (`human-pr`). Point the repo's `AGENTS.md` at that, so
+  older notes that say "update CHANGELOG.md with every change" do not win.
 - `ce-handoff`: write the handoff it produces, add `status: "open"` to the
   frontmatter, close the previous one.
 - `human-commit` / `human-pr`: the fragment's Before / After is the same
