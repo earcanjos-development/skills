@@ -33,9 +33,9 @@ const remote = (repo, ...args) =>
 // tagPrefix: release tags look like <tagPrefix><semver> (default "v"; a monorepo sets its own).
 function latest(repo, tagPrefix = "v") {
   const head = remote(repo).find(([, ref]) => ref === "HEAD")?.[0] ?? "";
-  const tag = remote(repo, "--tags", "--refs", "--sort=-v:refname")
-    .map(([, ref]) => ref.replace("refs/tags/", "")).find((t) => t.startsWith(tagPrefix));
-  return { head, tag: tag ?? "-" };
+  const hit = remote(repo, "--tags", "--refs", "--sort=-v:refname")
+    .map(([sha, ref]) => [sha, ref.replace("refs/tags/", "")]).find(([, t]) => t.startsWith(tagPrefix));
+  return { head, tag: hit?.[1] ?? "-", tagSha: hit?.[0] ?? "" };
 }
 
 const trees = new Map();
@@ -82,11 +82,17 @@ for (const { label, lock } of locks) {
     if (src.prefix && !name.startsWith(`${src.prefix}-`)) { console.log(`no prefix      ${at} (expected ${src.prefix}-${upstreamName})`); problems++; }
     if (!e.commit) { console.log(`no pin         ${at} (lock has no commit; reinstall to pin)`); problems++; continue; }
     const dir = posix.dirname(e.skillPath ?? "");
+    // A lock entry pinned to a release (ref vX.Y.Z, skills-upgrade) is compared
+    // with the latest release; the rest with upstream HEAD.
+    const release = /^v\d+\.\d+\.\d+$/.test(e.ref ?? "") && src.tagSha;
+    const goal = release ? src.tagSha : src.head;
+    const goalName = release ? src.tag : "HEAD";
     const pinned = treeSha(src.repo, e.commit, dir);
-    const now = treeSha(src.repo, src.head, dir);
-    if (pinned && now && pinned === now) { if (usedBy) console.log(`up to date     ${at} at ${e.commit.slice(0, 10)}`); continue; }
-    if (!now) console.log(`gone upstream  ${at} (${dir} not at ${src.repo} HEAD)`);
-    else console.log(`out of date    ${at} at ${e.commit.slice(0, 10)}, upstream ${src.head.slice(0, 10)} changed ${dir}`);
+    const now = treeSha(src.repo, goal, dir);
+    const where = release ? `${e.ref}` : e.commit.slice(0, 10);
+    if (pinned && now && pinned === now) { if (usedBy) console.log(`up to date     ${at} at ${where}`); continue; }
+    if (!now) console.log(`gone upstream  ${at} (${dir} not at ${src.repo} ${goalName})`);
+    else console.log(`out of date    ${at} at ${where}, upstream ${goalName} ${goal.slice(0, 10)} changed ${dir}`);
     problems++;
   }
 }

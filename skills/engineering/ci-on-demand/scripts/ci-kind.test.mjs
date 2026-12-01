@@ -44,6 +44,8 @@ test("kinds: release beats infra beats docs and code", () => {
   assert.equal(classify(["src/a.ts"], priv, { branch: "release-please--branches--main" }).kind, "release");
   assert.equal(classify([".agents/skills/earcanjos-ci-on-demand/scripts/ci-kind.mjs"], priv).kind, "infra");
   assert.equal(classify([".agents/skills/earcanjos-ci-on-demand/SKILL.md"], priv).kind, "docs");
+  assert.equal(classify([".agents/skills/earcanjos-x/migrations/0001-a.mjs"], priv).kind, "infra");
+  assert.equal(classify([".agents/skills-migrations/x/0001-a"], priv).kind, "docs", "the record of a run is docs");
 });
 
 test("budgets: private asks for everything, public always runs release and infra", () => {

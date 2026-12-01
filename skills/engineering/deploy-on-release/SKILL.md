@@ -83,6 +83,13 @@ rewrites the table. Ticks by people without write access are ignored. A push
 that changes a `wrangler*.jsonc` file re-renders the rows, so added or removed
 targets appear without any edit here.
 
+Ticking several boxes within seconds starts one run per edit. The workflow
+keeps one waiting run (`concurrency`, no cancel in progress), so GitHub
+cancels the older waiting ones: those cancelled runs are expected. The run
+that goes ahead reads every tick still on the issue and deploys them all
+(inquerito-casa, 2026-12-01: three cancelled, one run deployed four
+Workers).
+
 ### Cloudflare gotchas
 
 - **The first deploy creates the Worker.** A new `wrangler.<id>.jsonc` needs

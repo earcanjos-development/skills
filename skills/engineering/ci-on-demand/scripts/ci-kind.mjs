@@ -36,6 +36,7 @@ export const DEFAULT_PATHS = {
     ".claude/settings.json",
     ".claude/hooks/**",
     ".agents/skills/*/scripts/**",
+    ".agents/skills/*/migrations/**",
     "wrangler*.json",
     "wrangler*.jsonc",
     "**/Dockerfile",

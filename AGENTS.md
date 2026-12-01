@@ -113,6 +113,10 @@ Release Please (ADR 0013, `release-versioning`), since 0.8.0:
   README version and `CHANGELOG.md`, and creates the tag and GitHub release.
   To choose the version: Actions, Release Please, Run workflow, `bump`.
   Never edit the version or `CHANGELOG.md` by hand.
+- A change that needs edits in the repos using a skill is breaking: `!` in
+  the PR title, a `BREAKING CHANGE:` note, and a migration with its test in
+  the skill's `migrations/` (`skills-upgrade`). Repos upgrade with
+  `npm run skills:upgrade`.
 - A repo of ours that gets a `skills-lock.json` is added to
   `sources/consumers.json` in the same change.
 - Run `claude plugin validate .` after touching either manifest in
