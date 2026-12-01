@@ -8,7 +8,9 @@ cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Run node scripts/resume.mjs and node scripts/check-sources.mjs --all. Then section 3 in order: ADR 0013 + PR-kinds change first, records config second, release 0.8.0 third, then section 4 (rollout-7 leftovers)."
 repository: "earcanjos-development/skills"
 branch: "main"
-status: "open"
+status: "closed"
+status_note: "rollout-8 done: ADR 0013/0014, ci-on-demand, Release Please here and in the apps, skills-upgrade; first deploys done"
+moved_to: "skills-rollout-9"
 ---
 
 # Handoff: skills rollout, part 8 (2026-12-01)
