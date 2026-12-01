@@ -12,6 +12,7 @@ import {
   classify,
   decide,
   globToRegExp,
+  hasCiLine,
   labelChanges,
   loadConfig,
   pushRanges,
@@ -163,4 +164,10 @@ test("cli: classify and mode read the repo config", () => {
   const out = (...a) => execFileSync("node", [SCRIPT, ...a], { cwd: dir, encoding: "utf8" }).trim();
   assert.deepEqual(JSON.parse(out("classify", "src/a.ts")), { kind: "code", mode: "on-request" });
   assert.equal(out("mode", "release"), "always");
+});
+
+test("hasCiLine: any line starting with CI:, in any agent's PR body", () => {
+  assert.equal(hasCiLine("Before\n\nCI: docs only, no CI run."), true);
+  assert.equal(hasCiLine("Before\nThe CI: was fine"), false);
+  assert.equal(hasCiLine(null), false);
 });

@@ -170,6 +170,10 @@ export function pushRanges(stdin, base) {
     }));
 }
 
+export function hasCiLine(text) {
+  return /^\s*CI:/m.test(String(text ?? ""));
+}
+
 // --- Claude Code hook -------------------------------------------------------
 
 const PR_CREATE = /\bgh\s+pr\s+create\b|\bgh\s+api\s+\S*\/pulls\b[^|;&]*-X\s+POST/;
@@ -188,7 +192,7 @@ export function claudeVerdict(input, readFile = (p) => readFileSync(p, "utf8")) 
       return null; // a body file we cannot read is not ours to judge
     }
   }
-  return /^\s*CI:/m.test(text) ? null : "missing";
+  return hasCiLine(text) ? null : "missing";
 }
 
 // --- GitHub API -------------------------------------------------------------
@@ -238,7 +242,9 @@ async function runPr(config) {
   const { add, remove } = labelChanges(decision, labels);
   if (add.length) await gh(`/repos/${repo}/issues/${pr.number}/labels`, { method: "POST", body: { labels: add } });
   for (const l of remove) await gh(`/repos/${repo}/issues/${pr.number}/labels/${encodeURIComponent(l)}`, { method: "DELETE" });
-  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${ciLine(decision, config.gates)}\n`);
+  const suggested = ciLine(decision, config.gates);
+  if (!hasCiLine(pr.body)) console.log(`::warning title=No CI: line::The PR body has no line starting with "CI:" (earcanjos-human-pr). Suggested: ${suggested}`);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${suggested}\n`);
   output({ kind: decision.kind, mode: decision.mode, run: String(decision.run) });
 }
 

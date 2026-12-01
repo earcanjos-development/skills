@@ -57,7 +57,7 @@ upgrades every hook and workflow at once. Nothing is copied.
 | [templates/workflows/ci.yml](./templates/workflows/ci.yml) | `.github/workflows/ci.yml` | classify and label every PR, run `checks` when needed, report `ci-result` |
 | [templates/workflows/checks.yml](./templates/workflows/checks.yml) | `.github/workflows/checks.yml` | the optional checks, one parallel job each, run by hand or called |
 | [templates/githooks/pre-push](./templates/githooks/pre-push) | `.githooks/pre-push` | the gates before a push, skipped for docs only |
-| [templates/claude/settings.json](./templates/claude/settings.json) | merge into `.claude/settings.json` | blocks `gh pr create` without a `CI:` line |
+| [templates/claude/settings.json](./templates/claude/settings.json) | merge into `.claude/settings.json` | Claude Code extra: blocks `gh pr create` without a `CI:` line before the PR exists |
 
 Then:
 
@@ -88,6 +88,15 @@ One boolean input in both input lists of `checks.yml` and one job gated on
 it. It then runs in parallel with the others, by hand or from any workflow
 that calls `checks.yml` with that input. `smoke` is the model: release or
 deploy workflows call it after a deploy.
+
+## Every agent, not only Claude
+
+The git hook and the workflows are the enforcement: they run for Claude
+Code, opencode, Codex, Cursor and people alike. The PR workflow also warns
+when a PR body has no `CI:` line, whoever opened it. The Claude Code hook
+only catches it earlier. Another agent's hook may call
+`ci-kind.mjs hook claude` the same way (it reads the command from
+`tool_input.command` on stdin and exits 2 to block).
 
 ## Rules
 

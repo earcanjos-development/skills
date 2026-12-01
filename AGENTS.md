@@ -70,6 +70,23 @@ A skill is either model-invoked (the agent may reach for it; the default) or
 user-invoked (`disable-model-invocation: true` in the frontmatter, reachable
 only when the human types it). The bucket README states which.
 
+## Agent compatibility (ADR 0014)
+
+Our repos are worked on by Claude Code, opencode, Codex, Cursor and people.
+Before a skill or a script ships:
+
+- The `SKILL.md` works from `name`, `description` and its body. No step
+  needs one agent's feature to work.
+- A rule we rely on is enforced by a tested script run from a git hook or a
+  GitHub workflow. An agent hook is an extra, never the only layer.
+- Files for one agent (`.claude/settings.json`, `$CLAUDE_PROJECT_DIR`,
+  opencode config) are templates named as that agent's extra, next to the
+  neutral way to get the same result.
+- A tool that ships an MCP server: run
+  `node scripts/check-mcp-schemas.mjs --mcp-json <repo>/.mcp.json` against a
+  repo that installs it, at every pin move. It must print 0 not portable, or
+  the skill names the workaround for the other agents.
+
 ## Names and installs
 
 - A skill's folder name is its upstream name, with no prefix.
@@ -119,6 +136,8 @@ Release Please (ADR 0013, `release-versioning`), since 0.8.0:
   lock of every repo in `sources/consumers.json`, `--used-by <skill>` lists
   the repos that pin a skill, `--lock <file>` adds a local lock.
 - `scripts/resume.mjs`: the session-start digest (above).
+- `scripts/check-mcp-schemas.mjs`: an MCP server's tools, checked for
+  schemas that non-Claude providers reject (ADR 0014).
 - Code shipped inside a skill (`<skill>/scripts/`) is stdlib only, so
   projects can vendor it. Ship code only when more than one project uses it
   (ADR 0003). It ships with its tests, and it must pass the gates of the
