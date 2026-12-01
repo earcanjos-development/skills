@@ -9,6 +9,9 @@ resume_focus: "Read sections 2 and 5, grill the operator on the decisions in sec
 repository: "earcanjos-development/skills"
 branch: "docs/handoff-typescript-stacks-1"
 head: "main at f947ebb (#1)"
+status: "closed"
+status_note: "SUPERSEDED 2026-11-29, never started"
+moved_to: "ADRs 0003, 0004; open items in the skills-rollout-1 handoff"
 ---
 
 > **Status: SUPERSEDED 2026-11-29 by `2026-11-29-skills-rollout-1-handoff.md`,**

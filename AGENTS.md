@@ -13,9 +13,16 @@ PRs and the last merges. If the operator names no handoff, show that list in
 short: which handoffs are open, which look done and should be closed, and the
 last things done. Then ask what to work on.
 
-Handoffs live in `docs/handoffs/` with an index in its `README.md`. A closed
-handoff is never deleted: it gets a `> **Status: ...**` banner under its
-frontmatter and a row in the index's closed table.
+Handoffs live in `docs/handoffs/` and follow `merge-safe-records`: a
+handoff's state is `status: "open"` or `"closed"` in its own frontmatter. A
+handoff PR adds the new handoff with `status: "open"` and closes the previous
+one with `npm run records -- close <file> --note "..." --moved-to "..."`. It
+never edits `docs/handoffs/README.md`: `npm run records -- collect --write`,
+in a PR of its own, rebuilds the index from the frontmatter. A closed handoff
+is never deleted and its body is not edited. `npm run records -- check` must
+print 0 problem(s); a feature or handoff PR also passes
+`npm run records -- check --base origin/main` (a release PR edits
+`CHANGELOG.md` through changesets, which that check flags).
 
 ## Layout
 

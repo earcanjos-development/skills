@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 // Session start: which handoffs are open, which should be closed, and what was done last.
 //   node scripts/resume.mjs [--commits N]
-// A handoff is CLOSED when it carries a "> **Status: ...**" banner under its
-// frontmatter; OPEN when listed under "## Current" in docs/handoffs/README.md;
-// otherwise it is UNINDEXED and should be indexed or closed. An open handoff
-// whose "Open" PRs are all merged is flagged "close?". Stdlib only; `gh` is
-// optional (PR state is skipped without it).
+// A handoff's state is the `status:` line in its own frontmatter (open or
+// closed), read with merge-safe-records' records.mjs; a handoff without one is
+// listed as NO STATUS and should get one (records.mjs close, or status: "open").
+// An open handoff whose PRs are all merged is flagged "close?". Stdlib only;
+// `gh` is optional (PR state is skipped without it).
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readHandoff } from "../skills/documentation/merge-safe-records/scripts/records.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dir = join(root, "docs", "handoffs");
@@ -25,18 +26,14 @@ const thisRepo = run("gh", ["repo", "view", "--json", "nameWithOwner", "--jq", "
 const known = [thisRepo, ...JSON.parse(readFileSync(join(root, "sources", "consumers.json"), "utf8")).consumers.map((c) => c.repo)].filter(Boolean);
 const repoFor = (name) => known.find((r) => r.split("/")[1] === name) ?? null;
 
-const index = readFileSync(join(dir, "README.md"), "utf8");
-const current = index.split(/^## /m).find((s) => s.startsWith("Current")) ?? "";
-
 const handoffs = readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}-.*\.md$/.test(f)).sort().reverse().map((file) => {
   const text = readFileSync(join(dir, file), "utf8");
-  const field = (k) => text.match(new RegExp(`^${k}:\\s*"?(.*?)"?\\s*$`, "m"))?.[1] ?? "";
-  const banner = text.match(/^> \*\*Status: ([^*]+)\*\*/m)?.[1]?.replace(/\.$/, "");
+  const h = readHandoff(join(dir, file));
   // PR refs: "#12" (this repo), "<repo>#12" or "<owner>/<repo>#12" (repos in sources/consumers.json).
   const prs = [...text.matchAll(/(?:^|[\s(`])(?:([\w.-]+\/)?([\w.-]+))?#(\d+)\b/g)]
     .map((m) => ({ repo: m[2] ? repoFor(m[2]) : thisRepo, number: m[3] })).filter((r) => r.repo);
-  const state = banner ? "closed" : current.includes(file) ? "open" : "unindexed";
-  return { file, state, banner, title: field("title"), summary: field("summary") || field("resume_focus"), prs };
+  const state = ["open", "closed"].includes(h.status) ? h.status : "nostatus";
+  return { file, state, note: h.note || "closed", title: h.title, summary: h.summary || (text.match(/^resume_focus:\s*"?(.*?)"?\s*$/m)?.[1] ?? ""), prs };
 });
 
 const repo = thisRepo;
@@ -52,7 +49,7 @@ function pr({ repo: r, number }) {
 const openList = repo ? run("gh", ["pr", "list", "--state", "open", "--json", "number,title"]) : null;
 
 const group = (state) => handoffs.filter((h) => h.state === state);
-const open = group("open"), unindexed = group("unindexed"), closed = group("closed");
+const open = group("open"), nostatus = group("nostatus"), closed = group("closed");
 
 console.log(`# Session start: ${repo ?? "skills"} (${new Date().toISOString().slice(0, 16)}Z)\n`);
 console.log("## Open handoffs (pick one, or ask the operator)");
@@ -65,12 +62,12 @@ for (const h of open) {
   console.log(`  ${short(h.summary || h.title)}`);
   if (waiting.length) console.log(`  waiting on open PRs: ${[...new Set(waiting)].join(", ")}`);
 }
-if (unindexed.length) {
-  console.log("\n## Not in the index (index them or close them)");
-  for (const h of unindexed) console.log(`- ${h.file}: ${short(h.title)}`);
+if (nostatus.length) {
+  console.log("\n## No status in the frontmatter (add status: \"open\" or run records.mjs close)");
+  for (const h of nostatus) console.log(`- ${h.file}: ${short(h.title)}`);
 }
 console.log(`\n## Closed (${closed.length}, evidence only)`);
-for (const h of closed.slice(0, 5)) console.log(`- ${h.file}: ${short(h.banner, 110)}`);
+for (const h of closed.slice(0, 5)) console.log(`- ${h.file}: ${short(h.note, 110)}`);
 
 console.log("\n## Open PRs");
 const openPrs = openList ? JSON.parse(openList) : [];

@@ -9,6 +9,9 @@ resume_focus: "Change load_registry in skills/engineering/refactor-update-shared
 repository: "skills"
 branch: "docs/handoff-registry-duplicate-keys"
 head: "main at f947ebb (#1)"
+status: "closed"
+status_note: "MOVED 2026-11-29: fixed in substack-dumper (`refactor/shared-methods-owned-here`)"
+moved_to: "ADR 0003, substack-dumper `CHANGELOG.md` 2026-11-29"
 ---
 
 > **Status: MOVED 2026-11-29.** ADR 0003 keeps only the rule in this repo's

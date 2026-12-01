@@ -8,6 +8,9 @@ cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Run node scripts/resume.mjs. Check form-engine#3 and #4. node scripts/check-sources.mjs --all must stay at 0 problem(s) after every merge."
 repository: "earcanjos-development/skills"
 branch: "main"
+status: "closed"
+status_note: "SUPERSEDED 2026-12-01 by skills-rollout-7"
+moved_to: "ADRs 0011, 0012; skills#23-#26; form-engine#3-#5; inquerito-casa#19, #20; viabilidade#14"
 ---
 
 > **Status: SUPERSEDED 2026-12-01 by `2026-12-01-skills-rollout-7-handoff.md`.** Step 1 done (form-engine#3, #4); steps 2-3 (substack-dumper trailer rule, mnq fallow) carried over.

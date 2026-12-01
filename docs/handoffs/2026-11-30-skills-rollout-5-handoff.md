@@ -8,6 +8,9 @@ cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Run node scripts/resume.mjs and git status. Do section 2 in order. node scripts/check-sources.mjs --all must stay at 0 problem(s) after every merge."
 repository: "earcanjos-development/skills"
 branch: "main"
+status: "closed"
+status_note: "SUPERSEDED 2026-11-30 by skills-rollout-6"
+moved_to: "ADRs 0009, 0010; skills#15-#22; inquerito-casa#14, #17, #18; form-engine#1, #2; viabilidade#12, #13"
 ---
 
 > **Status: SUPERSEDED 2026-11-30 by `2026-11-30-skills-rollout-6-handoff.md`.** Steps 1-4 and 6 done (skills#15-#22, inquerito-casa#14/#17/#18, form-engine#1/#2, viabilidade#12/#13); step 5 (mnq) carried over.
