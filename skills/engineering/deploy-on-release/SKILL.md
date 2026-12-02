@@ -83,6 +83,13 @@ rewrites the table. Ticks by people without write access are ignored. A push
 that changes a `wrangler*.jsonc` file re-renders the rows, so added or removed
 targets appear without any edit here.
 
+Each deploy job also runs in a GitHub Environment named after its target,
+with the live URL, so the repo page lists every Worker's latest deploy
+(Deployments). Basic environments are free on private repos; protection
+rules, environment secrets and variables need a paid plan there, and we use
+none. Repos that took the template before 2026-12-02 get it through the
+skill's migration `0001-environments` on `npm run skills:upgrade`.
+
 Ticking several boxes within seconds starts one run per edit. The workflow
 keeps one waiting run (`concurrency`, no cancel in progress), so GitHub
 cancels the older waiting ones: those cancelled runs are expected. The run
