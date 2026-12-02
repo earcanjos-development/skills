@@ -29,6 +29,10 @@ test("parseList: empty is none; fields found at any depth; unreadable is null", 
     [{ repo: "org/lib", workflow: "release-please.yml", environment: "npm" }]);
   assert.deepEqual(parseList(JSON.stringify({ trustedPublishers: [{ repository: "org/lib", file: ".github/workflows/release-please.yml" }] })),
     [{ repo: "org/lib", workflow: ".github/workflows/release-please.yml", environment: null }]);
+  // npm 11.19's real output for one publisher (form-types, 2026-12-02).
+  const real = { id: "7251c755", type: "github", file: "release-please.yml", repository: "earcanjos-development/form-engine", environment: "npm", permissions: ["createPackage", "createStagedPackage"] };
+  assert.deepEqual(parseList(JSON.stringify(real)), [{ repo: "earcanjos-development/form-engine", workflow: "release-please.yml", environment: "npm" }]);
+  assert.equal(decide({ repo: "earcanjos-development/form-engine", workflow: "release-please.yml", environment: "npm" }, { exists: true, list: parseList(JSON.stringify(real)) }).state, "ok");
   assert.equal(parseList("not json"), null);
   assert.equal(parseList(JSON.stringify({ error: { code: "E401" } })), null);
   assert.equal(parseList(JSON.stringify([{ id: "1" }])), null);

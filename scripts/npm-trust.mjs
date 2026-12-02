@@ -49,7 +49,14 @@ export function parseList(text) {
   let data;
   try { data = JSON.parse(raw); } catch { return null; }
   if (data && !Array.isArray(data) && data.error) return null;
-  const items = Array.isArray(data) ? data : Object.values(data ?? {}).find(Array.isArray) ?? (Object.keys(data ?? {}).length ? [data] : []);
+  // npm 11.19 prints one object for one publisher, {id, type, file,
+  // repository, environment, permissions: [...]}; a list or a wrapper object
+  // is accepted too. Only arrays of objects count as lists, never permissions.
+  const isList = (v) => Array.isArray(v) && v.every((x) => x && typeof x === "object");
+  const items = isList(data) ? data
+    : data && typeof data === "object" && !Array.isArray(data) && Object.keys(data).length
+      ? (Object.values(data).find((v) => isList(v) && v.length) ?? [data])
+      : [];
   const pick = (obj, re) => {
     for (const [k, v] of Object.entries(obj ?? {})) {
       if (typeof v === "string" && re.test(k)) return v;
