@@ -8,7 +8,9 @@ cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Run node scripts/resume.mjs and node scripts/check-sources.mjs --all, then section 4 in order. Section 4 step 2 (form-engine) needs the operator's answers to the questions listed there before any PR."
 repository: "earcanjos-development/skills"
 branch: "main"
-status: "open"
+status: "closed"
+status_note: "rollout-10 done: form-engine adopted Release Please, ci-on-demand and npm trusted publishing; 0.2.1 published via OIDC; tokens removed"
+moved_to: "skills-rollout-11"
 ---
 
 # Handoff: skills rollout, part 10 (2026-12-02)
