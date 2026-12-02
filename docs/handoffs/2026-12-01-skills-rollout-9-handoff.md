@@ -8,7 +8,9 @@ cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Run node scripts/resume.mjs and node scripts/check-sources.mjs --all. Then section 3 in order."
 repository: "earcanjos-development/skills"
 branch: "main"
-status: "open"
+status: "closed"
+status_note: "rollout-9 done: upgrades, Environments + first migration, fallow 3.52.0, check-sources fix; form-engine finding carried"
+moved_to: "skills-rollout-10"
 ---
 
 # Handoff: skills rollout, part 9 (2026-12-01)
