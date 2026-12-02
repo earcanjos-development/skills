@@ -1,5 +1,12 @@
 # earcanjos-skills
 
+## [0.11.0](https://github.com/earcanjos-development/skills/compare/v0.10.0...v0.11.0) (2026-12-02)
+
+
+### Features
+
+* show each Worker as a GitHub Environment; pin fallow 3.52.0 ([#47](https://github.com/earcanjos-development/skills/issues/47)) ([4ff3196](https://github.com/earcanjos-development/skills/commit/4ff31963f5e721f2a0e1f080d8ebc031c7e18949))
+
 ## [0.10.0](https://github.com/earcanjos-development/skills/compare/v0.9.1...v0.10.0) (2026-12-02)
 
 
