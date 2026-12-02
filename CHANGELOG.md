@@ -1,5 +1,12 @@
 # earcanjos-skills
 
+## [0.11.3](https://github.com/earcanjos-development/skills/compare/v0.11.2...v0.11.3) (2026-12-02)
+
+
+### Skills and docs
+
+* tell release-versioning how to baseline a repo that already released ([#56](https://github.com/earcanjos-development/skills/issues/56)) ([72e0b63](https://github.com/earcanjos-development/skills/commit/72e0b63549671019e6e930bacf573d0ffeebee93))
+
 ## [0.11.2](https://github.com/earcanjos-development/skills/compare/v0.11.1...v0.11.2) (2026-12-02)
 
 
