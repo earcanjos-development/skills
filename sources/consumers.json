@@ -5,6 +5,7 @@
     {"repo": "earcanjos-development/substack-dumper", "lock": "skills-lock.json"},
     {"repo": "earcanjos-development/inquerito-casa", "lock": "skills-lock.json", "fallow": {"package": "package.json"}},
     {"repo": "earcanjos-development/viabilidade", "lock": "skills-lock.json", "fallow": {"package": "package.json"}},
+    {"repo": "earcanjos-development/form-engine", "lock": "skills-lock.json", "fallow": {"package": "package.json"}},
     {"repo": "mnq-lab/mnq", "lock": "skills-lock.json", "openspec": {"package": "package.json", "schemas": {"intent-driven": "openspec/schemas/intent-driven"}}},
     {"repo": "mnq-lab/agents-compatibility", "lock": "0-CURRENT/skills-lock.json", "openspec": {"schemas": {"intent-driven": "0-CURRENT/openspec/schemas/intent-driven"}}}
   ]
