@@ -30,6 +30,9 @@ fed a json would be enough? or do we really need a skill?").
 - A new package goes into the JSON in the PR that adds it to its repo's
   release config; then the operator runs `node scripts/npm-trust.mjs
   --apply` once.
+- npm's docs say a new trusted publisher must publish once within 2 days or
+  it expires. Run `--apply` shortly before merging a release PR, not weeks
+  ahead; `node scripts/npm-trust.mjs` (check mode) any time.
 - A brand-new package needs one first publish with a token or by hand
   before trust can be set.
 - If a second repo needs the publish workflow from form-engine#12, that

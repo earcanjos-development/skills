@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { decide, parseList, run, targets, trustArgs } from "./npm-trust.mjs";
+import { NeedsOtp, decide, otpUrl, parseList, run, targets, trustArgs } from "./npm-trust.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const pub = { repo: "org/lib", workflow: "release-please.yml", environment: "npm" };
@@ -69,4 +69,21 @@ test("run: check mode changes nothing; apply sets only the missing ones; problem
   assert.deepEqual(reg2.created, ["@s/b"]);
   const done = fakeReg({ "@s/a": "set" });
   assert.equal(await run(targets({ publishers: [{ ...pub, packages: ["@s/a"] }] }), { apply: true, reg: done, log: () => {} }), 0);
+});
+
+test("2FA: the link is found, the run waits for approval once, then reads the setting", async () => {
+  const eotp = '{"error":{"code":"EOTP","authUrl":"https://www.npmjs.com/auth/cli/0c49-ab"}}';
+  assert.equal(otpUrl(eotp), "https://www.npmjs.com/auth/cli/0c49-ab");
+  assert.equal(otpUrl("npm error code E404"), null);
+  let asked = 0;
+  let calls = 0;
+  const reg = {
+    exists: () => true,
+    list: () => { if (calls++ === 0) throw new NeedsOtp("https://www.npmjs.com/auth/cli/x"); return [{ repo: "org/lib", workflow: "release-please.yml", environment: "npm" }]; },
+    create: () => true,
+  };
+  const lines = [];
+  const code = await run(targets({ publishers: [{ ...pub, packages: ["@s/a"] }] }), { reg, log: (l) => lines.push(l), approve: async () => { asked++; } });
+  assert.deepEqual([code, asked], [0, 1]);
+  assert.match(lines[0], /^ok/);
 });

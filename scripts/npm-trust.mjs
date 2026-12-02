@@ -9,10 +9,12 @@
 // Per package: not on npm yet -> publish it once first (trust needs an
 // existing package); no trusted publisher -> set it (--apply); the same one
 // -> ok; a different one -> reported, never changed (npm allows one per
-// package: revoke it by hand first). Runs on your machine, logged in to npm
-// (npm login) with 2FA: the first change asks for it, and npm offers to skip
-// 2FA for 5 minutes, enough for dozens of packages. npm >= 11.15. Stdlib only.
+// package: revoke it by hand first). Runs in your terminal, logged in to npm
+// (npm login). npm asks for 2FA even to read the settings: the script prints
+// npm's link and waits; approve it in the browser and tick "skip 2FA for 5
+// minutes", which covers dozens of packages. npm >= 11.15. Stdlib only.
 import { spawnSync } from "node:child_process";
+import { createInterface } from "node:readline/promises";
 import { readFileSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -88,22 +90,50 @@ function npm(args, inherit = false) {
   return { ok: r.status === 0, out: r.stdout ?? "", err: r.stderr ?? "" };
 }
 
+/** npm's 2FA link when the output is an EOTP error, else null. */
+export function otpUrl(text) {
+  if (!/EOTP|one-time password/i.test(text)) return null;
+  return /https:\/\/www\.npmjs\.com\/auth\/cli\/[\w-]+/.exec(text)?.[0] ?? "the link npm printed";
+}
+
+export class NeedsOtp extends Error {
+  constructor(url) { super(`npm asks for 2FA: ${url}`); this.url = url; }
+}
+
 export const registry = {
   exists: (pkg) => npm(["view", pkg, "name"]).ok,
   list: (pkg) => {
     const r = npm(["trust", "list", pkg, "--json"]);
+    const url = r.ok ? null : otpUrl(r.out + r.err);
+    if (url) throw new NeedsOtp(url);
     if (!r.ok && /E401|E403|logged in/i.test(r.out + r.err)) throw new Error("not logged in to npm with publish rights: run npm login");
     return r.ok ? parseList(r.out) : null;
   },
   create: (t) => npm(trustArgs(t), true).ok,
 };
 
-export async function run(list, { apply = false, reg = registry, log = console.log, pause = () => new Promise((r) => setTimeout(r, 2000)) } = {}) {
+async function waitForApproval(url) {
+  if (!process.stdin.isTTY) throw new Error(`npm asks for 2FA. Run this in your own terminal: it shows npm's link and waits (${url})`);
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  await rl.question(`\nnpm asks for 2FA. Open ${url}, approve it, and tick "skip 2FA for the next 5 minutes". Then press Enter. `);
+  rl.close();
+}
+
+/** reg.list with one 2FA round trip: wait for the approval, then try again. */
+async function listWith2fa(reg, pkg, approve) {
+  try { return reg.list(pkg); } catch (err) {
+    if (!(err instanceof NeedsOtp)) throw err;
+    await approve(err.url);
+    return reg.list(pkg);
+  }
+}
+
+export async function run(list, { apply = false, reg = registry, log = console.log, pause = () => new Promise((r) => setTimeout(r, 2000)), approve = waitForApproval } = {}) {
   let problems = 0;
   let changed = 0;
   for (const t of list) {
     const d = decide(t, { exists: reg.exists(t.pkg), list: null });
-    const v = d.state === "missing-package" ? d : decide(t, { exists: true, list: reg.list(t.pkg) });
+    const v = d.state === "missing-package" ? d : decide(t, { exists: true, list: await listWith2fa(reg, t.pkg, approve) });
     const where = `${t.repo} ${t.workflow}${t.environment ? ` env ${t.environment}` : ""}`;
     if (v.state === "ok") log(`ok          ${t.pkg} (${where})`);
     else if (v.state === "missing-package") { log(`not on npm  ${t.pkg}: publish it once (token or by hand), then run this again`); problems++; }
@@ -119,6 +149,7 @@ export async function run(list, { apply = false, reg = registry, log = console.l
     }
   }
   log(`${problems} problem(s)${!apply && problems ? " (--apply sets the missing ones)" : ""}`);
+  if (apply && changed) log("npm expires a new trusted publisher that has not published within 2 days: merge the release PR soon.");
   return problems ? 1 : 0;
 }
 
