@@ -143,6 +143,9 @@ Release Please (ADR 0013, `release-versioning`), since 0.8.0:
   lock of every repo in `sources/consumers.json`, `--used-by <skill>` lists
   the repos that pin a skill, `--lock <file>` adds a local lock.
 - `scripts/resume.mjs`: the session-start digest (above).
+- `scripts/npm-trust.mjs`: npm trusted publishing for every package in
+  `sources/npm-packages.json`; `--apply` sets the missing ones. Runs
+  locally, logged in to npm with 2FA (ADR 0015).
 - `scripts/check-mcp-schemas.mjs`: an MCP server's tools, checked for
   schemas that non-Claude providers reject (ADR 0014).
 - Code shipped inside a skill (`<skill>/scripts/`) is stdlib only, so
