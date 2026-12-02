@@ -42,10 +42,15 @@ const trees = new Map();
 function treeSha(repo, commit, dir) {
   const key = `${repo}@${commit}`;
   if (!trees.has(key)) {
-    try { trees.set(key, new Map(gh(`repos/${repo}/git/trees/${commit}?recursive=1`).tree.map((e) => [e.path, e.sha]))); }
-    catch { trees.set(key, null); }
+    // Two tries; a failure is "unknown", never "out of date" (a cached null
+    // once marked every skill at that commit stale).
+    for (let i = 0; i < 2 && !trees.has(key); i++) {
+      try { trees.set(key, new Map(gh(`repos/${repo}/git/trees/${commit}?recursive=1`).tree.map((e) => [e.path, e.sha]))); }
+      catch { /* retry */ }
+    }
+    if (!trees.has(key)) return undefined;
   }
-  return trees.get(key)?.get(dir) ?? null;
+  return trees.get(key).get(dir) ?? null;
 }
 
 function remoteLock(repo, path) {
@@ -90,6 +95,7 @@ for (const { label, lock } of locks) {
     const pinned = treeSha(src.repo, e.commit, dir);
     const now = treeSha(src.repo, goal, dir);
     const where = release ? `${e.ref}` : e.commit.slice(0, 10);
+    if (pinned === undefined || now === undefined) { console.log(`cannot check   ${at} (GitHub API failed; run again)`); problems++; continue; }
     if (pinned && now && pinned === now) { if (usedBy) console.log(`up to date     ${at} at ${where}`); continue; }
     if (!now) console.log(`gone upstream  ${at} (${dir} not at ${src.repo} ${goalName})`);
     else console.log(`out of date    ${at} at ${where}, upstream ${goalName} ${goal.slice(0, 10)} changed ${dir}`);
