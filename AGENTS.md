@@ -103,7 +103,10 @@ Release Please (ADR 0013, `release-versioning`), since 0.8.0:
 - PRs are squash-merged and the PR title is a Conventional Commit; it
   becomes the commit Release Please reads. `feat:` is a new skill or a new
   behaviour (minor), `fix:` a correction (patch), `docs:` a wording change
-  that consumers should still see, `ci:`/`chore:` stay out of the changelog.
+  in a skill that consumers should still see (it releases a patch),
+  `ci:`/`chore:` stay out of the changelog. Handoffs, ADRs, the handoff
+  index and other files only this repo reads are `chore:` (a `docs:`
+  handoff PR, #51, cut release 0.11.2 with nothing for consumers).
   The `PR title` workflow checks it.
 - Before releasing a change to a skill, run
   `node scripts/check-sources.mjs --used-by <skill>` and name the repos that
