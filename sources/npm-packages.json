@@ -1,0 +1,20 @@
+{
+  "schema": "earcanjos-npm-packages@1",
+  "note": "Every npm package we publish from GitHub Actions, grouped by the repo, workflow and environment allowed to publish it (npm trusted publishing). node scripts/npm-trust.mjs checks each package against npm and, with --apply, sets up the missing ones. Add a package here in the PR that adds it to its repo's release config.",
+  "publishers": [
+    {
+      "repo": "earcanjos-development/form-engine",
+      "workflow": "release-please.yml",
+      "environment": "npm",
+      "packages": [
+        "@earcanjos/form-types",
+        "@earcanjos/form-media",
+        "@earcanjos/form-geo",
+        "@earcanjos/form-core",
+        "@earcanjos/form-zip",
+        "@earcanjos/form-pdf",
+        "@earcanjos/forms"
+      ]
+    }
+  ]
+}
