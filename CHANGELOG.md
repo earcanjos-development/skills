@@ -1,5 +1,12 @@
 # earcanjos-skills
 
+## [0.11.2](https://github.com/earcanjos-development/skills/compare/v0.11.1...v0.11.2) (2026-12-02)
+
+
+### Skills and docs
+
+* add the rollout-10 handoff and close rollout-9 ([#51](https://github.com/earcanjos-development/skills/issues/51)) ([30b6839](https://github.com/earcanjos-development/skills/commit/30b683938f54edf462fab082f9cf263e89b40456))
+
 ## [0.11.1](https://github.com/earcanjos-development/skills/compare/v0.11.0...v0.11.1) (2026-12-02)
 
 
