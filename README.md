@@ -3,7 +3,7 @@
 Shared agent skills for our repos, and the record of every skill we take from
 someone else.
 
-Version 0.9.1 <!-- x-release-please-version -->. Repo layout follows mattpocock/skills
+Version 0.10.0 <!-- x-release-please-version -->. Repo layout follows mattpocock/skills
 (ADR 0001). Decisions are in [`.agents/adr/`](./.agents/adr/), the current
 work in [`docs/handoffs/`](./docs/handoffs/README.md).
 
