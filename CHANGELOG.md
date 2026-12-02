@@ -1,5 +1,23 @@
 # earcanjos-skills
 
+## [0.10.0](https://github.com/earcanjos-development/skills/compare/v0.9.1...v0.10.0) (2026-12-02)
+
+
+### Features
+
+* add skills-upgrade, one command that upgrades a repo's skills safely ([#43](https://github.com/earcanjos-development/skills/issues/43)) ([04a15b5](https://github.com/earcanjos-development/skills/commit/04a15b559f97984ebf0fd63189f6e2e5a60be487))
+
+
+### Fixes
+
+* tell fallow-baseline repos to keep installed skills out of the audit ([#45](https://github.com/earcanjos-development/skills/issues/45)) ([b04af8f](https://github.com/earcanjos-development/skills/commit/b04af8fd2abe798234fbfd4a1bdde06089b9bcd9))
+
+
+### Skills and docs
+
+* add the rollout-9 handoff and close rollout-8 ([#46](https://github.com/earcanjos-development/skills/issues/46)) ([ac9fc18](https://github.com/earcanjos-development/skills/commit/ac9fc181abd810c3e817d21c10db8e9e2d472a87))
+* bump uv.lock with Release Please; ce-compound without fragments ([#42](https://github.com/earcanjos-development/skills/issues/42)) ([2961085](https://github.com/earcanjos-development/skills/commit/2961085d2fb19407006740d005d018c092ca6fc6))
+
 ## [0.9.1](https://github.com/earcanjos-development/skills/compare/v0.9.0...v0.9.1) (2026-12-01)
 
 
