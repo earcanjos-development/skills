@@ -1,5 +1,12 @@
 # earcanjos-skills
 
+## [0.11.1](https://github.com/earcanjos-development/skills/compare/v0.11.0...v0.11.1) (2026-12-02)
+
+
+### Fixes
+
+* stop check-sources from calling skills stale when a GitHub call fails ([#49](https://github.com/earcanjos-development/skills/issues/49)) ([4d5b8fa](https://github.com/earcanjos-development/skills/commit/4d5b8fa37c50b424f8450b89619aa6330bcb277f))
+
 ## [0.11.0](https://github.com/earcanjos-development/skills/compare/v0.10.0...v0.11.0) (2026-12-02)
 
 
