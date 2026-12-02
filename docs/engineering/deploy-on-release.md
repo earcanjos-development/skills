@@ -24,8 +24,13 @@ No. The workflow checks the person who edited the issue has write access, and ig
 
 Add the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repo secrets, disconnect Workers Builds in each Worker, and pin the dashboard issue once it appears.
 
+**Where do I see what is live?**
+
+On the dashboard issue, and on the repo page under **Deployments**: one GitHub Environment per Worker with its live URL and history.
+
 ## It's working if
 
 - Merging a feature PR starts no build on Cloudflare.
 - Merging the Release Please PR deploys every Worker once.
 - The dashboard lists exactly the repo's Wrangler configs, and a tick deploys.
+- The repo page's Deployments panel lists each Worker with its live URL.

@@ -62,6 +62,11 @@ jobs:
     needs: plan
     if: needs.plan.outputs.any == 'true'
     name: deploy ${{ matrix.target.id }}
+    # One GitHub Environment per target: the repo page lists each Worker's
+    # latest deploy and live URL (Deployments). Free on private repos.
+    environment:
+      name: ${{ matrix.target.id }}
+      url: ${{ steps.result.outputs.url }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -87,7 +92,8 @@ jobs:
           set -o pipefail
           # wrangler runs the config's build.command, then uploads and deploys.
           npx wrangler deploy --config "$CONFIG" 2>&1 | tee wrangler.log
-      - if: always()
+      - id: result
+        if: always()
         env:
           TARGET: ${{ matrix.target.id }}
           OUTCOME: ${{ steps.deploy.outcome }}
