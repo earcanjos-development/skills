@@ -8,7 +8,9 @@ cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Run node scripts/resume.mjs and node scripts/check-sources.mjs --all, then section 3 in order. Sections 2.1-2.3 are operator decisions: ask, then act."
 repository: "earcanjos-development/skills"
 branch: "main"
-status: "open"
+status: "closed"
+status_note: "rollout-12 answers carried into rollout-13 for a clean session; form-pwa first publish found and handed over"
+moved_to: "skills-rollout-13"
 ---
 
 # Handoff: skills rollout, part 12 (2026-12-02, night)
