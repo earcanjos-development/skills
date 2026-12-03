@@ -1,5 +1,12 @@
 # earcanjos-skills
 
+## [0.12.0](https://github.com/earcanjos-development/skills/compare/v0.11.4...v0.12.0) (2026-12-03)
+
+
+### Other changes
+
+* release 0.12.0 ([33f24cd](https://github.com/earcanjos-development/skills/commit/33f24cdd44e219822f462ef9239ddabb831cf309))
+
 ## [0.11.4](https://github.com/earcanjos-development/skills/compare/v0.11.3...v0.11.4) (2026-12-02)
 
 
