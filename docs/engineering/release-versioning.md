@@ -28,6 +28,14 @@ Only when the repo's `ci-on-demand` mode for releases is `always` (the default f
 
 One release flow for every repo, public or private, with the same buttons (ADR 0013). Release Please's manifest mode and `node-workspace` plugin cover what Changesets did.
 
+**How do I protect `main` without breaking releases?**
+
+Create the ruleset from `templates/main-ruleset.json` and add a `RELEASE_TOKEN` secret, so the `bump` push still goes through. `references/github.md`, "Protect `main`", has the commands and the test. Do not put the GitHub Actions app on the bypass list: GitHub refuses it.
+
+**How do I publish a package to npm?**
+
+From the release workflow, with npm trusted publishing and no token. A new package is published once by hand before trust can be set. `references/npm.md` has the job, the steps for a new package and the 2FA lock.
+
 **What about Python?**
 
 `release-type: python` updates `pyproject.toml`, `setup.py`, `setup.cfg` and `__init__.py` or `version.py`. Tag-derived versions (hatch-vcs, setuptools-scm) use `simple`. python-semantic-release and Commitizen are the alternatives without a bot or without a gate.
