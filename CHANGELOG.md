@@ -1,5 +1,12 @@
 # earcanjos-skills
 
+## [0.11.4](https://github.com/earcanjos-development/skills/compare/v0.11.3...v0.11.4) (2026-12-02)
+
+
+### Fixes
+
+* read npm trust list's single-object output in npm-trust ([#62](https://github.com/earcanjos-development/skills/issues/62)) ([51a9890](https://github.com/earcanjos-development/skills/commit/51a9890484e9914f38a707db7f62109aa31bbd16))
+
 ## [0.11.3](https://github.com/earcanjos-development/skills/compare/v0.11.2...v0.11.3) (2026-12-02)
 
 
