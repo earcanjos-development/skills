@@ -1,5 +1,12 @@
 # earcanjos-skills
 
+## [0.13.0](https://github.com/earcanjos-development/skills/compare/v0.12.1...v0.13.0) (2026-12-03)
+
+
+### Features
+
+* add three no-cost CI tiers for private repos and a ci-setup script ([#67](https://github.com/earcanjos-development/skills/issues/67)) ([851a100](https://github.com/earcanjos-development/skills/commit/851a10005204e153741f4ea5d4081c49a3b887e2))
+
 ## [0.12.1](https://github.com/earcanjos-development/skills/compare/v0.12.0...v0.12.1) (2026-12-03)
 
 
