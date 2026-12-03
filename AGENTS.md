@@ -122,6 +122,8 @@ Release Please (ADR 0013, `release-versioning`), since 0.8.0:
   `npm run skills:upgrade`.
 - A repo of ours that gets a `skills-lock.json` is added to
   `sources/consumers.json` in the same change.
+  The full order for a repo that joins (CI, releases, protected `main`,
+  npm) is in `docs/recipes/new-repo.md`.
 - Run `claude plugin validate .` after touching either manifest in
   `.claude-plugin/`; it must print "Validation passed". Its one warning,
   `CLAUDE.md` at the plugin root, is expected: that file is for agents
