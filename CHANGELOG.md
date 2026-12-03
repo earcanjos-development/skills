@@ -1,5 +1,12 @@
 # earcanjos-skills
 
+## [0.12.1](https://github.com/earcanjos-development/skills/compare/v0.12.0...v0.12.1) (2026-12-03)
+
+
+### Skills and docs
+
+* add recipes for protecting main, npm publishing and new repos ([#65](https://github.com/earcanjos-development/skills/issues/65)) ([bf8427c](https://github.com/earcanjos-development/skills/commit/bf8427cfd3e6ad9c583e16ab86e2ba045b2244e4))
+
 ## [0.12.0](https://github.com/earcanjos-development/skills/compare/v0.11.4...v0.12.0) (2026-12-03)
 
 
