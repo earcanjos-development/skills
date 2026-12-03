@@ -9,7 +9,7 @@ the repo unless it says otherwise.
 |---|---|---|---|
 | 1 | Skills: copy the `skills:*` scripts and `config` from `package.json` in inquerito-casa, form-engine or viabilidade, install the skills, commit `skills-lock.json` | README, `skills-upgrade` | `npm run skills:upgrade` prints nothing to do |
 | 2 | In **this** repo, same day: add the repo to `sources/consumers.json` (with `fallow` if it pins fallow) | AGENTS.md, Releases | `node scripts/check-sources.mjs --all` lists the repo |
-| 3 | CI: `.github/ci-on-demand.json` (`budget: public` on a public repo), `checks.yml`, `ci.yml`, the git hook | `ci-on-demand` | a PR gets a `kind:*` label and a `ci-result` check |
+| 3 | CI: `ci-setup.mjs detect`, then `ci-setup.mjs apply --budget <budget> --gates "<cmd>"` (config, workflows, git hook) | `ci-on-demand` | `ci-setup.mjs check` passes; a code PR gets a `kind:*` label (and `ci-result` on `public`/`private`) |
 | 4 | Releases: Release Please config, manifest, `release-please.yml`, PR title check, repo settings | `release-versioning`, `references/github.md` | `gh workflow run release-please.yml -f bump=auto` is green |
 | 5 | Deploys (apps only): one GitHub Environment per target, deploy dashboard issue | `deploy-on-release` | a merged release PR deploys |
 | 6 | Protect `main` (public repos; private ones need a paid plan): ruleset, then `RELEASE_TOKEN` | `release-versioning`, `references/github.md`, "Protect `main`" | `bump=auto` still green with the token |
