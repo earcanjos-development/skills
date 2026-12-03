@@ -56,6 +56,11 @@ package, tags look like `<component>-v1.2.0`.
 
 ## `.github/workflows/pr-title.yml` (squash-merge repos)
 
+`ci-on-demand`'s `ci-setup.mjs apply` writes this file from its
+`templates/workflows/pr-title.yml` for the budgets that check titles on
+GitHub. The `private:free` and `private:minimal` budgets check them locally
+(`ci-kind.mjs title`) and have no such workflow.
+
 ```yaml
 name: PR title
 on:
