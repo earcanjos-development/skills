@@ -8,7 +8,9 @@ cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Read section 0, run its commands, then section 3 in order. Items marked OPERATOR need the operator; ask before acting."
 repository: "earcanjos-development/skills"
 branch: "main"
-status: "open"
+status: "closed"
+status_note: "rollout-13 done: form-pwa on npm, release-versioning upgraded everywhere, main ruleset + RELEASE_TOKEN, viabilidade v1.1.0; rest carried"
+moved_to: "skills-rollout-14"
 ---
 
 # Handoff: skills rollout, part 13 (2026-12-02, end of day)
