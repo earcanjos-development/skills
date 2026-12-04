@@ -7,8 +7,8 @@
     {"id": "unlearn", "repo": "unlearndev/skills", "prefix": "unlearn", "kinds": ["skills-cli"], "license": "see upstream", "page": "unlearn.md"},
     {"id": "compound-engineering", "repo": "EveryInc/compound-engineering-plugin", "prefix": "compound-engineering", "kinds": ["claude-plugin"], "tagPrefix": "compound-engineering-v", "license": "MIT", "page": "compound-engineering.md"},
     {"id": "idd", "repo": "intent-driven-dev/intent-driven-template", "prefix": "idd", "kinds": ["skills-cli"], "license": "MIT", "page": "intent-driven.md", "schemas": [{"id": "intent-driven", "path": "openspec/schemas/intent-driven", "pin": "v2.0.0"}]},
-    {"id": "openspec", "repo": "Fission-AI/OpenSpec", "prefix": null, "kinds": ["tool-generated"], "tool": "@fission-ai/openspec", "license": "MIT", "page": "openspec.md", "pin": "2.2.0"},
+    {"id": "openspec", "repo": "Fission-AI/OpenSpec", "prefix": null, "kinds": ["tool-generated"], "tool": "@fission-ai/openspec", "license": "MIT", "page": "openspec.md", "pin": "2.3.0"},
     {"id": "modern-web-guidance", "repo": "GoogleChrome/modern-web-guidance", "prefix": "mwg", "kinds": ["skills-cli", "claude-plugin"], "license": "see upstream", "page": "modern-web-guidance.md"},
-    {"id": "fallow", "repo": "fallow-rs/fallow", "prefix": null, "kinds": ["tool-generated"], "tool": "fallow", "license": "see upstream", "page": "fallow.md", "pin": "3.52.0"}
+    {"id": "fallow", "repo": "fallow-rs/fallow", "prefix": null, "kinds": ["tool-generated"], "tool": "fallow", "license": "see upstream", "page": "fallow.md", "pin": "3.53.0"}
   ]
 }
