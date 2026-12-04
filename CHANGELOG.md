@@ -1,5 +1,12 @@
 # earcanjos-skills
 
+## [0.13.1](https://github.com/earcanjos-development/skills/compare/v0.13.0...v0.13.1) (2026-12-04)
+
+
+### Fixes
+
+* pin fallow 3.53.0 and OpenSpec 2.3.0 ([#69](https://github.com/earcanjos-development/skills/issues/69)) ([e6e7182](https://github.com/earcanjos-development/skills/commit/e6e718222446c02d264f44d402ba5739868fb25e))
+
 ## [0.13.0](https://github.com/earcanjos-development/skills/compare/v0.12.1...v0.13.0) (2026-12-03)
 
 
