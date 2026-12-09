@@ -1,5 +1,17 @@
 # earcanjos-skills
 
+## [0.14.0](https://github.com/earcanjos-development/skills/compare/v0.13.1...v0.14.0) (2026-12-09)
+
+
+### Features
+
+* add the security-audit skill (npm audit gate + fix, safeguard sca step) ([#73](https://github.com/earcanjos-development/skills/issues/73)) ([630d55a](https://github.com/earcanjos-development/skills/commit/630d55aa1ee7291f7ed9616027a2384226380515))
+
+
+### Fixes
+
+* drop the stale changesets lockfile entries that carried cross-spawn ([#75](https://github.com/earcanjos-development/skills/issues/75)) ([7458a1c](https://github.com/earcanjos-development/skills/commit/7458a1cb8ef9f90f7f1d46a3432af5a0720f916a))
+
 ## [0.13.1](https://github.com/earcanjos-development/skills/compare/v0.13.0...v0.13.1) (2026-12-04)
 
 
