@@ -8,7 +8,9 @@ cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Section 0, then section 3 in order. Items marked OPERATOR need the operator."
 repository: "earcanjos-development/skills"
 branch: "main"
-status: "open"
+status: "closed"
+status_note: "all four PRs merged (skills#69, form-engine#22, inquerito-casa#50, viabilidade#22); index refresh landed as #72; security-audit work carried here"
+moved_to: "2026-12-09-security-audit-handoff.md"
 ---
 
 # Handoff: skills rollout, part 14 (2026-12-04, evening)
