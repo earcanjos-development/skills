@@ -1,5 +1,12 @@
 # earcanjos-skills
 
+## [0.14.1](https://github.com/earcanjos-development/skills/compare/v0.14.0...v0.14.1) (2026-12-10)
+
+
+### Fixes
+
+* the title parser only reads -t as a standalone flag ([#77](https://github.com/earcanjos-development/skills/issues/77)) ([b2cc556](https://github.com/earcanjos-development/skills/commit/b2cc5564fc1d00605b3f59ae5278989202d914ac))
+
 ## [0.14.0](https://github.com/earcanjos-development/skills/compare/v0.13.1...v0.14.0) (2026-12-09)
 
 
