@@ -2,7 +2,7 @@
 artifact_contract: "ce-handoff/v1"
 created_at: "2026-12-10T17:00:00Z"
 title: "security-audit wired in form-engine (#26) and viabilidade (#23), both awaiting operator review; the checkout-restore lesson compounded; operator decisions consolidated"
-summary: "skills main 499a2ad, v0.14.0. GitHub incident 2026-12-10 evening: no merges, then PR creation itself failed - four branches pushed and waiting (form-engine #26, viabilidade #23, skills #76, plus fix/title-arg-token-boundary whose PR needs creating). The 2026-12-09 handoff is closed; today wired form-engine and viabilidade (manual-only workflows, gates green), compounded the checkout-restore lesson (docs/solutions/workflow-issues/), seeded CONCEPTS.md, and FIXED the TITLE_ARG -t bug on a pushed branch. Investigations sharpened the operator decisions: no fixed skills CLI release exists (latest 1.10.1 still carries the vulnerable tar; devDependency only), xlsx use is one module in viabilidade, wrangler 4.173.0 still latest. Left: merge the four when GitHub recovers (create the TITLE_ARG PR first), the audit decisions, optional SAFEGUARD_API_KEY, the index rebuild PR, carried: mnq OpenSpec 2.3.0, worktree cleanup; viabilidade's modern-web-guidance/ leftover."
+summary: "skills main 499a2ad, v0.14.0. GitHub incident 2026-12-10 evening: no merges, and PR creation failed intermittently - four PRs now open and waiting (form-engine #26, viabilidade #23, skills #76 handoff+learning+CONCEPTS, skills #77 the TITLE_ARG fix). The 2026-12-09 handoff is closed; today wired form-engine and viabilidade (manual-only workflows, gates green), compounded the checkout-restore lesson (docs/solutions/workflow-issues/), seeded CONCEPTS.md, and FIXED the TITLE_ARG -t bug (PR #77; the broken parser blocked its own PR command - live proof). Investigations sharpened the operator decisions: no fixed skills CLI release exists (latest 1.10.1 still carries the vulnerable tar; devDependency only), xlsx use is one module in viabilidade, wrangler 4.173.0 still latest. Left: merge the four when GitHub recovers, the audit decisions, optional SAFEGUARD_API_KEY, the index rebuild PR, carried: mnq OpenSpec 2.3.0, worktree cleanup; viabilidade's modern-web-guidance/ leftover."
 keywords: ["security-audit", "npm audit", "form-engine", "viabilidade", "GitHub incident", "TITLE_ARG", "checkout-restore", "untracked files", "wrangler", "skills CLI", "xlsx", "SAFEGUARD_API_KEY", "Release Please", "worktree cleanup", "mnq OpenSpec"]
 cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Section 2 in order. Items marked OPERATOR need the operator; the wiring PRs are theirs to review."
@@ -43,7 +43,7 @@ branches are pushed and waiting; nothing is lost, nothing is unpushed:
 | form-engine | ci/security-audit-wiring | #26 | open, checks passed |
 | viabilidade | ci/security-audit-wiring | #23 | open, checks passed |
 | skills | chore/wiring-handoff-checkout-lesson | #76 | open, checks pending |
-| skills | fix/title-arg-token-boundary (9e4b019) | none yet | PR creation blocked by the incident; body ready at /tmp/opencode/skills-titlearg-pr.md - re-create with `gh pr create --title "fix: the title parser only reads -t as a standalone flag" --body-file /tmp/opencode/skills-titlearg-pr.md` (regenerate the body from section 1 if /tmp was cleared) |
+| skills | fix/title-arg-token-boundary (9e4b019) | #77 | open, created after the incident cleared intermittently |
 
 ## 1. Done since the 2026-12-09 handoff
 
@@ -92,12 +92,12 @@ branches are pushed and waiting; nothing is lost, nothing is unpushed:
 4. **Handoff index rebuild**: `npm run records -- collect --write`, in a
    PR of its own (this PR never edits `docs/handoffs/README.md`).
 5. **ci-kind.mjs TITLE_ARG fix** (carried from the 2026-12-09 session):
-   FIXED on the pushed branch `fix/title-arg-token-boundary` (16/16
-   tests, gates green) - the PR just needs creating once the GitHub
-   incident clears (see section 0). After it merges and a skills release
-   follows, the four consumers named by `check-sources --used-by
-   ci-on-demand` each need `npm run skills:upgrade`: substack-dumper,
-   inquerito-casa, viabilidade, form-engine.
+   FIXED and PR #77 open (16/16 tests, gates green; the broken parser
+   blocked its own PR command twice before the fix - live proof). After
+   it merges and a skills release follows, the four consumers named by
+   `check-sources --used-by ci-on-demand` each need
+   `npm run skills:upgrade`: substack-dumper, inquerito-casa,
+   viabilidade, form-engine.
 6. **viabilidade leftover**: `.agents/skills/modern-web-guidance/`
    (2.5 MB, untracked, 0 files in origin/main, but still referenced by
    its committed skills-lock.json) - delete or commit in a follow-up;
