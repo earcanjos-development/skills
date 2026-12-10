@@ -8,7 +8,9 @@ cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Section 0, then section 2 in order. Items marked OPERATOR need the operator."
 repository: "earcanjos-development/skills"
 branch: "main"
-status: "open"
+status: "closed"
+status_note: "every PR it names merged (skill #73, fix #75, index #72, release #74 by the operator, inquerito-casa #57/#58/#59); the carried viabilidade checkout restore is done - verified against origin and superseded by the checkout-restore learning"
+moved_to: "docs/handoffs/2026-12-10-security-audit-wiring-handoff.md"
 ---
 
 # Handoff: security audit skill (2026-12-09, evening)
