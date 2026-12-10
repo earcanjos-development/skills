@@ -8,7 +8,9 @@ cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Section 2 in order. Items marked OPERATOR need the operator; the wiring PRs are theirs to review."
 repository: "earcanjos-development/skills"
 branch: "main"
-status: "open"
+status: "closed"
+status_note: "every PR it named merged (form-engine#26, viabilidade#23, skills#76/#77, release #78 = v0.14.1); the worktree cleanup it carried is done (all seven removed); its GitHub-incident table is historical"
+moved_to: "docs/handoffs/2026-12-10-security-rollout-complete-handoff.md"
 ---
 
 # Handoff: security-audit wiring complete, review pending (2026-12-10)
