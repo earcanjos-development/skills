@@ -1,0 +1,33 @@
+# earcanjos skills — LLM context
+
+Shared agent skills we write for our repos, plus the record of every skill we
+reference from someone else. Consumers install skills from here pinned in
+their `skills-lock.json` (`npm run skills:restore` rebuilds them); the Claude
+Code plugin ships the always-on set. Version 0.14.1.
+Source: https://github.com/earcanjos-development/skills
+
+## Start here
+
+- [AGENTS.md](AGENTS.md): the repo's rules — session start (`node scripts/resume.mjs`), layout, releases, what agents never do. Read it first.
+- [docs/handoffs/README.md](docs/handoffs/README.md): the handoff index — every session's cold-start; `node scripts/resume.mjs` prints the live list.
+- [CONCEPTS.md](CONCEPTS.md): shared domain vocabulary (entities, named processes, status concepts) — for orienting to the codebase or discussing domain concepts.
+
+## Knowledge
+
+- [docs/solutions/](docs/solutions/): documented solutions to past problems (bugs, best practices, workflow patterns), organized by category with YAML frontmatter (module, tags, problem_type).
+- [.agents/adr/](.agents/adr/): the decision record, one file per ADR, each ending in its rule.
+- [sources/](sources/README.md): one page per upstream we reference (never copy), and [consumers.json](sources/consumers.json) — the repos whose locks `check-sources --all` watches.
+
+## Skills and docs
+
+- [README.md](README.md): every skill by bucket, the two ways in (plugin or per project), real setups in inquerito-casa, form-engine and viabilidade.
+- `skills/<bucket>/<name>/SKILL.md`: the skills we write.
+- `docs/<bucket>/<skill-name>.md`: the docs page per skill (usage, wiring).
+- [sources/sources.json](sources/sources.json): the install prefix per upstream (`earcanjos`, `mwg`, …).
+
+## Commands
+
+- `node scripts/resume.mjs` — the session start: open handoffs, open PRs, last merges.
+- `node scripts/check-sources.mjs --all` — which consumer lock is stale, which tool drifted.
+- `npm run gates` — plugin version, the test suite, `records -- check`.
+- `npm run records -- collect --write` — rebuild the handoff index from the handoffs' frontmatter.
