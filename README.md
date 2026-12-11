@@ -54,8 +54,8 @@ we need more than upstream gives, we write a small skill of our own that
 | Our skill | References | How |
 |---|---|---|
 | [modern-web-guidance-offline](./skills/web-pwa/modern-web-guidance-offline/SKILL.md) | GoogleChrome/modern-web-guidance, installed unedited as `mwg-modern-web-guidance` | extends it: reads upstream's own `guides/` when its `npx` search cannot run; its **Install** section has the commands for both (ADR 0005) |
-| the 7 [web-pwa](./skills/web-pwa/README.md) skills | the `@earcanjos/form-*` npm packages (earcanjos-development/form-engine) | **In code** names the package and subpath; form-engine's `llms.txt` and package READMEs list the functions (ADR 0010) |
-| the 7 web-pwa skills | GoogleChrome/modern-web-guidance | **Web platform guidance** says which browser APIs to check there, with the install commands (ADR 0010) |
+| the 8 [web-pwa](./skills/web-pwa/README.md) skills | the `@earcanjos/form-*` npm packages (earcanjos-development/form-engine) | **In code** names the package and subpath; form-engine's `llms.txt` and package READMEs list the functions (ADR 0010) |
+| the 8 web-pwa skills | GoogleChrome/modern-web-guidance | **Web platform guidance** says which browser APIs to check there, with the install commands (ADR 0010) |
 | [fallow-baseline](./skills/engineering/fallow-baseline/SKILL.md) | fallow's tool-generated `fallow-setup` skill, fallow pinned at 3.53.0 | adds our rules on top; never edits the `fallow*` skills (ADR 0008) |
 | [adversarial-review-runner](./skills/multi-agent/adversarial-review-runner/SKILL.md) | intent-driven's `idd-adversarial-authoring` | used together |
 
@@ -102,6 +102,7 @@ Web PWA ([bucket README](./skills/web-pwa/README.md)):
 [brand-theming](./skills/web-pwa/brand-theming/SKILL.md),
 [image-pipeline](./skills/web-pwa/image-pipeline/SKILL.md),
 [static-maps](./skills/web-pwa/static-maps/SKILL.md),
+[xlsx-export](./skills/web-pwa/xlsx-export/SKILL.md),
 [modern-web-guidance-offline](./skills/web-pwa/modern-web-guidance-offline/SKILL.md).
 
 Multi-agent ([bucket README](./skills/multi-agent/README.md)):
@@ -197,7 +198,7 @@ All three are on GitHub `main` as of 2026-11-30, and
 
 | Repo | Ours | Referenced | Setup |
 |---|---|---|---|
-| [inquerito-casa](https://github.com/earcanjos-development/inquerito-casa) (offline PWA) | release-versioning, docs-hygiene, fallow-baseline, all 7 web-pwa | mwg-modern-web-guidance, fallow 3.51.0 | [package.json](https://github.com/earcanjos-development/inquerito-casa/blob/main/package.json), [skills-lock.json](https://github.com/earcanjos-development/inquerito-casa/blob/main/skills-lock.json) |
+| [inquerito-casa](https://github.com/earcanjos-development/inquerito-casa) (offline PWA) | release-versioning, docs-hygiene, fallow-baseline, 7 web-pwa (not xlsx-export) | mwg-modern-web-guidance, fallow 3.51.0 | [package.json](https://github.com/earcanjos-development/inquerito-casa/blob/main/package.json), [skills-lock.json](https://github.com/earcanjos-development/inquerito-casa/blob/main/skills-lock.json) |
 | [form-engine](https://github.com/earcanjos-development/form-engine) (`@earcanjos/form-*`) | fallow-baseline, 6 web-pwa (each a package implements), modern-web-guidance-offline | mwg-modern-web-guidance, fallow 3.51.0 | [package.json](https://github.com/earcanjos-development/form-engine/blob/main/package.json), [skills-lock.json](https://github.com/earcanjos-development/form-engine/blob/main/skills-lock.json) |
 | [viabilidade](https://github.com/earcanjos-development/viabilidade) (static web app) | release-versioning, fallow-baseline, modern-web-guidance-offline | mwg-modern-web-guidance, fallow 3.51.0 | [package.json](https://github.com/earcanjos-development/viabilidade/blob/main/package.json), [skills-lock.json](https://github.com/earcanjos-development/viabilidade/blob/main/skills-lock.json) |
 

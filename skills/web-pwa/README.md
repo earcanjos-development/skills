@@ -30,4 +30,5 @@ DISABLE_TELEMETRY=1 npx skills add earcanjos-development/skills --skill <name> \
 - **[brand-theming](./brand-theming/SKILL.md)**: Re-skin per company from one JSON file: generated CSS tokens, no colour literals, a WCAG AA contrast audit that fails the build.
 - **[image-pipeline](./image-pipeline/SKILL.md)**: Phone photos that do not exhaust storage: canvas compression with fallback, stored-byte accounting, per-question and per-response limits.
 - **[static-maps](./static-maps/SKILL.md)**: Maps with no API key or backend: OSM raster tiles laid out client-side, offline tiles in the Cache API, share links instead of images.
+- **[xlsx-export](./xlsx-export/SKILL.md)**: A filled spreadsheet from a styled .xlsx template: clone it, patch input cells, write with the shape intact; vendored SheetJS, never the abandoned npm xlsx.
 - **[modern-web-guidance-offline](./modern-web-guidance-offline/SKILL.md)**: Read the guides of `mwg-modern-web-guidance` from its own `guides/` folder when its `npx` commands cannot run. Install with that upstream skill.
