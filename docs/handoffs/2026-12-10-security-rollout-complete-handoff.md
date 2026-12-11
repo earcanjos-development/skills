@@ -8,7 +8,9 @@ cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Section 2 (decisions) is the operator's - present the options, do not pick for them. Section 3 is executable in order. Section 4 names what earlier handoffs dropped."
 repository: "earcanjos-development/skills"
 branch: "main"
-status: "open"
+status: "closed"
+status_note: "every D-decision the operator took was executed; all ten PRs merged 2026-12-11 13:47-13:54Z and released (skills 0.15.0, inquerito-casa 1.1.2, viabilidade 1.1.1 - both deployed with smoke SUCCESS, the fix proven live); D2 completed in three open upgrade PRs; D8 (the SheetJS export's shared home) opened in the successor"
+moved_to: "docs/handoffs/2026-12-11-d-batch-merged-handoff.md"
 ---
 
 # Handoff: rollout complete - decisions, tasks, forgotten things (2026-12-10, night)
