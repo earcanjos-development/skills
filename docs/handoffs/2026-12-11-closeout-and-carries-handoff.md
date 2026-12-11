@@ -8,7 +8,9 @@ cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Nothing is executable without the operator. Run the start block, confirm the state, then ask the operator which carry to open - D8 first (it unblocks the only implementation work left: @earcanjos/form-xlsx + a thin web-pwa skill, then the small viabilidade swap)."
 repository: "earcanjos-development/skills"
 branch: "main"
-status: "open"
+status: "closed"
+status_note: "D8 taken as A and executed (form-engine #31 + the xlsx-export skill #93); the security self-host landed and the audit tick is proven; substack-dumper upgraded; all three consumer locks current; both release PRs and the viabilidade swap remain"
+moved_to: "docs/handoffs/2026-12-11-d8-executed-handoff.md"
 ---
 
 # Handoff: session close — everything doable without the operator is done (2026-12-11, evening)
