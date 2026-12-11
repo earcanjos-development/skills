@@ -48,6 +48,12 @@ a page in `sources/` and an entry in `sources/sources.json`. We extend an
 upstream skill with a skill of our own, never by editing it. Tool-generated
 skills (OpenSpec, fallow) belong to their tool (ADR 0004).
 
+Before code, orient in the knowledge store:
+
+- `docs/solutions/` — documented solutions to past problems (bugs, best practices, workflow patterns), organized by category with YAML frontmatter (module, tags, problem_type)
+- `CONCEPTS.md` — shared domain vocabulary (entities, named processes, status concepts) — relevant when orienting to the codebase or discussing domain concepts
+- `llms.txt` — the same map for any LLM, in the family format (form-engine set it, ADR 0010)
+
 ## Promoted skills (always-on and opt-in buckets)
 
 Every promoted skill has all of these, in the same change (item 3 for

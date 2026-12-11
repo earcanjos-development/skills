@@ -1,1 +1,5 @@
 node_modules/
+
+# per-agent local state (the skills themselves are the committed
+# .agents/ and skills/ trees; agents read AGENTS.md and llms.txt)
+.claude/
