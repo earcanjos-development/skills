@@ -8,7 +8,9 @@ cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Section 2 is the operator's (D8 is the big one). Section 3 is executable in order; task 1 (merge the three upgrade PRs) comes first because the D2 entries ride in them."
 repository: "earcanjos-development/skills"
 branch: "main"
-status: "open"
+status: "closed"
+status_note: "tasks 1-3 landed: the operator merged the three D2 upgrade PRs (#63/#29/#28) and this handoff; audit-quiet verified on all three mains (2 at or above high, 0 failing); skills released 0.15.0 then 0.15.1; smoke proven twice. Carried to the successor: the vercel-labs re-file (the operator's must-first - #1579 was misdirected and closed by upstream), D8, the index rebuild, mnq, substack-dumper"
+moved_to: "docs/handoffs/2026-12-11-tar-refile-and-remainder-handoff.md"
 ---
 
 # Handoff: the D-batch landed; what remains is D8 and small carries (2026-12-11)
