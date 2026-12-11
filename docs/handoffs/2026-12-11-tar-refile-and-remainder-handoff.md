@@ -8,7 +8,9 @@ cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Task 0 (section 3) is the operator's explicit must-first: the vercel-labs re-file + the three reason updates + our sources-page correction. D8 (section 2) is the operator's decision. The index rebuild is gated on this PR merging - do not attempt it from main before that."
 repository: "earcanjos-development/skills"
 branch: "main"
-status: "open"
+status: "closed"
+status_note: "tasks 0 and 1 landed, better than planned: the tar advisory was already tracked at vercel-labs/skills#2947 (fix merged upstream in #2965, release pending), so the re-file became a citation swap with zero external footprint; the release flow closed form-* 0.4.0 and inquerito-casa adopted it"
+moved_to: "docs/handoffs/2026-12-11-closeout-and-carries-handoff.md"
 ---
 
 # Handoff: session close — re-file at vercel-labs first, then D8 and the carries (2026-12-11, afternoon)
