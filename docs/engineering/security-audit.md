@@ -33,6 +33,12 @@ an opt-in line in the `gates` command, not a default.
 (there is no API-key env var for local use); `sca.mjs` explains both
 routes when the key is missing.
 
+**The skills repo itself?** It self-hosts: `audit-setup.mjs apply`
+writes its workflow with the scripts' source path
+(`skills/engineering/security-audit/scripts`), and `check` accepts
+exactly that variant. A consumer workflow there, or the self-hosted one
+in a consumer repo, is drift.
+
 ## It's working if
 
 - A manual Security run with `audit` ticked finishes in seconds, no
