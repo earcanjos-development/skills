@@ -1,5 +1,17 @@
 # earcanjos-skills
 
+## [0.15.0](https://github.com/earcanjos-development/skills/compare/v0.14.1...v0.15.0) (2026-12-11)
+
+
+### Features
+
+* audit allowlist entries may target a package name ([#80](https://github.com/earcanjos-development/skills/issues/80)) ([9ef661a](https://github.com/earcanjos-development/skills/commit/9ef661a1dbc5cc2b50f81f199e21ba51637f8d04))
+
+
+### Skills and docs
+
+* surface the knowledge store (AGENTS.md lines, llms.txt, .claude ignore) ([#82](https://github.com/earcanjos-development/skills/issues/82)) ([d1c2163](https://github.com/earcanjos-development/skills/commit/d1c2163f85125d6ed79d7cfe33eed87623dc10f9))
+
 ## [0.14.1](https://github.com/earcanjos-development/skills/compare/v0.14.0...v0.14.1) (2026-12-10)
 
 
