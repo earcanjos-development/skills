@@ -1,5 +1,13 @@
 # earcanjos-skills
 
+## [0.16.0](https://github.com/earcanjos-development/skills/compare/v0.15.1...v0.16.0) (2026-12-11)
+
+
+### Features
+
+* add the xlsx-export web-pwa skill (points at @earcanjos/form-xlsx) ([#93](https://github.com/earcanjos-development/skills/issues/93)) ([d3a8006](https://github.com/earcanjos-development/skills/commit/d3a800689f6bcee3175236023d1c789998f51d58))
+* the skills repo self-hosts its own security workflow ([#91](https://github.com/earcanjos-development/skills/issues/91)) ([253eec4](https://github.com/earcanjos-development/skills/commit/253eec486a2e6095db202e6a580cc788419d9008))
+
 ## [0.15.1](https://github.com/earcanjos-development/skills/compare/v0.15.0...v0.15.1) (2026-12-11)
 
 
