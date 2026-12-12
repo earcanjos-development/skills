@@ -13,10 +13,12 @@ npm. This handout supersedes the D8 one as the current entry point.
 
 ## Next steps (the ordered menu)
 
-1. **Merge the three open PRs** — viabilidade #32 (the engine swap; its
+1. **Merge the open PRs** — viabilidade #32 (the engine swap; its
    body carries the built-app round-trip evidence and the known
-   limitation), skills #97 (the trusted-publishers entry) and skills #98
-   (the xlsx-export skill rewrite). All green.
+   limitation), skills #92 (the 0.16.0 release PR, the D8 menu's carry:
+   the security self-host plus the xlsx-export skill), skills #97 (the
+   trusted-publishers entry), skills #98 (the xlsx-export skill rewrite)
+   and this handout's PR #99. All green.
 2. **viabilidade's release + deploy** follows its #32 merge (its release
    PR appears; the deploy rides the release merge, per deploy-on-release).
 3. **The three consumer lock upgrades** (inquerito-casa, viabilidade,
@@ -57,7 +59,7 @@ npm. This handout supersedes the D8 one as the current entry point.
 
 ## Things that are missing (each gated)
 
-- The three merges above (operator).
+- The merges above (operator).
 - viabilidade's release + deploy (after its merge).
 - The consumer lock upgrades (after the skills merges).
 - The import-compare decision (operator: mapping-stamp vs upstream).
