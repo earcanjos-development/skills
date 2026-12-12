@@ -1,6 +1,6 @@
 ---
 name: xlsx-export
-description: Use when an app must generate a filled spreadsheet from a styled .xlsx template - clone the template and patch input cells so formats, formulas and merges survive; vendored SheetJS, never the abandoned npm xlsx package.
+description: Use when an app must generate a filled spreadsheet from a styled .xlsx template - clone the template and patch input cells so formats, formulas, merges and images survive; @earcanjos/form-xlsx (the hucre engine), never the abandoned npm xlsx package.
 ---
 
 # Spreadsheet export from a cloned template
@@ -8,41 +8,46 @@ description: Use when an app must generate a filled spreadsheet from a styled .x
 ## Clone the template, never rebuild it
 
 The styled spreadsheet (number formats, merged cells, data validation,
-column widths) already exists as an .xlsx template authored in Excel.
-Generating the filled file means parsing that template and patching only
-the input cells - rebuilding sheets from code loses the shape and grows a
-formatting layer nobody maintains.
+column widths, images) already exists as an .xlsx template authored in
+Excel. Generating the filled file means opening that template through the
+preservation path and patching only the input cells - rebuilding sheets
+from code loses the shape and grows a formatting layer nobody maintains.
 
-## The npm xlsx package is abandoned
+## The npm xlsx package is abandoned; the engine is hucre
 
 npm `xlsx` last shipped 0.18.5 in 2022 and carries open advisories with no
-fix coming; SheetJS distributes from cdn.sheetjs.com tarballs. The
-library is vendored once, checksummed (VENDOR.md: tarball and file
-sha256, manual updates on purpose) - never `npm install xlsx`.
+fix coming - never `npm install xlsx`. The package that owns this flow,
+`@earcanjos/form-xlsx`, runs on hucre (npm, MIT, zero-dependency,
+TypeScript-native, alive on npm): a normal dependency, so no vendored
+bundle, no checksummed tarball to maintain.
 
 ## Patch values, drop stale formula caches
 
 A patched value replaces what the cell held: keep the cell's other
 properties (its number format) and drop its cached formula. Then sweep
-the whole workbook and delete the cached result of every remaining
-formula cell, or Excel shows the template's stale numbers until it
-recalculates.
+the whole workbook and drop the cached result of every remaining formula
+cell (`invalidateFormulaResults`) - the save emits those formulas without
+cached values and the file carries `fullCalcOnLoad`, so Excel recomputes
+on open instead of showing the template's stale numbers.
 
-## One fidelity rule on read
+## Fidelity rules
 
-Style-class metadata (column widths, cell styles) only survives a read
-with `cellStyles: true` - that is the template-clone option; a plain read
-is for comparing values. And a sheet without `!ref` serializes empty:
-when building a sheet from scratch, set the range.
+The preservation open must read styles: `cloneTemplateWorkbook` does it
+(a plain `readWorkbook` is for comparing values). The preservation save
+copies byte-for-byte every part the engine does not model, so images,
+comments and the rest of the template survive untouched. Every entry
+point is async.
 
 ## In code
 
 Published by earcanjos-development/form-engine (framework-free):
-`@earcanjos/form-xlsx`. Its functions (`cloneTemplateWorkbook`,
-`readWorkbook`, `writeWorkbook`, `downloadWorkbook`, `setCell`,
-`setFormulaCell`, `invalidateFormulaResults`, `decodeCell`, `encodeRange`)
-are listed in form-engine's `llms.txt` and the package README. Fetching
-the template file, wiring buttons and reporting errors stay in the app.
+`@earcanjos/form-xlsx`. Its functions (`readWorkbook`,
+`cloneTemplateWorkbook`, `saveWorkbook`, `setCell`, `setFormulaCell`,
+`invalidateFormulaResults`, `parseCellRef`, `cellRef`) are listed in
+form-engine's `llms.txt` and the package README. Fetching the template
+file, triggering the download (Blob + anchor) and reporting errors stay
+in the app - viabilidade's `src/client/excel.ts` is the live reference
+consumer.
 
 ## Web platform guidance
 
