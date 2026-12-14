@@ -1,5 +1,12 @@
 # earcanjos-skills
 
+## [0.16.3](https://github.com/earcanjos-development/skills/compare/v0.16.2...v0.16.3) (2026-12-14)
+
+
+### Skills and docs
+
+* llms.txt version 0.16.2 ([#106](https://github.com/earcanjos-development/skills/issues/106)) ([bd70499](https://github.com/earcanjos-development/skills/commit/bd704993c4781a3732a428a1aeb2444a32452632))
+
 ## [0.16.2](https://github.com/earcanjos-development/skills/compare/v0.16.1...v0.16.2) (2026-12-14)
 
 
