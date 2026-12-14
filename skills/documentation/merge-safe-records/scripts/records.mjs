@@ -164,6 +164,15 @@ function git(root, args) {
   }
 }
 
+function diffAgainst(root, base) {
+  if (git(root, ["rev-parse", "--verify", "--quiet", `${base}^{commit}`]) === null) {
+    throw new RecordsError(`base ref ${base} not found; fetch it first (git fetch origin)`);
+  }
+  const out = git(root, ["diff", "--name-status", `${base}...HEAD`]);
+  if (out === null) throw new RecordsError(`git diff against ${base} failed`);
+  return out;
+}
+
 /** Commit time that first added the file; 0 when untracked or no git. */
 function addedAt(root, path) {
   const out = (git(root, ["log", "--diff-filter=A", "--format=%ct", "--", path]) ?? "").split(/\s+/).filter(Boolean);
@@ -205,8 +214,7 @@ export function problems(root, cfg, base = null) {
     }
   }
   if (base) {
-    const out = git(root, ["diff", "--name-status", `${base}...HEAD`]);
-    if (out === null) throw new RecordsError(`git diff against ${base} failed`);
+    const out = diffAgainst(root, base);
     const rows = out.split("\n").filter(Boolean).map((l) => l.split("\t"));
     const shared = new Set([cfg.changelog && rel(cfg.changelog), rel(cfg.handoff_index)].filter(Boolean));
     const fragDir = cfg.fragments && `${rel(cfg.fragments)}/`;

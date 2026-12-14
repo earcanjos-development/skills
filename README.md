@@ -174,6 +174,11 @@ A lock pins a commit of this repo's `main`, not a release: a project can
 take a change as soon as it merges here. The release only records it in
 `CHANGELOG.md` and the plugin version.
 
+Consumer pins move **bump-on-touch**: the pins stay where they are until a
+consumer dependency change touches them, and that change takes the current
+`main`; there is no scheduled sweep. Measured 2026-12-14: `d3a8006` to
+`b10f0ad` changed no skill any consumer pins.
+
 Commit `skills-lock.json` and `.agents/skills/` in the same PR. Opting in or
 out is a normal PR in that project.
 
@@ -202,19 +207,19 @@ All three are on GitHub `main` as of 2026-11-30, and
 | [form-engine](https://github.com/earcanjos-development/form-engine) (`@earcanjos/form-*`) | fallow-baseline, 6 web-pwa (each a package implements), modern-web-guidance-offline | mwg-modern-web-guidance, fallow 3.51.0 | [package.json](https://github.com/earcanjos-development/form-engine/blob/main/package.json), [skills-lock.json](https://github.com/earcanjos-development/form-engine/blob/main/skills-lock.json) |
 | [viabilidade](https://github.com/earcanjos-development/viabilidade) (static web app) | release-versioning, fallow-baseline, modern-web-guidance-offline | mwg-modern-web-guidance, fallow 3.51.0 | [package.json](https://github.com/earcanjos-development/viabilidade/blob/main/package.json), [skills-lock.json](https://github.com/earcanjos-development/viabilidade/blob/main/skills-lock.json) |
 
-Two entries from inquerito-casa's lock, one ours and one referenced. Both
-pin a commit, so every machine gets the same text:
+Two entries from inquerito-casa's lock (measured on 2026-12-14), one ours
+and one referenced. Both pin a commit, so every machine gets the same text:
 
 ```json
 "earcanjos-static-maps": {
   "source": "earcanjos-development/skills",
-  "commit": "9f09afb4bac63796385239b2220ec084d624ba53",
+  "commit": "d3a800689f6bcee3175236023d1c789998f51d58",
   "skillPath": "skills/web-pwa/static-maps/SKILL.md",
   "skillName": "static-maps"
 },
 "mwg-modern-web-guidance": {
   "source": "GoogleChrome/modern-web-guidance",
-  "commit": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
+  "commit": "583b65a74d801452949eee62242c1e432b804b1e",
   "skillPath": "skills/modern-web-guidance/SKILL.md",
   "skillName": "modern-web-guidance"
 }
