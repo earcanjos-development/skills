@@ -1,5 +1,12 @@
 # earcanjos-skills
 
+## [0.16.5](https://github.com/earcanjos-development/skills/compare/v0.16.4...v0.16.5) (2026-12-14)
+
+
+### Skills and docs
+
+* the release-please recipe that keeps llms.txt's version true ([#112](https://github.com/earcanjos-development/skills/issues/112)) ([5f806e9](https://github.com/earcanjos-development/skills/commit/5f806e9cf1cbc33a45244c6e86eaf03932691541))
+
 ## [0.16.4](https://github.com/earcanjos-development/skills/compare/v0.16.3...v0.16.4) (2026-12-14)
 
 
