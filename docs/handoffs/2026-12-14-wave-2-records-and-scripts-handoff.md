@@ -8,7 +8,9 @@ cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Two Wave 2 PRs are open for the operator to merge: this records PR and the scripts/tests PR. After they merge, close this handoff. The remaining operator decisions from the v2 catalogue are SK-005..SK-008 (CI budget, required check, machine-read config paths, rule-file location); the rest of the catalogue stays open for the next session."
 repository: "earcanjos-development/skills"
 branch: "main"
-status: "open"
+status: "closed"
+status_note: "PRs #103 and #104 merged 2026-12-14 (20:06Z/20:11Z); releases followed through 0.16.3 (#107) and the Wave 3 docs sweep #108 merged; the skills sweep continues from the cross-repo store."
+moved_to: "sentinel-engineering/handoffs/2026-12-14T2140Z-wave-3-ic-crdt-splits-handoff.md"
 ---
 
 # Handoff: Wave 2 — records unified, state lines corrected, scripts tested (2026-12-14)
