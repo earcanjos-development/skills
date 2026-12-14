@@ -58,19 +58,40 @@ export function loadConfig(root, path) {
 // -- frontmatter ----------------------------------------------------------
 
 export function splitFrontmatter(text) {
-  if (!text.startsWith("---\n")) return [null, text];
-  const end = text.indexOf("\n---\n", 4);
-  if (end === -1) return [null, text];
-  return [text.slice(4, end).split("\n"), text.slice(end + 5)];
+  const src = text.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
+  if (!src.startsWith("---\n")) return [null, src];
+  const end = src.indexOf("\n---\n", 4);
+  if (end === -1) return [null, src];
+  return [src.slice(4, end).split("\n"), src.slice(end + 5)];
+}
+
+function decodeQuoted(v) {
+  try { return JSON.parse(v); } catch { return v; }
+}
+
+function blockScalar(lines, start, folded) {
+  const block = [];
+  let indent = null;
+  for (const line of lines.slice(start + 1)) {
+    const ws = line.match(/^\s*/)[0].length;
+    if (ws === 0 && line.trim() !== "") break;
+    if (ws > 0) indent ??= ws;
+    block.push(line.slice(Math.min(indent ?? 0, ws)));
+  }
+  while (block.at(-1)?.trim() === "") block.pop();
+  const text = block.join("\n");
+  return folded ? text.replace(/\s+/g, " ").trim() : text;
 }
 
 export function fmGet(lines, key) {
-  for (const line of lines ?? []) {
-    const m = line.match(new RegExp(`^${esc(key)}:\\s*(.*)$`));
-    if (m) {
-      const v = m[1].trim();
-      return v.length >= 2 && v.startsWith('"') && v.endsWith('"') ? JSON.parse(v) : v;
-    }
+  const all = lines ?? [];
+  for (let i = 0; i < all.length; i++) {
+    const m = all[i].match(new RegExp(`^${esc(key)}:\\s*(.*)$`));
+    if (!m) continue;
+    const v = m[1].trim();
+    if (["|", "|-", ">", ">-"].includes(v)) return blockScalar(all, i, v.startsWith(">"));
+    if (v.length >= 2 && v.startsWith('"') && v.endsWith('"')) return decodeQuoted(v);
+    return v;
   }
   return null;
 }

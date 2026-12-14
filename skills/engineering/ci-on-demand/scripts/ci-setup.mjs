@@ -10,8 +10,10 @@
 //                                files; --force also replaces managed files
 //                                that differ and deletes workflows the budget
 //                                does not use
-//   check                        exit 1 when a file is missing, unwanted, or a
-//                                managed one differs from the budget's template
+//   check [--source]             exit 1 when a file is missing, unwanted, or a
+//                                managed one differs from the budget's template;
+//                                --source compares against the source-repo layout
+//                                (the skill's own repo, not a consumer)
 //
 // Every command takes --dir <repo> (default: the current folder). The budget
 // defaults to the one in .github/ci-on-demand.json, else "private".
@@ -22,6 +24,15 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { BUDGETS, CONFIG_PATH } from "./ci-kind.mjs";
 
 export const TEMPLATES = join(dirname(fileURLToPath(import.meta.url)), "..", "templates");
+
+// Templates ship the consumer install path. The repo that ships the skill
+// self-hosts from the skill's source path; --source normalizes exactly this
+// path before comparing, so every other line is still checked.
+const CONSUMER_SKILLS_DIR = ".agents/skills/earcanjos-ci-on-demand";
+const SOURCE_SKILLS_DIR = "skills/engineering/ci-on-demand";
+function forSource(text) {
+  return text.split(CONSUMER_SKILLS_DIR).join(SOURCE_SKILLS_DIR);
+}
 
 // What each budget wires. `from` maps a budget to its template; null means
 // the budget must not have the file. `managed` files must match the template
@@ -86,12 +97,13 @@ export function nextConfig(current, budget, gates) {
 
 // One entry per file: missing | same | differs | kept (repo-owned and
 // present) | unwanted (the budget does not use it) | absent (and should be).
-export function planFiles(dir, budget) {
+export function planFiles(dir, budget, { source = false } = {}) {
   return FILES.map((file) => {
     const template = templateFor(file, budget);
     const have = read(join(dir, file.to));
     if (template === null) return { ...file, want: null, state: have === null ? "absent" : "unwanted" };
-    const want = readFileSync(join(TEMPLATES, template), "utf8");
+    const raw = readFileSync(join(TEMPLATES, template), "utf8");
+    const want = source ? forSource(raw) : raw;
     let state;
     if (have === null) state = "missing";
     else if (!file.managed) state = "kept";
@@ -100,12 +112,12 @@ export function planFiles(dir, budget) {
   });
 }
 
-export function plan(dir, { budget: asked, gates } = {}) {
+export function plan(dir, { budget: asked, gates, source } = {}) {
   const budget = pickBudget(dir, asked);
   const current = readRawConfig(dir);
   const config = nextConfig(current, budget, gates);
   const configState = current === null ? "missing" : JSON.stringify(current) === JSON.stringify(config) ? "same" : "differs";
-  return { budget, config, configState, files: planFiles(dir, budget) };
+  return { budget, config, configState, files: planFiles(dir, budget, { source }) };
 }
 
 export function apply(dir, options = {}) {
@@ -143,9 +155,9 @@ export function apply(dir, options = {}) {
   return { ...p, done };
 }
 
-export function check(dir) {
+export function check(dir, { source = false } = {}) {
   const budget = pickBudget(dir);
-  const problems = planFiles(dir, budget)
+  const problems = planFiles(dir, budget, { source })
     .filter((f) => ["missing", "differs", "unwanted"].includes(f.state))
     .map((f) => `${f.to}: ${f.state} (budget ${budget}${f.want === null ? "" : `, template ${templateFor(f, budget)}`})`);
   return { budget, problems };
@@ -193,6 +205,7 @@ export function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--force") opts.force = true;
+    else if (a === "--source") opts.source = true;
     else if (a === "--budget" || a === "--dir" || a === "--gates") opts[a.slice(2)] = argv[++i];
     else opts.positional.push(a);
   }
@@ -228,13 +241,13 @@ async function main([command, ...rest]) {
       return 0;
     }
     case "check": {
-      const r = check(dir);
+      const r = check(dir, { source: opts.source });
       for (const p of r.problems) console.error(`ci-setup: ${p}`);
       if (!r.problems.length) console.log(`ci-setup: matches budget ${r.budget}`);
       return r.problems.length ? 1 : 0;
     }
     default:
-      console.error("usage: ci-setup.mjs detect [owner/repo] | plan [--budget b] | apply [--budget b] [--force] [--gates cmd] | check   (all: --dir <repo>)");
+      console.error("usage: ci-setup.mjs detect [owner/repo] | plan [--budget b] | apply [--budget b] [--force] [--gates cmd] | check [--source]   (all: --dir <repo>)");
       return 1;
   }
 }

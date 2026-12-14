@@ -1,7 +1,7 @@
 // node --test: setting a repo up for a CI budget (earcanjos-ci-on-demand).
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -125,8 +125,46 @@ test("detect: public, a private:* tier (403 on protection) and private", () => {
   assert.throws(() => detectBudget("o/r", api({})), /HTTP 404/);
 });
 
+test("source layout: check --source passes, the consumer paths fail, and drift still fails", () => {
+  const dir = repo();
+  const toSource = () => {
+    for (const path of [".github/workflows/ci.yml", ".githooks/pre-push"]) {
+      const p = join(dir, path);
+      writeFileSync(p, readFileSync(p, "utf8").split(".agents/skills/earcanjos-ci-on-demand").join("skills/engineering/ci-on-demand"));
+    }
+  };
+  apply(dir, { budget: "public", gates: "npm run gates" });
+  assert.deepEqual(check(dir).problems, []);
+  assert.match(check(dir, { source: true }).problems.join("\n"), /ci\.yml: differs/);
+  assert.match(check(dir, { source: true }).problems.join("\n"), /pre-push: differs/);
+
+  toSource();
+  assert.deepEqual(check(dir, { source: true }).problems, []);
+  assert.equal(check(dir, { source: true }).budget, "public");
+  assert.match(check(dir).problems.join("\n"), /ci\.yml: differs/);
+  assert.match(check(dir).problems.join("\n"), /pre-push: differs/);
+
+  const ciPath = join(dir, ".github/workflows/ci.yml");
+  const original = readFileSync(ciPath, "utf8");
+  writeFileSync(ciPath, original.replace("timeout-minutes: 5", "timeout-minutes: 6"));
+  assert.match(check(dir, { source: true }).problems.join("\n"), /ci\.yml: differs/);
+  writeFileSync(ciPath, original);
+
+  rmSync(join(dir, ".githooks/pre-push"));
+  assert.match(check(dir, { source: true }).problems.join("\n"), /pre-push: missing/);
+
+  apply(dir, { budget: "public", gates: "npm run gates" });
+  toSource();
+  const run = (...a) => spawnSync(process.execPath, [SCRIPT, ...a, "--dir", dir], { encoding: "utf8" });
+  const ok = run("check", "--source");
+  assert.equal(ok.status, 0, ok.stderr);
+  assert.match(ok.stdout, /matches budget public/);
+  assert.equal(run("check").status, 1, "the default check rejects the source paths");
+});
+
 test("args and the CLI: apply then check from another folder", () => {
   assert.deepEqual(parseArgs(["--budget", "private:free", "--force", "x"]), { positional: ["x"], budget: "private:free", force: true });
+  assert.deepEqual(parseArgs(["--source"]), { positional: [], source: true });
   const dir = repo();
   const run = (...a) => spawnSync(process.execPath, [SCRIPT, ...a, "--dir", dir], { encoding: "utf8" });
   assert.equal(run("check").status, 1);
