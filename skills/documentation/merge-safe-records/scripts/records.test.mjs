@@ -152,6 +152,19 @@ describe("check --base", () => {
     assert.match(out, /CHANGELOG\.md: edited outside collect/);
   });
 
+  test("a missing base fails with a one-line message", () => {
+    const errs = [];
+    const error = console.error;
+    console.error = (...a) => errs.push(a.join(" "));
+    try {
+      assert.equal(main(["--root", root, "check", "--base", "origin/missing"]), 2);
+    } finally {
+      console.error = error;
+    }
+    assert.equal(errs.length, 1);
+    assert.match(errs[0], /base ref origin\/missing not found; fetch it first/);
+  });
+
   test("a fragment-only branch passes", () => {
     run("new", "feature", "--date", "2026-02-01");
     writeFileSync(join(root, "changelog.d", "2026-02-01-feature.md"), "## 2026-02-01 (x)\n");
