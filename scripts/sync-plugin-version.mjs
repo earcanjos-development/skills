@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Adapted from mattpocock/skills (MIT, Copyright (c) 2026 Matt Pocock).
 // Copies package.json's version into .claude-plugin/plugin.json.
-// Runs as part of `npm run version`, immediately after `changeset version`.
+// `gates` runs it with --check; Release Please bumps plugin.json through
+// release-please-config.json's extra-files. Without --check it rewrites the
+// version line, the manual fallback for a repo that does not use Release Please.
 // With --check it changes nothing and exits 1 if the two versions differ.
 
 import { readFileSync, writeFileSync } from "node:fs";
