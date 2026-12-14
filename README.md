@@ -54,8 +54,8 @@ we need more than upstream gives, we write a small skill of our own that
 | Our skill | References | How |
 |---|---|---|
 | [modern-web-guidance-offline](./skills/web-pwa/modern-web-guidance-offline/SKILL.md) | GoogleChrome/modern-web-guidance, installed unedited as `mwg-modern-web-guidance` | extends it: reads upstream's own `guides/` when its `npx` search cannot run; its **Install** section has the commands for both (ADR 0005) |
-| the 8 [web-pwa](./skills/web-pwa/README.md) skills | the `@earcanjos/form-*` npm packages (earcanjos-development/form-engine) | **In code** names the package and subpath; form-engine's `llms.txt` and package READMEs list the functions (ADR 0010) |
-| the 8 web-pwa skills | GoogleChrome/modern-web-guidance | **Web platform guidance** says which browser APIs to check there, with the install commands (ADR 0010) |
+| the 8 [web-pwa](./skills/web-pwa/README.md) pattern skills (plus the offline add-on) | the `@earcanjos/form-*` npm packages (earcanjos-development/form-engine) | **In code** names the package and subpath; form-engine's `llms.txt` and package READMEs list the functions (ADR 0010) |
+| the 8 web-pwa pattern skills (plus the offline add-on) | GoogleChrome/modern-web-guidance | **Web platform guidance** says which browser APIs to check there, with the install commands (ADR 0010) |
 | [fallow-baseline](./skills/engineering/fallow-baseline/SKILL.md) | fallow's tool-generated `fallow-setup` skill, fallow pinned at 3.53.0 | adds our rules on top; never edits the `fallow*` skills (ADR 0008) |
 | [adversarial-review-runner](./skills/multi-agent/adversarial-review-runner/SKILL.md) | intent-driven's `idd-adversarial-authoring` | used together |
 
