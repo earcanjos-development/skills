@@ -13,7 +13,10 @@
 //
 // "Out of date" compares the skill folder's git tree at the pinned commit with
 // the one at upstream HEAD, so a new commit that does not touch the skill is not
-// reported. Needs `git` and an authenticated `gh` (private repos). Exit 1 when a
+// reported. Each lock also prints its pin lag: how many commits behind the goal
+// the pin is and how many files under skills/ changed between the two (the
+// commit count comes from the GitHub compare API and degrades to the file count).
+// Needs `git` and an authenticated `gh` (private repos). Exit 1 when a
 // pin is out of date, unpinned or unprefixed. Stdlib only.
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -39,18 +42,43 @@ function latest(repo, tagPrefix = "v") {
 }
 
 const trees = new Map();
-function treeSha(repo, commit, dir) {
+function treeMap(repo, commit) {
   const key = `${repo}@${commit}`;
-  if (!trees.has(key)) {
-    // Two tries; a failure is "unknown", never "out of date" (a cached null
-    // once marked every skill at that commit stale).
-    for (let i = 0; i < 2 && !trees.has(key); i++) {
-      try { trees.set(key, new Map(gh(`repos/${repo}/git/trees/${commit}?recursive=1`).tree.map((e) => [e.path, e.sha]))); }
-      catch { /* retry */ }
-    }
-    if (!trees.has(key)) return undefined;
+  // Two tries; a failure is "unknown", never "out of date" (a cached null
+  // once marked every skill at that commit stale).
+  for (let i = 0; i < 2 && !trees.has(key); i++) {
+    try { trees.set(key, new Map(gh(`repos/${repo}/git/trees/${commit}?recursive=1`).tree.map((e) => [e.path, e]))); }
+    catch { /* retry */ }
   }
-  return trees.get(key).get(dir) ?? null;
+  return trees.get(key);
+}
+function treeSha(repo, commit, dir) {
+  const tree = treeMap(repo, commit);
+  return tree === undefined ? undefined : (tree.get(dir)?.sha ?? null);
+}
+
+const compared = new Map();
+function commitsBehind(repo, base, head) {
+  const key = `${repo}@${base}...${head}`;
+  if (!compared.has(key)) {
+    try {
+      const out = run("gh", ["api", `repos/${repo}/compare/${base}...${head}`, "--jq", ".ahead_by"]).trim();
+      compared.set(key, /^\d+$/.test(out) ? Number(out) : null);
+    } catch { compared.set(key, null); }
+  }
+  return compared.get(key);
+}
+
+function skillBlobs(tree) {
+  return tree && new Map([...tree].filter(([path, e]) => e.type === "blob" && path.startsWith("skills/")).map(([path, e]) => [path, e.sha]));
+}
+
+function skillFilesChanged(repo, base, head) {
+  const a = skillBlobs(treeMap(repo, base));
+  const b = skillBlobs(treeMap(repo, head));
+  if (!a || !b) return null;
+  const paths = new Set([...a.keys(), ...b.keys()]);
+  return [...paths].filter((path) => a.get(path) !== b.get(path)).length;
 }
 
 function remoteLock(repo, path) {
@@ -78,6 +106,7 @@ if (!usedBy) for (const s of byRepo.values())
 
 let problems = 0;
 for (const { label, lock } of locks) {
+  const lagGroups = new Map();
   for (const [name, e] of Object.entries(lock.skills ?? {})) {
     const upstreamName = e.skillName ?? name;
     if (usedBy && usedBy !== upstreamName && usedBy !== name) continue;
@@ -92,6 +121,8 @@ for (const { label, lock } of locks) {
     const release = /^v\d+\.\d+\.\d+$/.test(e.ref ?? "") && src.tagSha;
     const goal = release ? src.tagSha : src.head;
     const goalName = release ? src.tag : "HEAD";
+    const lagKey = `${src.repo}@${e.commit}..${goal}`;
+    if (!lagGroups.has(lagKey)) lagGroups.set(lagKey, { label, repo: src.repo, commit: e.commit, goal });
     const pinned = treeSha(src.repo, e.commit, dir);
     const now = treeSha(src.repo, goal, dir);
     const where = release ? `${e.ref}` : e.commit.slice(0, 10);
@@ -100,6 +131,14 @@ for (const { label, lock } of locks) {
     if (!now) console.log(`gone upstream  ${at} (${dir} not at ${src.repo} ${goalName})`);
     else console.log(`out of date    ${at} at ${where}, upstream ${goalName} ${goal.slice(0, 10)} changed ${dir}`);
     problems++;
+  }
+  for (const g of lagGroups.values()) {
+    const behind = g.commit === g.goal ? 0 : commitsBehind(g.repo, g.commit, g.goal);
+    const changed = skillFilesChanged(g.repo, g.commit, g.goal);
+    const bits = [];
+    if (behind !== null) bits.push(`${behind} commits behind`);
+    if (changed !== null) bits.push(`${changed} skill file${changed === 1 ? "" : "s"} changed`);
+    if (bits.length) console.log(`pin lag        ${g.label}: ${g.repo} ${bits.join(", ")}`);
   }
 }
 // Tool versions and schemas we pin here, per consumer (ADR 0007).

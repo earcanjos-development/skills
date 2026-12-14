@@ -175,9 +175,16 @@ take a change as soon as it merges here. The release only records it in
 `CHANGELOG.md` and the plugin version.
 
 Consumer pins move **bump-on-touch**: the pins stay where they are until a
-consumer dependency change touches them, and that change takes the current
-`main`; there is no scheduled sweep. Measured 2026-12-14: `d3a8006` to
-`b10f0ad` changed no skill any consumer pins.
+consumer dependency change touches them (adding, upgrading or removing a
+skill), and that change takes the current `main`; there is no scheduled
+sweep. `node scripts/check-sources.mjs --all` prints each lock's commit lag
+and how many files under `skills/` changed, and marks a skill `out of date`
+when its folder changed upstream. Measured 2026-12-14 on `main` `267cae3`:
+the three consumers pinned at `d3a8006` are 11 commits behind, 4 files under
+`skills/` changed, and none is a skill those three pin (content-zero for
+them); `substack-dumper` at `253eec4` is 12 commits behind and its pinned
+`merge-safe-records` script changed in the Wave 1 records PR, so its pin is
+not content-zero.
 
 Commit `skills-lock.json` and `.agents/skills/` in the same PR. Opting in or
 out is a normal PR in that project.

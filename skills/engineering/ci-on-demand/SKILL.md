@@ -93,6 +93,8 @@ node $S apply --budget private:minimal --gates "npm test"
                                    # write it; --force also replaces a changed ci.yml
                                    # and deletes the workflows the budget does not use
 node $S check                      # exit 1 when a file is missing, unwanted or drifted
+node $S check --source             # in the repo that ships this skill: compare the
+                                   # source layout (normalizes the templates' .agents path)
 ```
 
 `apply` keeps every other key of an existing config, sets

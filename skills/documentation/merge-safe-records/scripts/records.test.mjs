@@ -5,7 +5,7 @@ import { appendFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSy
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, test } from "node:test";
-import { END, START, main, readHandoff } from "./records.mjs";
+import { END, START, fmGet, fmSet, main, readHandoff, splitFrontmatter } from "./records.mjs";
 
 const OLD_INDEX = `# Handoff index
 
@@ -80,6 +80,51 @@ describe("changelog", () => {
   });
 });
 
+describe("frontmatter", () => {
+  test("quoted status and a colon in a value", () => {
+    const [lines] = splitFrontmatter('---\nstatus: "open"\nsummary: "a: b"\n---\nbody\n');
+    assert.equal(fmGet(lines, "status"), "open");
+    assert.equal(fmGet(lines, "summary"), "a: b");
+    assert.equal(fmGet(["summary: a: b"], "summary"), "a: b");
+  });
+
+  test("a colon value round-trips through fmSet and fmGet", () => {
+    const [lines] = splitFrontmatter(fmSet("# T\n", { summary: "a: b" }));
+    assert.equal(fmGet(lines, "summary"), "a: b");
+  });
+
+  test("a multi-line note is written on one line and read back", () => {
+    const note = "line one\nline two";
+    const [lines] = splitFrontmatter(fmSet("# T\n", { status_note: note }));
+    assert.equal(fmGet(lines, "status_note"), note);
+  });
+
+  test("a block-scalar note reads its indented lines", () => {
+    const [lines] = splitFrontmatter("---\nstatus_note: |\n  line one\n  line two\nstatus: \"closed\"\n---\n");
+    assert.equal(fmGet(lines, "status_note"), "line one\nline two");
+    assert.equal(fmGet(lines, "status"), "closed");
+  });
+
+  test("an unquoted value with a quote stays as written", () => {
+    const [lines] = splitFrontmatter('---\ntitle: He said "hi"\nother: "a" and "b"\n---\n');
+    assert.equal(fmGet(lines, "title"), 'He said "hi"');
+    assert.equal(fmGet(lines, "other"), '"a" and "b"');
+  });
+
+  test("a file without frontmatter has no lines and keeps its body", () => {
+    const [lines, body] = splitFrontmatter("# Title\n");
+    assert.equal(lines, null);
+    assert.equal(body, "# Title\n");
+    assert.equal(fmGet(lines, "status"), null);
+  });
+
+  test("BOM and CRLF frontmatter parse; the body is normalized", () => {
+    const [lines, body] = splitFrontmatter('\uFEFF---\r\nstatus: "open"\r\n---\r\nbody\r\n');
+    assert.equal(fmGet(lines, "status"), "open");
+    assert.equal(body, "body\n");
+  });
+});
+
 describe("handoffs", () => {
   test("migrate reads the old index", () => {
     writeFileSync(join(h, "README.md"), OLD_INDEX);
@@ -133,6 +178,22 @@ describe("handoffs", () => {
     const [code, out] = run("check");
     assert.equal(code, 1);
     assert.match(out, /status must be one of open\/closed/);
+  });
+
+  test("a handoff with no frontmatter fails check", () => {
+    writeFileSync(join(h, "2026-01-03-no-frontmatter.md"), "# Title\n");
+    const [code, out] = run("check");
+    assert.equal(code, 1);
+    assert.match(out, /2026-01-03-no-frontmatter\.md: frontmatter status must be one of open\/closed \(got null\)/);
+  });
+
+  test("a BOM/CRLF handoff with a status passes; without one it fails", () => {
+    writeFileSync(join(h, "2026-01-04-bom.md"), '\uFEFF---\r\nstatus: "open"\r\n---\r\n# Title\r\n');
+    assert.equal(run("check")[0], 0);
+    writeFileSync(join(h, "2026-01-05-bom-nostatus.md"), '\uFEFF---\r\ntitle: "x"\r\n---\r\n# Title\r\n');
+    const [code, out] = run("check");
+    assert.equal(code, 1);
+    assert.match(out, /2026-01-05-bom-nostatus\.md: frontmatter status must be one of open\/closed \(got null\)/);
   });
 });
 
