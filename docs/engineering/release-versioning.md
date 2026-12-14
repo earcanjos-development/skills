@@ -24,6 +24,10 @@ Actions, Release Please, Run workflow, and pick the `bump`. The release PR takes
 
 Only when the repo's `ci-on-demand` mode for releases is `always` (the default for public repos). Otherwise run the Checks workflow on the release PR's branch before merging it, if you want them.
 
+**Why do the tag, release and changelog counts differ?**
+
+They are three histories. As of v0.16.1 this repo has 20 git tags (`v0.7.0`–`v0.16.1`), 19 GitHub releases (`v0.8.0`–`v0.16.1`; `v0.7.0` is tagged but never released), and 26 `CHANGELOG.md` version sections (`0.1.0`–`0.16.1`; the first eight, `0.1.0`–`0.8.0`, predate tagging and are unbracketed, the 18 later ones are Release Please's linked sections). Say which count you mean whenever you quote one; a new release moves all three.
+
 **Why Release Please everywhere, and not Changesets here?**
 
 One release flow for every repo, public or private, with the same buttons (ADR 0013). Release Please's manifest mode and `node-workspace` plugin cover what Changesets did.

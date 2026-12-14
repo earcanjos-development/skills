@@ -8,15 +8,19 @@ learnings; direct edits are fine. Glossary only, not a spec or catch-all.
 ## Session records
 
 ### Handoff
-The record a work session leaves for its successor: what is done, what is
-open, and the exact next steps, written as a dated document in this repo.
-*Avoid:* handout
+The one record format a work session leaves for its successor: what is done,
+what is open, and the exact next steps, written as a dated document under
+`docs/handoffs/` with `ce-handoff/v1` frontmatter.
 
 A handoff is born open and is closed only when the work it names has landed.
 Once closed it is kept as evidence forever and its body is never edited, so a
 flaw found in a closed handoff is corrected in the successor handoff or a
 learning, never in place. Open items a session cannot finish are carried into
 the next handoff by copying them forward.
+
+The two early `docs/HANDOUT-*.md` briefing documents predate this format
+(ADR 0018). They are kept as historical documents only, not state; their
+bodies stay as written and open items live in the successor handoff.
 
 ## Skills distribution
 
@@ -44,9 +48,3 @@ solely through its own PRs.
 After a skills upgrade merges, a consumer repo's local checkout must absorb the
 upgrade itself - the checkout, not the PR, is where stale copies and leftover
 install output accumulate.
-
-## Flagged ambiguities
-
-- "Handout" appears in early docs (a post-merge next-steps doc titles itself
-  HANDOUT) where the records tooling says "handoff" - same kind of record;
-  "handoff" is the written form the tooling uses.

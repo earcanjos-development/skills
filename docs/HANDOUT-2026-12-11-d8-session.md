@@ -1,5 +1,10 @@
 # Handout: the D8 session, 2026-12-11
 
+> **Historical document (2026-12-14).** This briefing predates the unified
+> record format (ADR 0018). The live record is the handoff index
+> ([`docs/handoffs/`](./handoffs/README.md)); this file is kept as written,
+> not updated.
+
 Person-facing summary and decision menu. The agent-facing state is the
 d8-executed handoff
 ([docs/handoffs/2026-12-11-d8-executed-handoff.md](./handoffs/2026-12-11-d8-executed-handoff.md),
