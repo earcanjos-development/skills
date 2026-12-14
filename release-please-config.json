@@ -47,6 +47,10 @@
         {
           "type": "generic",
           "path": "README.md"
+        },
+        {
+          "type": "generic",
+          "path": "llms.txt"
         }
       ]
     }
