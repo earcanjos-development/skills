@@ -2,8 +2,9 @@
 
 `xlsx-export` is a pattern from a field app that hands the user a filled
 spreadsheet: clone a styled .xlsx template, patch its input cells, write
-the result with the template's shape intact. The SheetJS bundle behind it
-is vendored and checksummed, because the npm `xlsx` package is abandoned.
+the result with the template's shape intact. The package behind it,
+`@earcanjos/form-xlsx`, runs on hucre, a normal npm dependency; the
+abandoned npm `xlsx` package is never used.
 
 ## When to reach for it
 
@@ -25,16 +26,17 @@ Yes: `@earcanjos/form-xlsx`, from earcanjos-development/form-engine. The
 skill's **In code** section names it; form-engine's `llms.txt` and the
 package README list the functions.
 
-**Why is SheetJS vendored instead of installed?**
+**Why hucre instead of the npm `xlsx` package?**
 
-npm `xlsx` stopped at 0.18.5 (2022) with open advisories; the vendor's
-official distribution is the cdn.sheetjs.com tarball. The package's
-`vendor/xlsx/VENDOR.md` records the tarball URL, both sha256 checksums
-and the manual update steps.
+npm `xlsx` stopped at 0.18.5 (2022) with open advisories and no fix
+coming, so never `npm install xlsx`. `@earcanjos/form-xlsx` runs on hucre
+(npm, MIT, zero-dependency, TypeScript-native, maintained): a normal
+dependency, so there is no vendored bundle or checksummed tarball to
+maintain.
 
 ## It's working if
 
 - The export opens in Excel with the template's formats, merges and
   column widths intact, and formula cells recompute on open.
 - The app imports from `@earcanjos/form-xlsx` instead of carrying its own
-  vendored SheetJS copy.
+  vendored spreadsheet engine.
