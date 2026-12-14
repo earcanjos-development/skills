@@ -1,5 +1,12 @@
 # earcanjos-skills
 
+## [0.16.2](https://github.com/earcanjos-development/skills/compare/v0.16.1...v0.16.2) (2026-12-14)
+
+
+### Fixes
+
+* test the shipped scripts and correct source-layout, frontmatter and lag reporting ([#104](https://github.com/earcanjos-development/skills/issues/104)) ([2bd302a](https://github.com/earcanjos-development/skills/commit/2bd302a554fff779b7bdba846f1b0d7a149a69dd))
+
 ## [0.16.1](https://github.com/earcanjos-development/skills/compare/v0.16.0...v0.16.1) (2026-12-14)
 
 
