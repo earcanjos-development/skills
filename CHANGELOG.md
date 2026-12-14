@@ -1,5 +1,13 @@
 # earcanjos-skills
 
+## [0.16.4](https://github.com/earcanjos-development/skills/compare/v0.16.3...v0.16.4) (2026-12-14)
+
+
+### Skills and docs
+
+* close the Wave 2 records handoff after its merges ([#111](https://github.com/earcanjos-development/skills/issues/111)) ([d15e68e](https://github.com/earcanjos-development/skills/commit/d15e68e1fede850e68e5f010585cd11da33df47a))
+* llms.txt version 0.16.3 and the web-pwa count named (SK-044, SK-047) ([#108](https://github.com/earcanjos-development/skills/issues/108)) ([079b135](https://github.com/earcanjos-development/skills/commit/079b135e44b5a42a079dd5ec69910476ad40c9f4))
+
 ## [0.16.3](https://github.com/earcanjos-development/skills/compare/v0.16.2...v0.16.3) (2026-12-14)
 
 
