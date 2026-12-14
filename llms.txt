@@ -3,7 +3,7 @@
 Shared agent skills we write for our repos, plus the record of every skill we
 reference from someone else. Consumers install skills from here pinned in
 their `skills-lock.json` (`npm run skills:restore` rebuilds them); the Claude
-Code plugin ships the always-on set. Version 0.14.1.
+Code plugin ships the always-on set. Version 0.16.1.
 Source: https://github.com/earcanjos-development/skills
 
 ## Start here

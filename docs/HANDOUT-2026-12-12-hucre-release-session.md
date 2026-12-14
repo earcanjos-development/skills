@@ -6,6 +6,12 @@ session: hucre-release (continuation of D8)
 
 # Handout: the hucre release session, 2026-12-11/12
 
+> **Historical document (2026-12-14).** This briefing predates the unified
+> record format (ADR 0018); its still-open items are carried in
+> [`docs/handoffs/2026-12-14-wave-2-records-and-scripts-handoff.md`](./handoffs/2026-12-14-wave-2-records-and-scripts-handoff.md).
+> The live record is the handoff index; this file is kept as written, not
+> updated.
+
 Person-facing summary, next-step menu and lessons. The agent-facing trail
 lives in the PR bodies (form-engine #35, viabilidade #32, skills #97/#98)
 and the release's own logs; every claim below is verified on main or on
