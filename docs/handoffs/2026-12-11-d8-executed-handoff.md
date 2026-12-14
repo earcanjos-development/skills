@@ -8,7 +8,9 @@ cwd: "/home/earcanjos3/joao/earcanjos/automation/skills"
 resume_focus: "Two release PRs wait on the operator: form-engine #32 (0.5.0 - @earcanjos/form-xlsx rides it, and its first publish needs the documented one-by-hand dance) and skills #92 (0.16.0). After form-xlsx is live on npm, the viabilidade swap PR is the only implementation work left. Run the start block, confirm the state, then ask which release to merge."
 repository: "earcanjos-development/skills"
 branch: "main"
-status: "open"
+status: "closed"
+status_note: "done: every PR it names merged; the 2026-12-12 hucre release session handout supersedes it as the current entry point"
+moved_to: "docs/HANDOUT-2026-12-12-hucre-release-session.md"
 ---
 
 # Handoff: D8 executed, the security tick proven, the estate clean (2026-12-11, night)
