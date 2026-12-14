@@ -174,6 +174,11 @@ A lock pins a commit of this repo's `main`, not a release: a project can
 take a change as soon as it merges here. The release only records it in
 `CHANGELOG.md` and the plugin version.
 
+Consumer pins move **bump-on-touch**: the pins stay where they are until a
+consumer dependency change touches them, and that change takes the current
+`main`; there is no scheduled sweep. Measured 2026-12-14: `d3a8006` to
+`b10f0ad` changed no skill any consumer pins.
+
 Commit `skills-lock.json` and `.agents/skills/` in the same PR. Opting in or
 out is a normal PR in that project.
 
