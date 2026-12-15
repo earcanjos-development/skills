@@ -205,14 +205,18 @@ broken guides are reported upstream.
 
 ## Examples in our repos
 
-All three are on GitHub `main` as of 2026-11-30, and
-`node scripts/check-sources.mjs --all` reports 0 problems for each.
+All three are on GitHub `main`. Their pins lag skills main, so
+`node scripts/check-sources.mjs --all` reports them out of date until the
+next `skills:upgrade`.
 
 | Repo | Ours | Referenced | Setup |
 |---|---|---|---|
-| [inquerito-casa](https://github.com/earcanjos-development/inquerito-casa) (offline PWA) | release-versioning, docs-hygiene, fallow-baseline, 7 web-pwa (not xlsx-export) | mwg-modern-web-guidance, fallow 3.51.0 | [package.json](https://github.com/earcanjos-development/inquerito-casa/blob/main/package.json), [skills-lock.json](https://github.com/earcanjos-development/inquerito-casa/blob/main/skills-lock.json) |
-| [form-engine](https://github.com/earcanjos-development/form-engine) (`@earcanjos/form-*`) | fallow-baseline, 6 web-pwa (each a package implements), modern-web-guidance-offline | mwg-modern-web-guidance, fallow 3.51.0 | [package.json](https://github.com/earcanjos-development/form-engine/blob/main/package.json), [skills-lock.json](https://github.com/earcanjos-development/form-engine/blob/main/skills-lock.json) |
-| [viabilidade](https://github.com/earcanjos-development/viabilidade) (static web app) | release-versioning, fallow-baseline, modern-web-guidance-offline | mwg-modern-web-guidance, fallow 3.51.0 | [package.json](https://github.com/earcanjos-development/viabilidade/blob/main/package.json), [skills-lock.json](https://github.com/earcanjos-development/viabilidade/blob/main/skills-lock.json) |
+| [inquerito-casa](https://github.com/earcanjos-development/inquerito-casa) (offline PWA) | 15: 8 web-pwa (not xlsx-export), 6 engineering, docs-hygiene | mwg-modern-web-guidance, fallow 3.53.0 | [package.json](https://github.com/earcanjos-development/inquerito-casa/blob/main/package.json), [skills-lock.json](https://github.com/earcanjos-development/inquerito-casa/blob/main/skills-lock.json) |
+| [form-engine](https://github.com/earcanjos-development/form-engine) (`@earcanjos/form-*`) | 12: 7 web-pwa (each a package implements), 5 engineering | mwg-modern-web-guidance, fallow 3.53.0 | [package.json](https://github.com/earcanjos-development/form-engine/blob/main/package.json), [skills-lock.json](https://github.com/earcanjos-development/form-engine/blob/main/skills-lock.json) |
+| [viabilidade](https://github.com/earcanjos-development/viabilidade) (static web app) | 7: 6 engineering, modern-web-guidance-offline | mwg-modern-web-guidance, fallow 3.53.0 | [package.json](https://github.com/earcanjos-development/viabilidade/blob/main/package.json), [skills-lock.json](https://github.com/earcanjos-development/viabilidade/blob/main/skills-lock.json) |
+
+Counts measured on 2026-12-15 from each repo's `skills-lock.json`;
+`node scripts/check-sources.mjs --used-by <repo>` is the live answer.
 
 Two entries from inquerito-casa's lock (measured on 2026-12-14), one ours
 and one referenced. Both pin a commit, so every machine gets the same text:

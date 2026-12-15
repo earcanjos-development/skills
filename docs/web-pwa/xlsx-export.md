@@ -9,9 +9,7 @@ abandoned npm `xlsx` package is never used.
 ## When to reach for it
 
 The agent reaches for it when the task matches the description above. It
-is opt-in: install it in a repo with `npx skills add
-earcanjos-development/skills --skill xlsx-export --rename
-earcanjos-xlsx-export`.
+is opt-in: install it as the README shows (`npm run skills:add -- earcanjos-development/skills --skill xlsx-export --rename earcanjos-xlsx-export -y`).
 
 ## Common questions
 

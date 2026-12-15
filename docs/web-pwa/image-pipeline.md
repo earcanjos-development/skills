@@ -4,7 +4,7 @@
 
 ## When to reach for it
 
-The agent reaches for it when the task matches the description above. It is opt-in: install it in a repo with `npx skills add earcanjos-development/skills --skill image-pipeline --rename earcanjos-image-pipeline`.
+The agent reaches for it when the task matches the description above. It is opt-in: install it as the README shows (`npm run skills:add -- earcanjos-development/skills --skill image-pipeline --rename earcanjos-image-pipeline -y`).
 
 ## Common questions
 

@@ -4,7 +4,7 @@
 
 ## When to reach for it
 
-The agent reaches for it when the task matches the description above. It is opt-in: install it in a repo with `npx skills add earcanjos-development/skills --skill crdt-file-handoff --rename earcanjos-crdt-file-handoff`.
+The agent reaches for it when the task matches the description above. It is opt-in: install it as the README shows (`npm run skills:add -- earcanjos-development/skills --skill crdt-file-handoff --rename earcanjos-crdt-file-handoff -y`).
 
 ## Common questions
 
