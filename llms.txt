@@ -30,4 +30,6 @@ Source: https://github.com/earcanjos-development/skills
 - `node scripts/resume.mjs` — the session start: open handoffs, open PRs, last merges.
 - `node scripts/check-sources.mjs --all` — which consumer lock is stale, which tool drifted.
 - `npm run gates` — plugin version, the test suite, `records -- check`.
+- `npm run records -- check --base origin/main` — the per-PR records gate every PR must pass.
 - `npm run records -- collect --write` — rebuild the handoff index from the handoffs' frontmatter.
+- the pre-push hook (`.githooks/pre-push`, enabled with `git config core.hooksPath .githooks`) runs `npm run gates` unless the push is docs only; `SKIP_GATES=1 git push` skips it once.

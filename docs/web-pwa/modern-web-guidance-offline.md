@@ -6,9 +6,7 @@
 
 The agent reaches for it when the upstream skill applies but its `npx` command fails, hangs or is not allowed (no network, a sandbox, an approval wall). It is opt-in. Install it next to the upstream skill:
 
-`npx skills add GoogleChrome/modern-web-guidance --skill modern-web-guidance --rename mwg-modern-web-guidance`
-then
-`npx skills add earcanjos-development/skills --skill modern-web-guidance-offline --rename earcanjos-modern-web-guidance-offline`.
+install both as the README shows: `npm run skills:add -- GoogleChrome/modern-web-guidance --skill modern-web-guidance --rename mwg-modern-web-guidance -y`, then `npm run skills:add -- earcanjos-development/skills --skill modern-web-guidance-offline --rename earcanjos-modern-web-guidance-offline -y`.
 
 ## Common questions
 
