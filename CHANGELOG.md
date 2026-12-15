@@ -1,5 +1,12 @@
 # earcanjos-skills
 
+## [0.16.6](https://github.com/earcanjos-development/skills/compare/v0.16.5...v0.16.6) (2026-12-15)
+
+
+### Skills and docs
+
+* measure the README's example table, name the records gate, one install command (SK-048, SK-050, SK-058) ([#114](https://github.com/earcanjos-development/skills/issues/114)) ([7e645b6](https://github.com/earcanjos-development/skills/commit/7e645b64906c1aefa20c7f696862b07579f96757))
+
 ## [0.16.5](https://github.com/earcanjos-development/skills/compare/v0.16.4...v0.16.5) (2026-12-14)
 
 
